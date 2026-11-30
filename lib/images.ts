@@ -53,3 +53,10 @@ export const OFFER_PHOTOS = {
   story: img(EXISTING_SITE_IMAGE_IDS[PICKS.hero], 1200, "4:5", "portrait"),
   blog: img(EXISTING_SITE_IMAGE_IDS[PICKS.speaking], 1800, "16:9", "warm"),
 };
+
+/** About page — the two existing portraits in other crops (placeholders until the picture briefing). */
+export const ABOUT_PHOTOS = {
+  one: img(EXISTING_SITE_IMAGE_IDS[PICKS.hero], 1200, "4:5", "portrait"),
+  two: img(EXISTING_SITE_IMAGE_IDS[PICKS.story], 1200, "4:5", "portrait"),
+  three: img(EXISTING_SITE_IMAGE_IDS[PICKS.hero], 1200, "4:5", "portrait"),
+};

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
+import Arrow from "@/components/Arrow";
 import { OFFER_PHOTOS } from "@/lib/images";
+import { NEW_PAGES_LIVE } from "@/lib/nav";
 
 /* The fields the client asked for in the WordPress editor — here filled with her own values. */
 const SEO_TITLE = "Nach dem Urlaub wieder erschöpft? Warum Erholung nicht reicht";
@@ -153,6 +155,12 @@ export default function BlogPost() {
                 </section>
               ))}
             </div>
+            {NEW_PAGES_LIVE ? (
+              <a href="/blog" className="textlink mt-14">
+                Alle Beiträge
+                <Arrow />
+              </a>
+            ) : null}
           </div>
         </article>
       </main>
