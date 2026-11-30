@@ -1662,21 +1662,34 @@ body {
 @media (min-width: 1024px) { .post-body li { font-size: 1.12rem; } }
 .post-body strong { font-weight: 700; }
 
-/* ─── About page (first design, 30 Nov) ─── */
-/* Headline: italic, as the client set it on her board */
+/* ─── About page (second pass, 30 Nov) ─── */
+/* Headline: italic, as the client set it on her board; always exactly two lines, sized to its column */
+.about-hero-copy { container-type: inline-size; }
 .about-h1 {
   font-style: italic;
-  font-weight: 440;
-  font-size: clamp(2.1rem, 8.6vw, 2.8rem);
-  line-height: 1.08;
-  text-wrap: balance;
+  font-weight: 430;
+  font-size: 2.2rem;
+  line-height: 1.06;
 }
-@media (min-width: 768px) { .about-h1 { font-size: clamp(2.6rem, 4.3vw, 3.9rem); } }
-/* Long read: her bold words carry the skim path, so bold is clearly heavier and a touch darker than the text */
+.about-h1 > span { display: block; white-space: nowrap; }
+@supports (font-size: 1cqw) {
+  .about-h1 { font-size: clamp(1.6rem, 8.7cqw, 4.7rem); }
+}
+/* her first sentence (bold on the board) opens the page */
+.about-open {
+  font-weight: 700;
+  font-size: 1.18rem;
+  line-height: 1.6;
+  color: var(--color-brown);
+  max-width: 36rem;
+}
+@media (min-width: 1024px) { .about-open { font-size: 1.34rem; line-height: 1.55; } }
+
+/* Long read: her bold words carry the skim path, so bold is clearly heavier and darker than the text */
 .about-body p {
   font-size: 1.06rem;
   line-height: 1.85;
-  color: color-mix(in srgb, var(--color-brown) 86%, var(--color-cream));
+  color: color-mix(in srgb, var(--color-brown) 84%, var(--color-cream));
   margin-top: 1.5rem;
 }
 .about-body > p:first-child { margin-top: 0; }
@@ -1684,59 +1697,195 @@ body {
 .about-body strong { font-weight: 700; color: var(--color-brown); }
 .about-body em { font-style: italic; }
 /* paragraphs she set entirely in bold */
-.about-body .about-lead { font-weight: 700; color: var(--color-brown); font-size: 1.16rem; line-height: 1.6; margin-top: 2rem; }
+.about-body .about-lead {
+  font-weight: 700;
+  color: var(--color-brown);
+  font-size: 1.2rem;
+  line-height: 1.55;
+  margin-top: 2.4rem;
+}
 .about-body > .about-lead:first-child { margin-top: 0; }
-@media (min-width: 1024px) { .about-body .about-lead { font-size: 1.26rem; } }
+@media (min-width: 1024px) { .about-body .about-lead { font-size: 1.36rem; } }
+/* the refrain: her short English lines, bold on a line of their own, in the italic Bodoni of the headline */
+.about-body .about-say {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 440;
+  font-variation-settings: "opsz" 28;
+  font-size: clamp(1.55rem, 6.4vw, 1.9rem);
+  line-height: 1.22;
+  color: var(--color-brown);
+  margin-top: 2.6rem;
+  padding-top: 2.2rem;
+  position: relative;
+  text-wrap: balance;
+}
+.about-body .about-say::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3rem;
+  height: 1px;
+  background: var(--color-gold);
+}
+.about-body .about-say.is-big { font-size: clamp(1.55rem, 7.1vw, 2.4rem); text-wrap: wrap; }
+@media (min-width: 1024px) {
+  .about-body .about-say { font-size: 2.15rem; margin-top: 3.2rem; padding-top: 2.6rem; }
+  .about-body .about-say.is-big { font-size: 2.3rem; line-height: 1.14; }
+}
+.about-body .about-say + p { margin-top: 2.6rem; }
+.about-body .about-say + .about-after-say { margin-top: 1.1rem; }
+.about-body .about-gap { margin-top: 2.6rem; }
 /* the paragraph she set in italics */
 .about-body .about-aside {
+  font-family: var(--font-display);
   font-style: italic;
-  padding-left: 1.4rem;
+  font-size: 1.22rem;
+  line-height: 1.5;
+  color: var(--color-brown);
+  padding: 0.2rem 0 0.2rem 1.5rem;
   border-left: 1px solid var(--color-gold);
-  margin-top: 2rem;
-  margin-bottom: 2rem;
+  margin-top: 2.4rem;
+  margin-bottom: 2.4rem;
 }
-.about-body .about-sign {
-  font-size: 2.2rem;
+.about-body .about-aside strong { font-weight: 640; }
+@media (min-width: 1024px) { .about-body .about-aside { font-size: 1.42rem; padding-left: 2rem; } }
+
+/* The journey: years from her own text as stations on a fine gold line (cf. graphic 1 on the offer page) */
+.chapter-mark span {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variation-settings: "opsz" 60;
+  font-size: 3.4rem;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: var(--color-gold);
+}
+.chapter-mark { margin-bottom: 1.6rem; }
+.chapter.is-plain .chapter-mark { display: none; }
+.chapter + .chapter.is-plain { margin-top: 2.6rem; }
+.chapter + .chapter { margin-top: 4.5rem; }
+.chapter-photo { margin: 3rem auto 0; max-width: 360px; }
+.chapter-text { max-width: 44rem; }
+@media (min-width: 1024px) {
+  .chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 2.6fr) minmax(0, 6.4fr) minmax(0, 3fr);
+    column-gap: 0;
+    align-items: stretch;
+  }
+  .chapter + .chapter, .chapter + .chapter.is-plain { margin-top: 0; }
+  .chapter.is-plain .chapter-mark { display: block; }
+  .chapter-mark { margin: 0; padding: 0 3.25rem 0 0; text-align: right; }
+  .chapter-mark span { position: sticky; top: 9.5rem; font-size: 3.6rem; padding-bottom: 4rem; }
+  .chapter-text {
+    position: relative;
+    max-width: none;
+    padding: 0.9rem 0 5.5rem 3.5rem;
+    border-left: 1px solid var(--color-gold-line);
+  }
+  .chapter.is-end .chapter-text { padding-bottom: 0.5rem; }
+  .chapter.is-plain .chapter-text::before { display: none; }
+  /* station on the line */
+  .chapter-text::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 1.55rem;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 1px solid var(--color-gold-line);
+    background: var(--color-cream-soft);
+  }
+  .chapter.is-final .chapter-text::before {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-gold) 28%, transparent);
+  }
+  .chapter-photo { margin: 0; max-width: none; padding: 0 0 5.5rem 3.5rem; align-self: end; }
+}
+@media (min-width: 1280px) {
+  .chapter-mark span { font-size: 4.8rem; }
+  .chapter-text { padding-left: 4.5rem; }
+  .chapter-photo { padding-left: 4.5rem; }
+}
+
+/* Closing lines and signature */
+.about-final-pre { font-size: 1.06rem; line-height: 1.8; color: color-mix(in srgb, var(--color-brown) 84%, var(--color-cream)); }
+@media (min-width: 1024px) { .about-final-pre { font-size: 1.12rem; } }
+.about-final {
+  font-style: italic;
+  font-weight: 430;
+  font-size: clamp(1.9rem, 8.4vw, 2.6rem);
+  line-height: 1.12;
+  color: var(--color-brown);
+  max-width: 17ch;
+  margin: 1.1rem auto 0;
+  text-wrap: balance;
+}
+@media (min-width: 768px) { .about-final { font-size: clamp(2.8rem, 5vw, 4.4rem); max-width: 20ch; } }
+.about-sign {
+  font-size: 2.4rem;
   line-height: 1.1;
   color: var(--color-burgundy);
-  text-align: right;
-  margin-top: 2.5rem;
+  margin-top: 2.6rem;
 }
-@media (min-width: 768px) { .about-body .about-sign { font-size: 2.6rem; } }
+@media (min-width: 768px) { .about-sign { font-size: 3rem; } }
 
-/* ─── Blog overview (first design, 30 Nov) — after the client's example ─── */
+/* ─── Blog overview (second pass, 30 Nov) — after the client's example ─── */
 .post-feature { position: relative; display: grid; }
-.post-feature-img { display: block; aspect-ratio: 16 / 10; }
+.post-feature-img { aspect-ratio: 16 / 11; }
+.post-feature-img.mat::before { transform: translate(-14px, 14px); }
+.post-feature-img.mat.is-visible::before { transform: translate(-16px, 16px); }
 .post-feature-card {
   position: relative;
+  z-index: 1;
   background: var(--color-cream);
-  border: 1px solid color-mix(in srgb, var(--color-gold-line) 75%, transparent);
-  padding: 1.75rem 1.5rem 2rem;
-  margin: -3rem 1rem 0;
+  border: 1px solid color-mix(in srgb, var(--color-gold-line) 80%, transparent);
+  box-shadow: inset 0 2px 0 0 var(--color-gold);
+  padding: 1.9rem 1.5rem 2.1rem;
+  margin: -3.5rem 0.9rem 0;
 }
 @media (min-width: 900px) {
   .post-feature { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; }
-  .post-feature-img { grid-column: 1 / span 8; grid-row: 1; aspect-ratio: 16 / 10; }
-  .post-feature-card { grid-column: 8 / span 5; grid-row: 1; margin: 0; padding: 2.75rem 2.75rem 3rem; }
+  .post-feature-img { grid-column: 1 / span 8; grid-row: 1; aspect-ratio: 16 / 10.5; }
+  .post-feature-img.mat::before { transform: translate(-18px, 18px); }
+  .post-feature-img.mat.is-visible::before { transform: translate(-22px, 22px); }
+  .post-feature-card { grid-column: 7 / span 6; grid-row: 1; margin: 0; padding: 3rem 3rem 3.2rem; }
+}
+@media (min-width: 1280px) {
+  .post-feature-card { grid-column: 8 / span 5; padding: 3.5rem 3.5rem 3.75rem; }
 }
 .post-title-link { transition: color 0.3s ease; }
 .post-title-link:hover { color: var(--color-burgundy); }
+/* section title on a gold line, set to the left */
+.gold-line-title.is-left::before { display: none; }
+.gold-line-title.is-left > span { font-size: clamp(1.5rem, 5.4vw, 2.2rem); }
 .post-card-img {
-  aspect-ratio: 16 / 10;
-  background: var(--color-cream-deep);
+  position: relative;
+  aspect-ratio: 16 / 10.5;
+  background: color-mix(in srgb, var(--color-cream-deep) 70%, var(--color-cream));
   display: grid;
   place-items: center;
+  overflow: hidden;
 }
-.post-card.is-placeholder .post-card-img {
-  background: transparent;
-  border: 1px dashed var(--color-gold-line);
-}
+.post-card-img img { width: 34%; height: auto; opacity: 0.2; }
 .post-card-img span {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.9rem;
   font-family: var(--font-caviar);
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--color-brown-soft);
 }
-.post-card.is-placeholder h2,
-.post-card.is-placeholder p { opacity: 0.62; }
+.post-card { transition: transform 0.5s var(--ease-out); }
+.post-card.is-placeholder h3,
+.post-card.is-placeholder p,
+.post-card.is-placeholder .textlink { opacity: 0.6; }
+@media (min-width: 1280px) { .about-body .about-say.is-big { font-size: 3rem; line-height: 1.12; } }
+@media (min-width: 1400px) { .chapter-mark span { font-size: 5.4rem; } }
