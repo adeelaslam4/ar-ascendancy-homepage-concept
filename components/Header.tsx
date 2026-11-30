@@ -4,26 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CALENDLY } from "@/lib/links";
-
-// "Angebot" links to the future Angebotsseite (not the two homepage teasers); "Speaking" to the homepage section.
-type NavItem = { label: string; href: string; title?: string };
-
-const NAV: NavItem[] = [
-  { label: "Startseite", href: "/" },
-  { label: "Angebot", href: "#angebot", title: "Verlinkung zur Angebotsseite" },
-  { label: "Über mich", href: "#ueber-mich", title: "Verlinkung zur About-me-Seite" },
-  { label: "Blog", href: "#blog", title: "Verlinkung zum Blog" },
-  { label: "Kontakt", href: "#kontakt" },
-];
-
-/** English menu for the trial translation of the homepage top (/en). */
-const NAV_EN: NavItem[] = [
-  { label: "Home", href: "/en" },
-  { label: "Offer", href: "#offer", title: "Links to the offer page" },
-  { label: "About me", href: "#about", title: "Links to the About me page" },
-  { label: "Blog", href: "#blog", title: "Links to the blog" },
-  { label: "Contact", href: "#kontakt" },
-];
+import { NAV, NAV_EN, type NavItem } from "@/lib/nav";
 
 const T = {
   de: { home: "A.R. ASCENDANCY – Startseite", main: "Hauptnavigation", lang: "Sprache", cta: "Kostenfreies Erstgespräch", ctaTitle: "Link zu Calendly", close: "Menü schließen", open: "Menü öffnen", mobile: "Mobile Navigation", toDe: "Deutsche Version", toEn: "English version (preview of the homepage top)" },
@@ -50,8 +31,7 @@ function LangSwitch({ lang, className }: { lang: "de" | "en"; className: string 
   );
 }
 
-/** `nav` / `current` are only passed by the subpages; the homepage keeps the default menu above.
-    `lang="en"` is only used by the English trial page (/en). */
+/** `current` marks the page you are on; `lang="en"` is only used by the English trial page (/en). */
 export default function Header({ nav, current, lang = "de" }: { nav?: NavItem[]; current?: string; lang?: "de" | "en" } = {}) {
   const t = T[lang];
   nav = nav ?? (lang === "en" ? NAV_EN : NAV);
@@ -120,7 +100,7 @@ export default function Header({ nav, current, lang = "de" }: { nav?: NavItem[];
             </a>
           ))}
           <LangSwitch lang={lang} className="ml-2 flex items-center gap-2 text-[0.74rem] tracking-[0.16em] text-brown-soft" />
-          <a href={CALENDLY} className="btn-pill ml-4 hidden whitespace-nowrap xl:inline-flex" title={t.ctaTitle}>
+          <a href={CALENDLY} className="btn-pill ml-4 hidden whitespace-nowrap min-[1400px]:inline-flex" title={t.ctaTitle}>
             {t.cta}
           </a>
         </nav>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-type Step = { title: string; sub?: string; text?: string };
+type Step = { title: string; sub?: string; text?: string; lead?: string };
 
 /**
  * Process "graphics" built from live text (sharp, translatable, readable for Google) and drawn in
@@ -33,7 +33,8 @@ export default function Steps({
           }
         }
       },
-      { rootMargin: "0px 0px -18% 0px", threshold: 0.2 },
+      // threshold 0: the graphic is tall on phones and must not depend on a share of its height being on screen
+      { rootMargin: "0px 0px -20% 0px", threshold: 0 },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -69,6 +70,13 @@ export default function Steps({
           <div className="step-copy">
             <span className="step-no">{i + 1}</span>
             <p className="step-title">{s.title}</p>
+            {/* phones and tablets only: the explanation travels with its station */}
+            {s.text ? (
+              <div className="step-detail">
+                {s.lead ? <p className="step-lead">{s.lead}</p> : null}
+                <p className="step-text">{s.text}</p>
+              </div>
+            ) : null}
           </div>
         </li>
       ))}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { COMPANY, START, type Plan } from "@/lib/offers";
+import { COMPANY, COMPANY_LINES, START, type Plan } from "@/lib/offers";
 import Rich from "./Rich";
 
 function Head({ p, as: Tag = "h3", stack = false }: { p: Plan; as?: "h3" | "span"; stack?: boolean }) {
@@ -55,7 +55,7 @@ function Invest({ p }: { p: Plan }) {
           key={t}
           className={`plan-small mt-4 ${t === START ? "italic" : ""} ${t === COMPANY ? "!font-semibold !text-brown" : ""}`}
         >
-          {t}
+          {t === COMPANY ? COMPANY_LINES.map((l) => <span key={l} className="block">{l}</span>) : t}
         </p>
       ))}
     </div>

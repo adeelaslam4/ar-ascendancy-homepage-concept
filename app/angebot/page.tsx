@@ -13,7 +13,6 @@ import BindingBox from "@/components/BindingBox";
 import OfferPlans from "@/components/OfferPlans";
 import { OFFER_PHOTOS } from "@/lib/images";
 import { CALENDLY } from "@/lib/links";
-import { SUBPAGE_NAV } from "@/lib/nav";
 import { PLANS } from "@/lib/offers";
 
 export const metadata: Metadata = {
@@ -22,7 +21,8 @@ export const metadata: Metadata = {
     "Coaching von Führungskräften mit Mental Reconditioning: Clarity Intensive, Ascent und Ascendancy – 1:1 Begleitung von Alina Rogall, Berlin.",
 };
 
-/* All copy below is the client's wording from her Miro board (25 Nov), unchanged. */
+/* All copy below is the client's wording from her Miro board (25 Nov), unchanged.
+   Layout changes of 30 Nov follow her written feedback of 29 Nov ("Feedback Penaxis"). */
 
 const PATTERNS = [
   "Du erkennst deine eigenen Bedürfnisse nicht oder **priorisierst dich selbst nicht?**",
@@ -35,13 +35,27 @@ const PATTERNS = [
   "Du hast schon **viel innere Arbeit** geleistet und trotzdem hat sich **nichts im Außen verändert?**",
 ];
 
+/* On wide screens the explanations sit under the stations (JOURNEY_TEXT below). On phones and tablets the
+   stations run down the page, so each explanation is shown with its own station (`lead` + `text`).
+   The third explanation covers "Conscious Leadership" and "Change" together and closes that pair. */
 const JOURNEY = [
-  { title: "Mindset & Clarity" },
-  { title: "Decision" },
+  { title: "Mindset & Clarity", text: "Du erkennst, was gerade wirklich da ist und dich gedanklich begrenzt." },
+  {
+    title: "Decision",
+    lead: "Decision Making",
+    text: "Auf Klarheit folgt eine bewusste Entscheidung, was du stattdessen willst: deine Erkenntnis wird zur Richtung.",
+  },
   { title: "Conscious Leadership" },
-  { title: "Change" },
-  { title: "Embodiment" },
-  { title: "Ascent" },
+  {
+    title: "Change",
+    lead: "Lead yourself through change with Mental Reconditioning",
+    text: "Du bist fähig, die Entscheidung durch die Übergangsphase zu tragen, statt beim ersten Widerstand in alte Denk-, Entscheidungs- oder Verhaltensmuster zurückzufallen.",
+  },
+  {
+    title: "Embodiment",
+    text: "Du beginnst, diese neue Art zu denken, zu entscheiden und zu handeln wirklich zu verkörpern.",
+  },
+  { title: "Ascent", text: "der Aufstieg in eine neue persönliche, mentale und reale Lebensführung." },
 ];
 
 const JOURNEY_TEXT = [
@@ -138,7 +152,7 @@ export default function Angebot() {
   return (
     <>
       <ScrollLine />
-      <Header nav={SUBPAGE_NAV} current="Angebot" />
+      <Header current="1:1" />
       <Drift />
 
       <main className="sub">
@@ -186,7 +200,7 @@ export default function Angebot() {
         <section className="haltung relative overflow-hidden bg-cream-soft">
           <div className="haltung-bg" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={OFFER_PHOTOS.ground} alt="" loading="lazy" />
+            <img src={OFFER_PHOTOS.pain} alt="" loading="lazy" />
           </div>
           <div className={`${WRAP} relative py-24 md:py-32`}>
             <Reveal className="text-center">
@@ -217,7 +231,7 @@ export default function Angebot() {
           <div className="mt-14 md:mt-20">
             <Steps items={JOURNEY} label="Mindset & Clarity bis Ascent" />
           </div>
-          <Reveal delay={160} className="mt-12 lg:mt-12">
+          <Reveal delay={160} className="explain-wide mt-12">
             <dl className="explain">
               {JOURNEY_TEXT.map((x) => (
                 <div key={x.t}>
@@ -233,13 +247,12 @@ export default function Angebot() {
         <section className="bg-cream-soft">
           <div className={`${WRAP} py-24 md:py-32`}>
             <div className="grid items-center gap-14 md:grid-cols-12 md:gap-10 lg:gap-20">
-              <Reveal variant="image" className="mx-auto w-full max-w-[320px] pr-4 pt-4 md:col-span-4 md:max-w-none">
-                <div className="arch-wrap">
+              {/* no arch here (client feedback 29 Nov): the arch stays the opening gesture at the top of the page */}
+              <Reveal variant="image" className="mx-auto w-full max-w-[300px] md:col-span-4 md:max-w-none">
                 <figure className="frame drift aspect-[3/4]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={OFFER_PHOTOS.quote} alt="Alina Rogall im Porträt" loading="lazy" className="h-full w-full object-cover" />
                 </figure>
-                </div>
               </Reveal>
               <Stagger className="md:col-span-8">
                 <figure>
@@ -274,14 +287,23 @@ export default function Angebot() {
               <div className="rule rule-draw mt-8 w-16" />
             </Reveal>
             <Reveal delay={120} className="space-y-5 md:col-span-7 lg:col-span-7 lg:col-start-6">
-              <p className="copy">
-                In meinem Coaching von Führungskräften arbeite ich mit Mental Reconditioning. Gemeinsam gehe ich mit
-                meinen Klient:innen zurück zum Ursprung limitierender Denk- und Glaubensmuster und verändere die innere
-                Grundlage, aus der ihre bisherige Realität entstanden ist. Step by step bauen wir mit meinen Methoden
-                der Suggestion, Autosuggestion und Mental Rehearsal neue mentale Ausrichtungen auf und verankern sie
-                bewusst. Metacognition, Deconditioning, Mental Rehearsal und Reconditioning bilden dann gemeinsam den
-                Veränderungsprozess – vom Erkennen alter Muster bis hin zur bewussten Verankerung neuer Denk-,
-                Entscheidungs- und Verhaltensweisen.
+              {/* as on the board: new line before "Step by step" and before "Metacognition";
+                  on phones these are full paragraph breaks (.mr-flow) */}
+              <p className="copy mr-flow">
+                <span>
+                  In meinem Coaching von Führungskräften arbeite ich mit Mental Reconditioning. Gemeinsam gehe ich mit
+                  meinen Klient:innen zurück zum Ursprung limitierender Denk- und Glaubensmuster und verändere die
+                  innere Grundlage, aus der ihre bisherige Realität entstanden ist.
+                </span>
+                <span>
+                  Step by step bauen wir mit meinen Methoden der Suggestion, Autosuggestion und Mental Rehearsal neue
+                  mentale Ausrichtungen auf und verankern sie bewusst.
+                </span>
+                <span>
+                  Metacognition, Deconditioning, Mental Rehearsal und Reconditioning bilden dann gemeinsam den
+                  Veränderungsprozess – vom Erkennen alter Muster bis hin zur bewussten Verankerung neuer Denk-,
+                  Entscheidungs- und Verhaltensweisen.
+                </span>
               </p>
               <p className="copy">
                 Zusammenfassend bildet Mental Reconditioning die Grundlage nachhaltiger Selbstführung: Du erkennst tief
@@ -334,9 +356,7 @@ export default function Angebot() {
                   </div>
                   <ul className="dlist is-plain mt-6">
                     {RESILIENZ.map((t) => (
-                      <li key={t} className="font-semibold">
-                        {t}
-                      </li>
+                      <li key={t}>{t}</li>
                     ))}
                   </ul>
                 </div>
@@ -394,7 +414,13 @@ export default function Angebot() {
         </section>
 
         {/* ───────── 7 · Nach unserer Zusammenarbeit ───────── */}
-        <section className={`${WRAP} py-24 md:py-32 lg:py-36`}>
+        <section className="haltung relative overflow-hidden">
+          {/* the photograph that used to sit behind the pain points (client feedback 29 Nov) */}
+          <div className="haltung-bg on-cream" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={OFFER_PHOTOS.ground} alt="" loading="lazy" />
+          </div>
+          <div className={`${WRAP} relative py-24 md:py-32 lg:py-36`}>
           <div className="grid gap-10 md:grid-cols-12 md:gap-8">
             <Reveal className="md:col-span-5 lg:col-span-4">
               <div className="md:sticky md:top-36">
@@ -414,6 +440,7 @@ export default function Angebot() {
               </ul>
             </Reveal>
           </div>
+          </div>
         </section>
 
         {/* ───────── 8 · Story — Text links, Foto rechts (Miro) + CTA ───────── */}
@@ -422,17 +449,16 @@ export default function Angebot() {
             <div className="grid items-center gap-14 md:grid-cols-12 md:gap-10 lg:gap-16">
               <Stagger className="md:col-span-7">
                 <div data-s className="rule-accent" />
+                {/* Written together as on the board — not set as a headline, so it does not repeat the homepage
+                    (client feedback 29 Nov) */}
                 <div className="mt-9 space-y-6">
-                  <p data-s className="display text-[1.45rem] leading-[1.42] text-brown md:text-[1.85rem]">
+                  <p data-s className="copy story-lead measure">
                     Ich weiß, wie es ist, eine vertraute Realität zu verlassen, bevor die nächste vollständig sichtbar
-                    ist.
+                    ist. Über Jahre habe ich Beziehungen, Gewohnheiten, vermeintliche Sicherheiten und schließlich
+                    meine Beamtenlaufbahn losgelassen, um ein Leben aufzubauen, das meinen eigenen Werten und meiner
+                    Vision entspricht.
                   </p>
-                  <p data-s className="copy measure">
-                    Über Jahre habe ich Beziehungen, Gewohnheiten, vermeintliche Sicherheiten und schließlich meine
-                    Beamtenlaufbahn losgelassen, um ein Leben aufzubauen, das meinen eigenen Werten und meiner Vision
-                    entspricht.
-                  </p>
-                  <p data-s className="copy measure">
+                  <p data-s className="copy story-lead measure">
                     Aus dieser Story ist <strong className="font-semibold">A.R. ASCENDANCY</strong> entstanden: klar
                     sehen, bewusst entscheiden und die eigene Richtung halten, bis Veränderung zur gelebten Realität
                     wird.
@@ -440,7 +466,7 @@ export default function Angebot() {
                 </div>
                 <div data-s className="mt-11 flex flex-col items-start gap-5">
                   <span className="label-strong text-brown">Ready to do the invisible work?</span>
-                  <a href="#angebote" className="btn btn-solid">
+                  <a href={CALENDLY} className="btn btn-solid" title="Link zu Calendly">
                     Book your intensive 1:1 with me
                     <Arrow />
                   </a>
@@ -464,7 +490,9 @@ export default function Angebot() {
             </h2>
           </Reveal>
 
-          <Reveal delay={120} className="mt-12 md:mt-16">
+          {/* The offers are not wrapped in a scroll animation on purpose: stacked on a phone the block is
+              many screens tall, and nothing may ever keep the offers from showing. */}
+          <div className="mt-12 md:mt-16">
             <OfferPlans
               plans={PLANS}
               binding={
@@ -514,7 +542,7 @@ export default function Angebot() {
                 </BindingBox>
               }
             />
-          </Reveal>
+          </div>
 
           {/* 11 · Ready to invest in yourself? — einmal für alle drei, danach je Angebot ein CTA */}
           <Reveal className="mt-20 md:mt-28">
@@ -565,7 +593,7 @@ export default function Angebot() {
         </section>
       </main>
 
-      <Footer nav={SUBPAGE_NAV} />
+      <Footer />
     </>
   );
 }

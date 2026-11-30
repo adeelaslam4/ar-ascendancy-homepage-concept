@@ -26,7 +26,9 @@ export default function Reveal({ children, className = "", delay = 0, as = "div"
           }
         }
       },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.1 },
+      // threshold 0 on purpose: a block taller than about nine screens (the three offers stacked on a phone)
+      // can never have 10% of itself on screen, so a ratio threshold would leave it hidden for good.
+      { rootMargin: "0px 0px -12% 0px", threshold: 0 },
     );
     io.observe(el);
     return () => io.disconnect();

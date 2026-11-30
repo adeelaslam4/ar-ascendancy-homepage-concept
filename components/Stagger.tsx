@@ -33,7 +33,8 @@ export default function Stagger({ children, className = "", as = "div", step = 9
           }
         }
       },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.15 },
+      // threshold 0: see Reveal — tall containers must not depend on a share of their height being visible
+      { rootMargin: "0px 0px -14% 0px", threshold: 0 },
     );
     io.observe(el);
     return () => io.disconnect();

@@ -1551,3 +1551,113 @@ body {
 /* Final call to action, more presence */
 .sub .btn-lg { padding: 1.35rem 2.6rem; font-size: 0.98rem; letter-spacing: 0.16em; }
 @media (max-width: 520px) { .sub .btn-lg { padding: 1.15rem 1.4rem; font-size: 0.86rem; letter-spacing: 0.12em; } }
+
+/* ─── Client feedback of 29 Nov ("Feedback Penaxis") ─── */
+/* Lists: fine gold dashes instead of dots */
+.dlist > li::before {
+  left: 0;
+  top: calc(1.05rem + 0.825em);
+  width: 16px;
+  height: 1px;
+  border-radius: 0;
+  background: var(--color-gold);
+}
+.dlist.is-plain > li::before { top: calc(0.5rem + 0.825em); }
+
+/* Faint photograph on the plain cream ground (gain points) */
+.haltung-bg.on-cream::after {
+  background:
+    linear-gradient(to bottom, var(--color-cream) 0%, transparent 30%, transparent 70%, var(--color-cream) 100%),
+    radial-gradient(ellipse at center, transparent 30%, color-mix(in srgb, var(--color-cream) 70%, transparent) 100%);
+}
+
+/* Graphic 1: explanation headings a little heavier */
+.explain dt { font-weight: 660; }
+
+/* Graphic 1 on phones and tablets: every explanation sits with its station instead of in a separate list below */
+.step-detail { display: none; }
+@media (max-width: 1023px) {
+  .explain-wide { display: none; }
+  .step-detail { display: block; margin-top: 0.7rem; max-width: 34rem; }
+  .step-lead {
+    font-family: var(--font-display);
+    font-weight: 660;
+    font-size: 1.04rem;
+    line-height: 1.3;
+    color: var(--color-brown);
+  }
+  .step-detail .step-text { margin-top: 0.35rem; font-size: 1rem; line-height: 1.65; }
+  .steps .step { padding-bottom: 2.4rem; }
+  .steps .step-title { font-size: 1.42rem; }
+}
+
+/* Quote in Pinyon Script: smaller — three lines on a desktop, four on a phone (it was six) */
+.quote-script { font-size: 1.5rem; line-height: 1.34; }
+@media (min-width: 768px) { .quote-script { font-size: 2rem; } }
+@media (min-width: 1280px) { .quote-script { font-size: 2.3rem; } }
+
+/* "Mental Reconditioning" text: line breaks on wide screens, paragraph breaks on phones */
+.mr-flow > span { display: block; }
+@media (max-width: 767px) {
+  .mr-flow > span + span { margin-top: 1.25rem; }
+}
+
+/* Self-presentation on the offer page: running text, a touch larger than body copy, no headline */
+.story-lead { font-size: 1.1rem; line-height: 1.8; color: var(--color-brown); }
+@media (min-width: 1024px) { .story-lead { font-size: 1.18rem; } }
+
+/* "Die folgenden Punkte sind für alle Angebote verbindlich": Bodoni Moda, larger, in the accent colour */
+.bind-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variation-settings: "opsz" 28;
+  font-size: 1.5rem;
+  line-height: 1.22;
+  color: var(--color-burgundy);
+}
+@media (min-width: 1280px) { .bind-title { font-size: 1.7rem; } }
+.bind-btn .faq-icon { margin-top: 0.7rem; }
+
+/* Offer-page headline on phones: "CONSULTING, MENTORING" always stays on one line */
+@media (max-width: 639px) {
+  .offer-h1 { font-size: clamp(1.3rem, 7.3cqw, 1.9rem); line-height: 1.22; }
+  /* first line may wrap; lines two and three are each one unbreakable line */
+  .offer-h1 .line:nth-child(n + 2) { display: block; white-space: nowrap; }
+  .offer-h1 .line:nth-child(n + 2)::after { content: none; }
+}
+
+/* Blog H2 (client's choice, 29 Nov): her example — heavy initial, heading in Manrope — but larger,
+   so that on a phone it no longer reads like body text */
+.post[data-cap="2"] h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+  margin-top: 3.4rem;
+}
+.post[data-cap="2"] h2::first-letter { font-size: 2.3em; }
+@media (min-width: 768px) {
+  .post[data-cap="2"] h2 { font-size: 1.62rem; margin-top: 4.25rem; }
+  .post[data-cap="2"] h2::first-letter { font-size: 3.1em; }
+}
+.post-body > p:first-child { margin-top: 0; }
+/* Lists in an article: fine gold dashes, as on the offer page */
+.post-body ul { margin-top: 1.1rem; display: grid; gap: 0.7rem; }
+.post-body li {
+  position: relative;
+  padding-left: 2rem;
+  font-size: 1.06rem;
+  line-height: 1.75;
+  color: var(--color-brown);
+}
+.post-body li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.875em;
+  width: 16px;
+  height: 1px;
+  background: var(--color-gold);
+}
+@media (min-width: 1024px) { .post-body li { font-size: 1.12rem; } }
+.post-body strong { font-weight: 700; }

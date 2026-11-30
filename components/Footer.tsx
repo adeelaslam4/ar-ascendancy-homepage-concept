@@ -1,14 +1,5 @@
 import Image from "next/image";
-
-type NavItem = { label: string; href: string };
-
-const NAV: NavItem[] = [
-  { label: "Startseite", href: "/" },
-  { label: "Angebot", href: "#angebot" },
-  { label: "Über mich", href: "#ueber-mich" },
-  { label: "Blog", href: "#blog" },
-  { label: "Kontakt", href: "#kontakt" },
-];
+import { NAV, NAV_EN, type NavItem } from "@/lib/nav";
 
 const LEGAL = [
   { label: "Impressum", href: "#impressum" },
@@ -16,13 +7,6 @@ const LEGAL = [
 ];
 
 /* English labels for the trial translation of the homepage top (/en). */
-const NAV_EN: NavItem[] = [
-  { label: "Home", href: "/en" },
-  { label: "Offer", href: "#offer" },
-  { label: "About me", href: "#about" },
-  { label: "Blog", href: "#blog" },
-  { label: "Contact", href: "#kontakt" },
-];
 const LEGAL_EN = [
   { label: "Legal notice", href: "#impressum" },
   { label: "Privacy policy", href: "#datenschutz" },

@@ -18,8 +18,13 @@ export type Plan = {
   after: string[];
 };
 
-export const COMPANY =
-  "Du möchtest die Begleitung über dein Unternehmen buchen oder von deinem Arbeitgeber finanzieren lassen? Abhängig vom gewünschten Auftrags- und Abstimmungsrahmen gelten individuelle Konditionen. Bitte kontaktiere mich vor der Buchung per E-Mail.";
+/** Shown as three lines: a new line before "Abhängig" and before "Bitte kontaktiere" (client feedback 29 Nov). */
+export const COMPANY_LINES = [
+  "Du möchtest die Begleitung über dein Unternehmen buchen oder von deinem Arbeitgeber finanzieren lassen?",
+  "Abhängig vom gewünschten Auftrags- und Abstimmungsrahmen gelten individuelle Konditionen.",
+  "Bitte kontaktiere mich vor der Buchung per E-Mail.",
+];
+export const COMPANY = COMPANY_LINES.join(" ");
 export const START = "Die inhaltliche Zusammenarbeit beginnt mit deiner ersten Session.";
 
 export const PLANS: Plan[] = [

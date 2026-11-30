@@ -46,7 +46,10 @@ export const OFFER_PHOTOS = {
   intro: img(EXISTING_SITE_IMAGE_IDS[PICKS.story], 1200, "4:5", "portrait"),
   quote: img(EXISTING_SITE_IMAGE_IDS[PICKS.hero], 1000, "3:4", "portrait"),
   frame: img(EXISTING_SITE_IMAGE_IDS[PICKS.story], 1200, "4:5", "portrait"),
+  /** behind "Nach unserer Zusammenarbeit" (until 29 Nov it sat behind the pain points) */
   ground: img(EXISTING_SITE_IMAGE_IDS[PICKS.haltung], 1800, "16:9", "warm"),
+  /** behind the pain points — placeholder choice, the client has not decided on the photograph yet */
+  pain: img(EXISTING_SITE_IMAGE_IDS[6], 1800, "16:9", "warm"),
   story: img(EXISTING_SITE_IMAGE_IDS[PICKS.hero], 1200, "4:5", "portrait"),
   blog: img(EXISTING_SITE_IMAGE_IDS[PICKS.speaking], 1800, "16:9", "warm"),
 };

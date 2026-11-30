@@ -2,15 +2,12 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
-import CapSwitch from "@/components/CapSwitch";
 import { OFFER_PHOTOS } from "@/lib/images";
-import { SUBPAGE_NAV } from "@/lib/nav";
 
 /* The fields the client asked for in the WordPress editor — here filled with her own values. */
 const SEO_TITLE = "Nach dem Urlaub wieder erschöpft? Warum Erholung nicht reicht";
 const META =
   "Nach dem Urlaub wieder erschöpft? Erfahre, warum Pausen allein nicht reichen, wenn du anschließend in dasselbe System zurückkehrst.";
-const SLUG = "/blog/nach-dem-urlaub-wieder-erschoepft";
 const H1 = "Warum Erholung nicht reicht, wenn du anschließend in dasselbe System zurückkehrst";
 const IMG_ALT = "Ruhiges Interieur in warmem Licht";
 
@@ -19,11 +16,21 @@ export const metadata: Metadata = {
   description: META,
 };
 
-/* Article text: the client's own draft (excerpt for the demo). */
-const SECTIONS: { h2: string; p: string[] }[] = [
+/* Article text: the client's complete first article (her e-mail of 29 Nov), unchanged.
+   Her keywords were marked red in the draft only; on the website they are normal text.
+   A block is a paragraph (string), a list ({ list }) or a paragraph with a bold opening ({ strong, text }). */
+type Block = string | { list: string[] } | { strong: string; text: string };
+
+const INTRO: Block[] = [
+  "Du kommst nach ein oder zwei Wochen zurück und bist nach dem Urlaub wieder erschöpft. Hello, Post-Holiday-Syndrom.",
+  "Doch vielleicht liegt es nicht daran, dass du dich im Urlaub falsch erholt hast. Vielleicht kehrst du lediglich in ein System zurück, das deine neu gewonnene Energie sofort wieder beansprucht.",
+  "Du hast geschlafen, Abstand gewonnen und vielleicht zum ersten Mal seit Monaten wieder gespürt, wie es dir eigentlich geht. Doch kaum beginnt der Alltag, greifen dieselben Abläufe: die gleiche Verantwortung, die gleichen unausgesprochenen Grenzen und die gleichen Erwartungen an dich selbst.",
+];
+
+const SECTIONS: { h2: string; blocks: Block[] }[] = [
   {
     h2: "Wenn Urlaub zum Wartungsfenster wird",
-    p: [
+    blocks: [
       "Während meiner Zeit am Gericht durfte ich dieses Phänomen immer wieder beobachten. Auf meine Frage, ob Kollegen verreisen würden, folgte häufig dieselbe Antwort: Nein. Einfach zu Hause bleiben, schlafen und all die Dinge erledigen, zu denen sie sonst nicht kommen.",
       "Der berufliche Kalender wurde gegen eine private To-do-Liste ausgetauscht. Liegengebliebenes wurde aufgearbeitet, Schlaf nachgeholt und die eigene Funktionsfähigkeit langsam wiederhergestellt.",
       "Anschließend kehrten sie zurück. Ausgeschlafener. Aber nicht unbedingt erholt.",
@@ -34,7 +41,7 @@ const SECTIONS: { h2: string; p: string[] }[] = [
   },
   {
     h2: "Warum du deine Bedürfnisse oft erst in der Erschöpfung wahrnimmst",
-    p: [
+    blocks: [
       "Solange du leistungsfähig bist, lassen sich viele Signale übergehen. Du kannst Müdigkeit kompensieren, innere Anspannung kontrollieren und fehlende Motivation mit Disziplin beantworten.",
       "Deine Bedürfnisse verschwinden dadurch nicht. Sie erhalten lediglich keinen Raum, solange dein Alltag keine unmittelbare Konsequenz von dir verlangt.",
       "Erst wenn dein Körper dich zum Anhalten zwingt, wird spürbar, was du vorher erfolgreich in deinen Tagesablauf integriert hast: die permanente Anspannung, die Gereiztheit, das Bedürfnis nach Rückzug oder das Gefühl, selbst in freien Momenten nicht wirklich abschalten zu können.",
@@ -45,25 +52,71 @@ const SECTIONS: { h2: string; p: string[] }[] = [
   },
   {
     h2: "Erholung verändert nicht das System",
-    p: [
+    blocks: [
       "Eine Pause unterbricht lediglich deinen Alltag. Sie verhandelt ihn nicht neu.",
       "Sie verändert weder deinen Kalender noch deine Rolle. Sie spricht keine Grenze aus, beendet keine Verpflichtung und nimmt dir keine Verantwortung ab, die du längst nicht mehr tragen möchtest.",
       "Deshalb kannst du dich im Urlaub leichter fühlen und nach dem Urlaub wieder erschöpft sein. Deine Erholung war nicht wirkungslos, aber dein System wartet unverändert auf dich.",
+      "Vielleicht...",
+      {
+        list: [
+          "führst du weiterhin Gespräche, die dich Kraft kosten.",
+          "hältst du Aufgaben aufrecht, die längst delegiert oder beendet werden müssten.",
+          "erfüllst du Erwartungen, die niemand mehr offen an dich stellt, die du selbst aber noch immer als verbindlich behandelst.",
+        ],
+      },
+      "Deine neu gewonnene Energie fließt dann nicht in Veränderung. Sie wird dafür eingesetzt, das Bestehende erneut zu stabilisieren.",
+      "Erholung kann dir zeigen, wie sich dein Leben ohne permanenten Druck anfühlen könnte. Sie kann die Entscheidung, die daraus entstehen müsste, jedoch nicht für dich treffen.",
+    ],
+  },
+  {
+    h2: "Wann aus Regeneration wirkliche Veränderung wird",
+    blocks: [
+      "Eine entscheidende Frage möchte ich dir gerne mitgeben: Was konnte ich mit Abstand wahrnehmen, das ich im Alltag regelmäßig übergehe?",
+      "Vielleicht hast du im Urlaub bemerkt, wie viel ruhiger du wirst, wenn du nicht permanent erreichbar bist. Wie wenig du bestimmte Aufgaben vermisst. Oder wie schwer allein der Gedanke an deine Rückkehr wiegt.",
+      "Diese Wahrnehmungen sind keine vorübergehenden Begleiterscheinungen deiner Auszeit. Sie sind wichtige Informationen über das Leben, in das du zurückkehrst.",
+      "Aus Regeneration wird Veränderung, wenn du aus diesen Informationen eine Konsequenz ableitest:",
+      {
+        list: [
+          "eine Grenze, die nicht nur innerlich erkannt, sondern ausgesprochen wird.",
+          "eine Verantwortung, die du neu verteilst.",
+          "ein Gespräch, das du nicht länger verschiebst.",
+          "eine Struktur, die du nicht weiter aufrechterhältst, nur weil sie objektiv funktioniert.",
+        ],
+      },
+      "Diese gewonnenen Erkenntnisse sind eine Chance, dein bestehendes System präzise neu auszurichten. Step by step, damit die Veränderung auch langfristig Bestand hat.",
+      { strong: "One last shift:", text: "Vielleicht brauchst du nicht die nächste Pause." },
+      "Sondern dein Alltag braucht Veränderung, damit du dich nicht immer wieder von ihm erholen musst.",
+      "Welche Struktur in deinem Alltag verbraucht regelmäßig die Energie, die du dir mühsam zurückholst?",
     ],
   },
 ];
 
-const OTHER_H2 = [
-  "Veränderung als Führungsaufgabe beginnt bei dir selbst",
-  "Erkenntnis erklärt. Eine Entscheidung richtet aus.",
-  "Das Alte klingt häufig vernünftig",
-  "Eine Entscheidung muss auch danach geführt werden",
-];
+function Blocks({ blocks }: { blocks: Block[] }) {
+  return (
+    <>
+      {blocks.map((b, i) =>
+        typeof b === "string" ? (
+          <p key={i}>{b}</p>
+        ) : "list" in b ? (
+          <ul key={i}>
+            {b.list.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        ) : (
+          <p key={i}>
+            <strong>{b.strong}</strong> {b.text}
+          </p>
+        ),
+      )}
+    </>
+  );
+}
 
 export default function BlogPost() {
   return (
     <>
-      <Header nav={SUBPAGE_NAV} current="Blog" />
+      <Header current="Blog" />
 
       <main className="sub">
         <article>
@@ -87,97 +140,24 @@ export default function BlogPost() {
             </div>
           </Reveal>
 
-          <div className="mx-auto max-w-[760px] px-6 pb-20 pt-12 md:px-8 md:pb-28 md:pt-16">
-            <CapSwitch>
-              <div className="post-body">
-                <p className="!mt-10">
-                  Du kommst nach ein oder zwei Wochen zurück und bist nach dem Urlaub wieder erschöpft. Hello,
-                  Post-Holiday-Syndrom.
-                </p>
-                <p>
-                  Doch vielleicht liegt es nicht daran, dass du dich im Urlaub falsch erholt hast. Vielleicht kehrst du
-                  lediglich in ein System zurück, das deine neu gewonnene Energie sofort wieder beansprucht.
-                </p>
-                <p>
-                  Du hast geschlafen, Abstand gewonnen und vielleicht zum ersten Mal seit Monaten wieder gespürt, wie
-                  es dir eigentlich geht. Doch kaum beginnt der Alltag, greifen dieselben Abläufe: die gleiche
-                  Verantwortung, die gleichen unausgesprochenen Grenzen und die gleichen Erwartungen an dich selbst.
-                </p>
-
-                {SECTIONS.map((s) => (
-                  <section key={s.h2} className="contents">
-                    <h2>{s.h2}</h2>
-                    {s.p.map((t) => (
-                      <p key={t}>{t}</p>
-                    ))}
-                  </section>
-                ))}
-
-                <p className="!mt-10 text-[0.9rem] !text-brown-soft">[ … Auszug für die Demo – der Artikel geht hier weiter ]</p>
-              </div>
-
-              {/* ───────── Nur für den Kickoff: weitere Beispiele + technische Umsetzung ───────── */}
-              <aside className="mt-20 border border-dashed border-gold-line bg-cream-soft px-6 py-9 md:px-10 md:py-12">
-                <span className="label text-brown-soft">Hinweis zur Vorschau · nicht Teil des Beitrags</span>
-
-                <p className="display mt-6 text-[1.25rem] leading-[1.3] text-brown md:text-[1.5rem]">
-                  Dieselbe Gestaltung mit den Überschriften deines zweiten Artikels
-                </p>
-                <div className="mt-2">
-                  {OTHER_H2.map((t) => (
-                    <p key={t} className="h2-specimen !mt-7">
-                      {t}
-                    </p>
-                  ))}
-                </div>
-
-                <p className="display mt-14 text-[1.25rem] leading-[1.3] text-brown md:text-[1.5rem]">
-                  So ist dieser Beitrag technisch aufgebaut
-                </p>
-                <table className="spec-table mt-5">
-                  <tbody>
-                    <tr>
-                      <th scope="row">Beitragstitel</th>
-                      <td>Die einzige H1 der Seite – steht nicht noch einmal im Text.</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">SEO-Titel</th>
-                      <td>{SEO_TITLE}</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Meta Description</th>
-                      <td>{META}</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">URL / Slug</th>
-                      <td>
-                        <code>{SLUG}</code>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Beitragsbild</th>
-                      <td>Mit eigenem Alt-Text (hier: „{IMG_ALT}“).</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Kapitel</th>
-                      <td>Echte H2-Überschriften – jede Überschrift ist ein einziges, zusammenhängendes H2-Element.</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Anfangsbuchstabe</th>
-                      <td>
-                        Bodoni Moda, nur per CSS gestaltet (<code>h2::first-letter</code>) – kein Bild, kein eigenes
-                        Textelement, auf dem Smartphone deutlich kleiner, nur bei H2.
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </aside>
-            </CapSwitch>
+          {/* H2: the client's choice of 29 Nov — heavy Bodoni initial, the rest of the heading in Manrope
+              (one real h2 element, the letter is styled by CSS only). The article is never hidden behind
+              a scroll animation. */}
+          <div className="post mx-auto max-w-[760px] px-6 pb-20 pt-12 md:px-8 md:pb-28 md:pt-16" data-cap="2">
+            <div className="post-body">
+              <Blocks blocks={INTRO} />
+              {SECTIONS.map((s) => (
+                <section key={s.h2} className="contents">
+                  <h2>{s.h2}</h2>
+                  <Blocks blocks={s.blocks} />
+                </section>
+              ))}
+            </div>
           </div>
         </article>
       </main>
 
-      <Footer nav={SUBPAGE_NAV} />
+      <Footer />
     </>
   );
 }

@@ -22,7 +22,7 @@ export default function BindingBox({ title, children }: { title: string; childre
           aria-controls="verbindlich-panel"
           onClick={() => setOpen((v) => !v)}
         >
-          <span className="display text-[1.12rem] leading-[1.3] text-burgundy">{title}</span>
+          <span className="bind-title">{title}</span>
           <span className="faq-icon" aria-hidden="true" />
         </button>
       </h4>

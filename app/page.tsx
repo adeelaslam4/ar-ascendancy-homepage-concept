@@ -153,7 +153,7 @@ export default function Home() {
 
           {/* Both actions together, beneath the two offers */}
           <Stagger className="mt-14 flex flex-col items-center gap-6 md:mt-16">
-            <a data-s href="#angebot" className="textlink" title="Verlinkung zur Angebotsseite">
+            <a data-s href="/angebot" className="textlink" title="Zur Angebotsseite">
               Mehr dazu
               <Arrow />
             </a>
