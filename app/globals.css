@@ -1596,10 +1596,12 @@ body {
 @media (min-width: 768px) { .quote-script { font-size: 2rem; } }
 @media (min-width: 1280px) { .quote-script { font-size: 2.3rem; } }
 
-/* "Mental Reconditioning" text: line breaks on wide screens, paragraph breaks on phones */
+/* "Mental Reconditioning" text: new lines before "Step by step" and "Metacognition".
+   On phones only "Step by step" opens a new paragraph; the gap before "Metacognition" was taken out again
+   at the client's request (1 Dec): it starts on the next line, so the passage is shorter to scroll. */
 .mr-flow > span { display: block; }
 @media (max-width: 767px) {
-  .mr-flow > span + span { margin-top: 1.25rem; }
+  .mr-flow > span:nth-child(2) { margin-top: 1.25rem; }
 }
 
 /* Self-presentation on the offer page: running text, a touch larger than body copy, no headline */
