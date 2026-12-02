@@ -105,7 +105,7 @@ export default function AboutEn() {
             <Chapter
               mark="2023"
               photo={
-                <Reveal variant="image">
+                <Reveal variant="image" className="mat">
                   <figure className="frame drift aspect-[4/5]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={ABOUT_PHOTOS.two} alt="Alina Rogall" loading="lazy" />
@@ -159,7 +159,9 @@ export default function AboutEn() {
                 reality.
               </p>
               <p>For me there was only this one option, because I knew:</p>
-              <p className="about-say">Nobody’s coming to rescue you. You have to do this on your own.</p>
+              <p className="about-say is-pair">
+                <span>Nobody’s coming to rescue you.</span> <span>You have to do this on your own.</span>
+              </p>
               <p className="about-after-say">That was transformative leadership at the highest level.</p>
             </Chapter>
 

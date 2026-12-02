@@ -1894,3 +1894,51 @@ body {
 
 /* Underline taken over from the client's board (offer lists) */
 .rich-u { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+
+/* ─── About + blog overview, third pass (2 Dec) ─── */
+/* The picture beside the 2023 part: larger, and with the same fine offset frame as her other portraits */
+.chapter-photo .mat { margin-right: 22px; margin-bottom: 22px; }
+@media (min-width: 1024px) {
+  .chapter { grid-template-columns: minmax(0, 2.6fr) minmax(0, 6fr) minmax(0, 3.4fr); }
+  .chapter-photo { padding-left: 2.5rem; padding-bottom: calc(5.5rem - 22px); }
+}
+@media (min-width: 1280px) { .chapter-photo { padding-left: 3rem; } }
+
+/* Her two-sentence line: one sentence per line on every screen, sized so the longer one always fits
+   (14.3 = width of the longer sentence in ems of this face) */
+.about-body .about-say.is-pair { text-wrap: wrap; font-size: min(1.9rem, calc((100vw - 3rem) / 14.3)); }
+.about-body .about-say.is-pair > span { display: block; white-space: nowrap; }
+@media (min-width: 768px) { .about-body .about-say.is-pair { font-size: 1.9rem; } }
+@media (min-width: 1024px) {
+  .about-body .about-say.is-pair { font-size: min(2.15rem, calc(((100vw - 7rem) * 0.5 - 3.5rem) / 14.3)); }
+}
+@media (min-width: 1280px) { .about-body .about-say.is-pair { font-size: 2.15rem; } }
+
+/* Phones and tablets have no side line: there each year stands on a fine gold line of its own,
+   so the stations still read as one journey */
+@media (max-width: 1023.98px) {
+  .chapter-mark { display: flex; align-items: center; gap: 1.1rem; }
+  .chapter-mark::after { content: ""; flex: 1; height: 1px; background: var(--color-gold-line); }
+}
+
+/* Blog overview: the long title of the newest article breaks into even lines and stays at four on wide screens */
+.post-feature-card h2 { text-wrap: balance; }
+@media (min-width: 1280px) {
+  .post-feature-card { padding: 3.25rem 3rem 3.5rem; }
+  .post-feature-card h2 { font-size: 1.85rem; }
+}
+@media (min-width: 1400px) { .post-feature-card h2 { font-size: 2.05rem; } }
+
+/* About headline: stays inside its column on the narrowest phones too; the English line is longer,
+   so it is set a little smaller to fill the column to the same degree as the German one */
+@supports (font-size: 1cqw) {
+  .about-h1 { font-size: clamp(1.3rem, 8.7cqw, 4.7rem); }
+  [lang="en"] .about-hero-copy .about-h1 { font-size: clamp(1.2rem, 8cqw, 4.3rem); }
+}
+/* small laptops and tablets held sideways: the card is narrow there, so the title is set smaller and the picture taller */
+@media (min-width: 900px) and (max-width: 1279.98px) {
+  .post-feature-img { aspect-ratio: 4 / 3; }
+  .post-feature-card { padding: 2.5rem 2.25rem 2.75rem; }
+  .post-feature-card h2 { font-size: 1.6rem; }
+}
+@media (max-width: 639.98px) { .post-feature-card h2 { font-size: 1.34rem; line-height: 1.2; } }

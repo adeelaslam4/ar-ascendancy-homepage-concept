@@ -114,7 +114,7 @@ export default function About() {
               mark="2023"
               photo={
                 /* on the board this picture sits to the right of the closing lines of this part */
-                <Reveal variant="image">
+                <Reveal variant="image" className="mat">
                   <figure className="frame drift aspect-[4/5]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={ABOUT_PHOTOS.two} alt="Alina Rogall" loading="lazy" />
@@ -175,8 +175,8 @@ export default function About() {
               </p>
               {/* one paragraph of three lines on the board; her bold middle line is the refrain */}
               <p>Für mich gab es nur diese eine Option, weil ich wusste:</p>
-              <p className="about-say" lang="en">
-                Nobody’s coming to rescue you. You have to do this on your own.
+              <p className="about-say is-pair" lang="en">
+                <span>Nobody’s coming to rescue you.</span> <span>You have to do this on your own.</span>
               </p>
               <p className="about-after-say">Das war transformative Führung auf höchstem Niveau.</p>
             </Chapter>
