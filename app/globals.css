@@ -1891,3 +1891,6 @@ body {
 .post-card.is-placeholder .textlink { opacity: 0.6; }
 @media (min-width: 1280px) { .about-body .about-say.is-big { font-size: 3rem; line-height: 1.12; } }
 @media (min-width: 1400px) { .chapter-mark span { font-size: 5.4rem; } }
+
+/* Underline taken over from the client's board (offer lists) */
+.rich-u { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }

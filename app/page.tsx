@@ -187,7 +187,7 @@ export default function Home() {
                     <p className="text-[1.05rem] font-semibold text-brown">Alina Rogall</p>
                     <p className="mt-1 text-[0.95rem] text-brown-soft">Founder &amp; CEO, A.R. ASCENDANCY · Berlin</p>
                   </div>
-                  <a href="#ueber-mich-seite" className="textlink mt-9" title="Verlinkung zur About-me-Seite">
+                  <a href="/about" className="textlink mt-9" title="Zur About-Seite">
                     Read my story
                     <Arrow />
                   </a>

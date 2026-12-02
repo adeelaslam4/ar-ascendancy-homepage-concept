@@ -5,7 +5,7 @@ export const BLOG_DEMO = "/blog/nach-dem-urlaub-wieder-erschoepft";
 /** The About page (/about) and the blog overview (/blog) exist as first designs but are not linked yet.
     Set to true once Penaxis has released them to the client: the menu, "Read my story" on the homepage
     and "Alle Beiträge" under the article then lead to them. */
-export const NEW_PAGES_LIVE = false;
+export const NEW_PAGES_LIVE = true; // released to the client on 2 Dec
 const ABOUT_HREF = NEW_PAGES_LIVE ? "/about" : "/#ueber-mich";
 const BLOG_HREF = NEW_PAGES_LIVE ? "/blog" : BLOG_DEMO;
 

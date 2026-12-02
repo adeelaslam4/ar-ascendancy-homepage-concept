@@ -76,7 +76,7 @@ export const PLANS: Plan[] = [
       { text: "Conscious Leadership, durch den Change" },
       { text: "Begleitung durch konkrete Veränderungsphasen" },
       { text: "Metacognition" },
-      { text: "Deconditioning der in dieser Zusammenarbeit geltenden Limitierungen" },
+      { text: "Deconditioning der __in dieser Zusammenarbeit geltenden Limitierungen__" }, // underlined on her board
       { text: "intensives Mental Rehearsal" },
       { text: "Formulierung deiner persönlichen Autosuggestion*" },
       { text: "Suggestion* im Call, auf Wunsch, inkl. Induktionsprozess" },
