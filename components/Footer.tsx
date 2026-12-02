@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { NAV, NAV_EN, type NavItem } from "@/lib/nav";
+import { FOOTER_NAV, FOOTER_NAV_EN, type NavItem } from "@/lib/nav";
 
 const LEGAL = [
   { label: "Impressum", href: "#impressum" },
@@ -36,7 +36,7 @@ function IconMail() {
 export default function Footer({ nav, lang = "de" }: { nav?: NavItem[]; lang?: "de" | "en" } = {}) {
   const t = T[lang];
   const legal = lang === "en" ? LEGAL_EN : LEGAL;
-  nav = nav ?? (lang === "en" ? NAV_EN : NAV);
+  nav = nav ?? (lang === "en" ? FOOTER_NAV_EN : FOOTER_NAV);
   return (
     <footer className="bg-cream-soft px-4 pb-5 pt-5 md:px-8 md:pb-8 md:pt-8 lg:px-12">
       <div className="relative mx-auto max-w-[1400px]">

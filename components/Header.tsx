@@ -89,9 +89,9 @@ export default function Header({ nav, current, lang = "de" }: { nav?: NavItem[];
         </Link>
 
         {/* Desktop nav */}
-        {/* from 1280px the button is back in the bar (client, 1 Dec); the menu closes up a little there so the six
-            entries, the language switch and the button share one line */}
-        <nav className="hidden items-center gap-8 lg:flex lg:gap-9 xl:gap-[1.45rem] min-[1400px]:gap-9" aria-label={t.main}>
+        {/* from 1280px the button is in the bar (client, 1 Dec); five entries, the language switch and the button
+            share one line at every width */}
+        <nav className="hidden items-center gap-8 lg:flex lg:gap-9" aria-label={t.main}>
           {nav.map((n) => (
             <a
               key={n.label}
