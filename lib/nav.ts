@@ -20,15 +20,34 @@ export const NAV: NavItem[] = [
   { label: "Kontakt", href: "#kontakt" },
 ];
 
-/** English menu for the trial translation (/en). */
+/** English version: every German page has its English counterpart under /en. */
+export const BLOG_DEMO_EN = "/en/blog/why-rest-is-not-enough";
+
 export const NAV_EN: NavItem[] = [
   { label: "Home", href: "/en" },
-  { label: "1:1", href: "/angebot", title: "1:1 – offer page (German for now)" },
-  { label: "About", href: ABOUT_HREF },
-  { label: "Speaking", href: "/#speaking" },
-  { label: "Blog", href: BLOG_HREF },
+  { label: "1:1", href: "/en/offers", title: "1:1 – offers" },
+  { label: "About", href: "/en/about" },
+  { label: "Speaking", href: "/en#speaking" },
+  { label: "Blog", href: "/en/blog" },
   { label: "Contact", href: "#kontakt" },
 ];
+
+/** German address ↔ English address of the same page (used by the DE | EN switch). */
+const PAIRS: [string, string][] = [
+  ["/", "/en"],
+  ["/angebot", "/en/offers"],
+  ["/about", "/en/about"],
+  ["/blog", "/en/blog"],
+  [BLOG_DEMO, BLOG_DEMO_EN],
+];
+
+/** The same page in the other language; falls back to that language's homepage. */
+export function otherLanguagePath(pathname: string, to: "de" | "en"): string {
+  const path = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  const hit = PAIRS.find(([de, en]) => (to === "en" ? de === path : en === path));
+  if (hit) return to === "en" ? hit[1] : hit[0];
+  return to === "en" ? "/en" : "/";
+}
 
 /** @deprecated kept so older imports keep working */
 export const SUBPAGE_NAV = NAV;

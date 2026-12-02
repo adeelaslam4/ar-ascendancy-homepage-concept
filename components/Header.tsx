@@ -2,36 +2,38 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CALENDLY } from "@/lib/links";
-import { NAV, NAV_EN, type NavItem } from "@/lib/nav";
+import { NAV, NAV_EN, otherLanguagePath, type NavItem } from "@/lib/nav";
 
 const T = {
-  de: { home: "A.R. ASCENDANCY – Startseite", main: "Hauptnavigation", lang: "Sprache", cta: "Kostenfreies Erstgespräch", ctaTitle: "Link zu Calendly", close: "Menü schließen", open: "Menü öffnen", mobile: "Mobile Navigation", toDe: "Deutsche Version", toEn: "English version (preview of the homepage top)" },
+  de: { home: "A.R. ASCENDANCY – Startseite", main: "Hauptnavigation", lang: "Sprache", cta: "Kostenfreies Erstgespräch", ctaTitle: "Link zu Calendly", close: "Menü schließen", open: "Menü öffnen", mobile: "Mobile Navigation", toDe: "Deutsche Version", toEn: "English version" },
   en: { home: "A.R. ASCENDANCY – Home", main: "Main navigation", lang: "Language", cta: "Free initial consultation", ctaTitle: "Link to Calendly", close: "Close menu", open: "Open menu", mobile: "Mobile navigation", toDe: "Deutsche Version", toEn: "English version" },
 };
 
-/** DE | EN. The current language is plain text, the other one is a link. */
+/** DE | EN. The current language is plain text, the other one links to the same page in that language. */
 function LangSwitch({ lang, className }: { lang: "de" | "en"; className: string }) {
   const t = T[lang];
+  const pathname = usePathname() || "/";
   return (
     <span className={className} aria-label={t.lang}>
       {lang === "de" ? (
         <span className="text-brown" aria-current="true">DE</span>
       ) : (
-        <Link href="/" hrefLang="de" title={t.toDe} className="transition-colors duration-300 hover:text-burgundy">DE</Link>
+        <Link href={otherLanguagePath(pathname, "de")} hrefLang="de" title={t.toDe} className="transition-colors duration-300 hover:text-burgundy">DE</Link>
       )}
       <span className="h-3 w-px bg-gold-line" />
       {lang === "en" ? (
         <span className="text-brown" aria-current="true">EN</span>
       ) : (
-        <Link href="/en" hrefLang="en" title={t.toEn} className="transition-colors duration-300 hover:text-burgundy">EN</Link>
+        <Link href={otherLanguagePath(pathname, "en")} hrefLang="en" title={t.toEn} className="transition-colors duration-300 hover:text-burgundy">EN</Link>
       )}
     </span>
   );
 }
 
-/** `current` marks the page you are on; `lang="en"` is only used by the English trial page (/en). */
+/** `current` marks the page you are on; `lang="en"` is set by the English pages under /en. */
 export default function Header({ nav, current, lang = "de" }: { nav?: NavItem[]; current?: string; lang?: "de" | "en" } = {}) {
   const t = T[lang];
   nav = nav ?? (lang === "en" ? NAV_EN : NAV);

@@ -4,6 +4,10 @@ import { useEffect, useRef } from "react";
 import { COMPANY, COMPANY_LINES, START, type Plan } from "@/lib/offers";
 import Rich from "./Rich";
 
+/** The fixed sentences the cards need to recognise; German by default, English via lib/offers.en.ts. */
+export type PlanI18n = { start: string; company: string; companyLines: string[]; importantPrefix: string };
+const DE: PlanI18n = { start: START, company: COMPANY, companyLines: COMPANY_LINES, importantPrefix: "Wichtig:" };
+
 function Head({ p, as: Tag = "h3", stack = false }: { p: Plan; as?: "h3" | "span"; stack?: boolean }) {
   return (
     <div className={stack ? "plan-head-stack" : "flex flex-wrap items-center gap-x-4 gap-y-3"}>
@@ -25,14 +29,14 @@ function Included({ p, from = 0, to }: { p: Plan; from?: number; to?: number }) 
   );
 }
 
-function Secret({ p }: { p: Plan }) {
+function Secret({ p, t: i }: { p: Plan; t: PlanI18n }) {
   if (!p.secret) return null;
   return (
     <div className="secret mt-8">
       <p className="plan-name !text-[1.05rem]">{p.secret.title}</p>
       <p className="plan-tag mt-2">{p.secret.tagline}</p>
       {p.secret.text.map((t) => (
-        <p key={t} className={`plan-small mt-3 ${t.startsWith("Wichtig:") ? "italic" : ""}`}>
+        <p key={t} className={`plan-small mt-3 ${t.startsWith(i.importantPrefix) ? "italic" : ""}`}>
           {t}
         </p>
       ))}
@@ -40,7 +44,7 @@ function Secret({ p }: { p: Plan }) {
   );
 }
 
-function Invest({ p }: { p: Plan }) {
+function Invest({ p, t: i }: { p: Plan; t: PlanI18n }) {
   return (
     <div className="mt-8 border-t border-gold-line/70 pt-7">
       <p className="plan-h">{p.invest}</p>
@@ -53,9 +57,9 @@ function Invest({ p }: { p: Plan }) {
       {p.after.map((t) => (
         <p
           key={t}
-          className={`plan-small mt-4 ${t === START ? "italic" : ""} ${t === COMPANY ? "!font-semibold !text-brown" : ""}`}
+          className={`plan-small mt-4 ${t === i.start ? "italic" : ""} ${t === i.company ? "!font-semibold !text-brown" : ""}`}
         >
-          {t === COMPANY ? COMPANY_LINES.map((l) => <span key={l} className="block">{l}</span>) : t}
+          {t === i.company ? i.companyLines.map((l) => <span key={l} className="block">{l}</span>) : t}
         </p>
       ))}
     </div>
@@ -90,7 +94,7 @@ function Lead({ p }: { p: Plan }) {
 }
 
 /** Layout 1 — as on the client's board: three offers side by side, everything visible. */
-function Board({ plans, binding }: { plans: Plan[]; binding?: React.ReactNode }) {
+function Board({ plans, binding, i18n }: { plans: Plan[]; binding?: React.ReactNode; i18n: PlanI18n }) {
   const ref = useRef<HTMLDivElement | null>(null);
 
   // The offers differ a lot in length. Each shorter card scrolls normally until its end is on screen,
@@ -124,8 +128,8 @@ function Board({ plans, binding }: { plans: Plan[]; binding?: React.ReactNode })
             <Included p={p} />
           </div>
           {p.footnote ? <p className="plan-small mt-5">{p.footnote}</p> : null}
-          <Secret p={p} />
-          <Invest p={p} />
+          <Secret p={p} t={i18n} />
+          <Invest p={p} t={i18n} />
           {i === 0 && binding ? <div className="mt-9">{binding}</div> : null}
         </article>
       ))}
@@ -133,6 +137,14 @@ function Board({ plans, binding }: { plans: Plan[]; binding?: React.ReactNode })
   );
 }
 
-export default function OfferPlans({ plans, binding }: { plans: Plan[]; binding?: React.ReactNode }) {
-  return <Board plans={plans} binding={binding} />;
+export default function OfferPlans({
+  plans,
+  binding,
+  i18n = DE,
+}: {
+  plans: Plan[];
+  binding?: React.ReactNode;
+  i18n?: PlanI18n;
+}) {
+  return <Board plans={plans} binding={binding} i18n={i18n} />;
 }
