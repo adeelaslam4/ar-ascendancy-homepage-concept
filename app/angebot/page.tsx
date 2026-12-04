@@ -510,10 +510,14 @@ export default function Angebot() {
                         wiederkehrende Muster zu erkennen &amp; Klarheit für deine nächsten Schritte zu gewinnen.
                       </p>
                     </div>
-                    <div>
+                    <div className="@container">
                       <div className="flex flex-wrap items-center gap-3">
                         <p className="plan-h">Telegram Support-Slot</p>
-                        <span className="pill-note">24 Std. Antwortzeit</span>
+                        {/* "Montag-Freitag" added at the client's request (4 Dec) */}
+                        <span className="pill-note is-two">
+                          <span>24 Std. Antwortzeit</span>{" "}
+                          <span>Montag-Freitag</span>
+                        </span>
                       </div>
                       <p className="plan-small mt-3">
                         konkretes Thema inklusive meiner persönlichen Antwort und eines kurzen Follow-ups.

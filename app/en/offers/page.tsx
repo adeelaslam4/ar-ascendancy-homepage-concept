@@ -488,10 +488,13 @@ export default function OffersEn() {
                         &amp; gaining clarity for your next steps.
                       </p>
                     </div>
-                    <div>
+                    <div className="@container">
                       <div className="flex flex-wrap items-center gap-3">
                         <p className="plan-h">Telegram Support-Slot</p>
-                        <span className="pill-note">24 h response time</span>
+                        <span className="pill-note is-two">
+                          <span>24 h response time</span>{" "}
+                          <span>Monday-Friday</span>
+                        </span>
                       </div>
                       <p className="plan-small mt-3">
                         a specific topic including my personal reply and a short follow-up.

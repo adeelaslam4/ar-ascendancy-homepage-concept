@@ -1942,3 +1942,11 @@ body {
   .post-feature-card h2 { font-size: 1.6rem; }
 }
 @media (max-width: 639.98px) { .post-feature-card h2 { font-size: 1.34rem; line-height: 1.2; } }
+
+/* Response-time label with a second part ("Montag-Freitag", client 4 Dec): one line where the box is wide
+   enough, otherwise the two parts stand one above the other inside the same outline */
+.pill-note.is-two { column-gap: 0.6em; border-radius: 1.1rem; }
+.pill-note.is-two > span { white-space: nowrap; }
+@container (max-width: 300px) {
+  .pill-note.is-two { flex-direction: column; align-items: center; row-gap: 0.12rem; padding: 0.4rem 0.95rem; }
+}
