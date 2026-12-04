@@ -12,7 +12,7 @@ import { BLOG_DEMO } from "@/lib/nav";
 export const metadata: Metadata = {
   title: "Blog | A.R. ASCENDANCY",
   description:
-    "Der Blog von A.R. ASCENDANCY: Beiträge von Alina Rogall zu Klarheit, Entscheidungen, Selbstführung und Veränderung.",
+    "Der Blog von A.R. ASCENDANCY: Beiträge von Alina Rogall zu Klarheit, Entscheidungen, Selbstführung und Veränderung.",
 };
 
 /* Layout after the client's example (her screenshot "Blog-Designbeispiel", 29 Nov):

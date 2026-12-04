@@ -17,9 +17,13 @@ export default function Drift() {
       const vh = window.innerHeight;
       for (const el of els) {
         const r = el.getBoundingClientRect();
-        const center = r.top + r.height / 2;
-        const t = (center - vh / 2) / vh; // -0.5 … 0.5 across the viewport
-        el.style.setProperty("--drift", `${(-t * 28).toFixed(1)}px`);
+        if (r.bottom < -80 || r.top > vh + 80) continue; // off screen: leave it alone
+        // measure where the element sits without its own drift, so the value never feeds back into itself
+        const own = parseFloat(el.style.getPropertyValue("--drift")) || 0;
+        const center = r.top - own + r.height / 2;
+        const t = Math.max(-0.6, Math.min(0.6, (center - vh / 2) / vh)); // -0.5 … 0.5 across the viewport
+        const next = Math.round(-t * 20);
+        if (next !== own) el.style.setProperty("--drift", `${next}px`);
       }
     };
     const onScroll = () => {

@@ -39,6 +39,8 @@ export const PHOTOS = {
   speaking: img(EXISTING_SITE_IMAGE_IDS[PICKS.speaking], 1400, "4:5", "warm"),
   /** faint photographic ground behind the Haltung claim */
   haltung: img(EXISTING_SITE_IMAGE_IDS[PICKS.haltung], 1800, "16:7", "warm"),
+  /** faint ground behind the final call to action — placeholder until the client has chosen the photograph */
+  cta: img(EXISTING_SITE_IMAGE_IDS[6], 1800, "16:7", "warm"),
 };
 
 /** Photographs for the Angebotsseite demo — same existing photographs, other crops (placeholders until the picture briefing). */
@@ -57,6 +59,8 @@ export const OFFER_PHOTOS = {
 /** About page — the two existing portraits in other crops (placeholders until the picture briefing). */
 export const ABOUT_PHOTOS = {
   one: img(EXISTING_SITE_IMAGE_IDS[PICKS.hero], 1200, "4:5", "portrait"),
-  two: img(EXISTING_SITE_IMAGE_IDS[PICKS.story], 1200, "4:5", "portrait"),
+  /** beside "I was locked in. For years." — on her board, missing until 4 Dec (placeholder) */
+  locked: img(EXISTING_SITE_IMAGE_IDS[PICKS.story], 1200, "4:5", "portrait"),
+  two: img(EXISTING_SITE_IMAGE_IDS[PICKS.hero], 1200, "4:5", "portrait"),
   three: img(EXISTING_SITE_IMAGE_IDS[PICKS.hero], 1200, "4:5", "portrait"),
 };

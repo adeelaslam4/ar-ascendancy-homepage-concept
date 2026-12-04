@@ -128,7 +128,7 @@ export default function BlogPost() {
               <span className="label text-brown-soft">Blog</span>
             </Reveal>
             <Reveal delay={80}>
-              <h1 className="display mt-7 text-[2rem] leading-[1.14] text-brown [text-wrap:balance] sm:text-[2.6rem] lg:text-[3.4rem]">
+              <h1 className="display mt-7 text-[2.4rem] leading-[1.12] text-brown [text-wrap:balance] sm:text-[2.6rem] lg:text-[3.4rem]">
                 {H1}
               </h1>
             </Reveal>

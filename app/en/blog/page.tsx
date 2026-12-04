@@ -12,7 +12,7 @@ import { BLOG_DEMO_EN } from "@/lib/nav";
 export const metadata: Metadata = {
   title: "Blog | A.R. ASCENDANCY",
   description:
-    "The A.R. ASCENDANCY blog: articles by Alina Rogall on clarity, decisions, self-leadership and change.",
+    "The A.R. ASCENDANCY blog: articles by Alina Rogall on clarity, decisions, self-leadership and change.",
 };
 
 /* English version of the blog overview (app/blog/page.tsx): same layout and classes, translated text. */

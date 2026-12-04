@@ -121,7 +121,7 @@ const OUTCOMES = [
 
 const FAQ: FaqEntry[] = [
   {
-    q: "Wie läuft das Coaching von Führungskräften bei A.R. ASCENDANCY konkret ab?",
+    q: "Wie läuft das Coaching von Führungskräften bei A.R. ASCENDANCY konkret ab?",
     a: "Mein Coaching von Führungskräften findet je nach gewähltem Angebot über **6 Wochen, 12 Wochen oder 6 Monate** statt. In regelmäßigen 1:1 Sessions arbeiten wir an Klarheit, Entscheidungsfindung, Self-Leadership und nachhaltiger Veränderung. **CLARITY INTENSIVE** konzentriert sich auf eine konkrete Entscheidung und erste Impulse aus dem Mental Reconditioning. In **ASCENT** durchlaufen wir den Mental-Reconditioning-Prozess deutlich tiefer und begleiten die Umsetzung über 12 Wochen. **ASCENDANCY** verbindet die intensive 1:1 Begleitung über sechs Monate zusätzlich mit dem Secret Space und einer langfristigen Verkörperung deiner persönlichen und beruflichen Veränderung. Je nach Angebot begleiten dich außerdem der Clarity Mirror und persönliche Telegram Support-Slots zwischen den Sessions.",
   },
   {
@@ -179,10 +179,16 @@ export default function Angebot() {
                   Perspektiven und Denkweisen zu durchbrechen und neu zu definieren, was für dich möglich ist.
                 </p>
               </Reveal>
+              <Reveal delay={520}>
+                <a href={CALENDLY} className="btn btn-solid mt-10" title="Kostenfreies Erstgespräch – Calendly">
+                  Kostenfreies Erstgespräch vereinbaren
+                  <Arrow />
+                </a>
+              </Reveal>
             </div>
             <Reveal variant="image" delay={150} className="mx-auto w-full max-w-[420px] pr-4 pt-4 md:col-span-5 md:max-w-none md:pl-4 lg:pl-10">
               <div className="arch-wrap">
-              <figure className="frame drift aspect-[4/5]">
+              <figure className="frame drift ratio">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={OFFER_PHOTOS.intro}
@@ -248,8 +254,8 @@ export default function Angebot() {
           <div className={`${WRAP} py-24 md:py-32`}>
             <div className="grid items-center gap-14 md:grid-cols-12 md:gap-10 lg:gap-20">
               {/* no arch here (client feedback 29 Nov): the arch stays the opening gesture at the top of the page */}
-              <Reveal variant="image" className="mx-auto w-full max-w-[300px] md:col-span-4 md:max-w-none">
-                <figure className="frame drift aspect-[3/4]">
+              <Reveal variant="image" className="mat is-left mx-auto w-full max-w-[300px] md:col-span-4 md:max-w-none">
+                <figure className="frame drift ratio" style={{ ["--ratio" as string]: "133.333%" }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={OFFER_PHOTOS.quote} alt="Alina Rogall im Porträt" loading="lazy" className="h-full w-full object-cover" />
                 </figure>
@@ -262,7 +268,7 @@ export default function Angebot() {
                   </blockquote>
                   <div data-s className="rule-accent mt-9" />
                   <figcaption data-s className="byline mt-6">
-                    Alina Rogall <span className="mx-1 text-gold-line">•</span> Founder &amp; CEO, A.R. ASCENDANCY{" "}
+                    Alina Rogall <span className="mx-1 text-gold-line">•</span> Founder &amp; CEO, A.R. ASCENDANCY{" "}
                     <span className="mx-1 text-gold-line">•</span> Berlin
                   </figcaption>
                 </figure>
@@ -366,7 +372,8 @@ export default function Angebot() {
                 <div>
                   <p className="text-[1rem] tracking-[0.02em] text-brown-soft">&amp; specially for Women:</p>
                   <h2 className="display mt-3 text-[1.75rem] leading-[1.16] text-brown md:text-[2.2rem]">
-                    Cycle-Informed Self-Leadership for the premenopausal years
+                    Cycle-Informed <span className="whitespace-nowrap">Self-Leadership</span> for the{" "}
+                    <span className="whitespace-nowrap">Pre-menopausal</span> Years
                   </h2>
                   <div className="mt-8 space-y-5">
                     <p className="copy">
@@ -377,7 +384,8 @@ export default function Angebot() {
                     <p className="copy">
                       Ich habe an einem 1-wöchigen Seminar zu Fasten und Ernährung mit begleitenden Fachvorträgen
                       teilgenommen, selbst gefastet und die vermittelten Prinzipien anschließend in meinen Alltag
-                      integriert. Während des Fastens hatte ich große Sorge, bestehende Muskelmasse zu verlieren, da
+                      integriert. <span className="block" />
+                      Während des Fastens hatte ich große Sorge, bestehende Muskelmasse zu verlieren, da
                       ich bewusst auf Protein und Creatin verzichtet habe. Ich war selbst überrascht, wie schnell mein
                       Muskelaufbau danach wieder anlief.
                     </p>
@@ -459,7 +467,7 @@ export default function Angebot() {
                     Vision entspricht.
                   </p>
                   <p data-s className="copy story-lead measure">
-                    Aus dieser Story ist <strong className="font-semibold">A.R. ASCENDANCY</strong> entstanden: klar
+                    Aus dieser Story ist <strong className="font-semibold">A.R. ASCENDANCY</strong> entstanden: klar
                     sehen, bewusst entscheiden und die eigene Richtung halten, bis Veränderung zur gelebten Realität
                     wird.
                   </p>
@@ -473,7 +481,7 @@ export default function Angebot() {
                 </div>
               </Stagger>
               <Reveal variant="image" className="mat mx-auto w-full max-w-[420px] md:col-span-5 md:max-w-none md:pr-6">
-                <figure className="frame drift aspect-[4/5]">
+                <figure className="frame drift ratio">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={OFFER_PHOTOS.story} alt="Alina Rogall" loading="lazy" className="h-full w-full object-cover" />
                 </figure>

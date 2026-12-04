@@ -122,7 +122,7 @@ export default function Footer({ nav, lang = "de" }: { nav?: NavItem[]; lang?: "
               </div>
 
               <p className="mt-10 text-[0.72rem] tracking-[0.06em] text-brown-soft md:hidden">
-                © 2026 A.R. ASCENDANCY · Alina Rogall
+                © 2026 A.R. ASCENDANCY · Alina Rogall
               </p>
             </div>
           </div>
@@ -130,7 +130,7 @@ export default function Footer({ nav, lang = "de" }: { nav?: NavItem[]; lang?: "
 
         {/* sits inside the bottom-right notch on desktop */}
         <p className="absolute bottom-6 right-4 hidden text-[0.72rem] tracking-[0.06em] text-brown-soft md:block lg:right-6">
-          © 2026 A.R. ASCENDANCY · Alina Rogall
+          © 2026 A.R. ASCENDANCY · Alina Rogall
         </p>
       </div>
     </footer>

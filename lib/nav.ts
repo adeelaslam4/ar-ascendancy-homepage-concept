@@ -11,28 +11,30 @@ const BLOG_HREF = NEW_PAGES_LIVE ? "/blog" : BLOG_DEMO;
 
 export type NavItem = { label: string; href: string; title?: string };
 
-/** Header menu. No "Startseite" entry (Penaxis, 2 Dec): the logo leads to the homepage. */
+/** Header menu. The home entry is back at the client's request (3 Dec), in its short form "Start". */
 export const NAV: NavItem[] = [
+  { label: "Start", href: "/", title: "Startseite" },
   { label: "1:1", href: "/angebot", title: "1:1 – Angebotsseite" },
   { label: "About", href: ABOUT_HREF },
   { label: "Speaking", href: "/#speaking" },
   { label: "Blog", href: BLOG_HREF },
   { label: "Kontakt", href: "#kontakt" },
 ];
-/** The footer keeps a plain link back to the homepage. */
-export const FOOTER_NAV: NavItem[] = [{ label: "Startseite", href: "/" }, ...NAV];
+/** Footer navigation: the same entries as the header (client 3 Dec). */
+export const FOOTER_NAV: NavItem[] = NAV;
 
 /** English version: every German page has its English counterpart under /en. */
 export const BLOG_DEMO_EN = "/en/blog/why-rest-is-not-enough";
 
 export const NAV_EN: NavItem[] = [
+  { label: "Home", href: "/en" },
   { label: "1:1", href: "/en/offers", title: "1:1 – offers" },
   { label: "About", href: "/en/about" },
   { label: "Speaking", href: "/en#speaking" },
   { label: "Blog", href: "/en/blog" },
   { label: "Contact", href: "#kontakt" },
 ];
-export const FOOTER_NAV_EN: NavItem[] = [{ label: "Home", href: "/en" }, ...NAV_EN];
+export const FOOTER_NAV_EN: NavItem[] = NAV_EN;
 
 /** German address ↔ English address of the same page (used by the DE | EN switch). */
 const PAIRS: [string, string][] = [

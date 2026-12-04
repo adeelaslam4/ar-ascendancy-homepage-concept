@@ -12,7 +12,7 @@ import { CALENDLY } from "@/lib/links";
 export const metadata: Metadata = {
   title: "About – Transformative Führung at its highest level | A.R. ASCENDANCY",
   description:
-    "Alina Rogall, Founder & CEO von A.R. ASCENDANCY: ihre Geschichte von Berlin 2023 bis zur Gründung – transformative Führung, Selbstführung und emotionale Kontrolle.",
+    "Alina Rogall, Founder & CEO von A.R. ASCENDANCY: ihre Geschichte von Berlin 2023 bis zur Gründung – transformative Führung, Selbstführung und emotionale Kontrolle.",
 };
 
 /* All copy is the client's wording from her Miro board ("3. Über Mich", 29 Nov), unchanged and in her order.
@@ -30,30 +30,27 @@ const B = ({ children }: { children: React.ReactNode }) => <strong>{children}</s
 
 const WRAP = "mx-auto max-w-[1400px] px-6 md:px-10 lg:px-14";
 
-/** One station of the journey: the year stays in view beside the text while that part is read. */
+/** One station of the journey. On desktop the text fills the width in two columns ("landscape",
+    client feedback 3 Dec); the year stays in view on the gold line at the left. */
 function Chapter({
   mark,
   end = false,
   final = false,
-  photo,
   children,
 }: {
-  /** year from her text; leave out for a part that continues without a new station */
-  mark?: string;
+  mark: string;
   /** last part of a line: no spacing below */
   end?: boolean;
   /** the last station of the journey: filled gold, like "Ascent" in graphic 1 */
   final?: boolean;
-  photo?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
-    <div className={`chapter${mark ? "" : " is-plain"}${end ? " is-end" : ""}${final ? " is-final" : ""}`}>
+    <div className={`chapter${end ? " is-end" : ""}${final ? " is-final" : ""}`}>
       <div className="chapter-mark" aria-hidden="true">
-        {mark ? <span>{mark}</span> : null}
+        <span>{mark}</span>
       </div>
-      <div className="chapter-text about-body">{children}</div>
-      {photo ? <div className="chapter-photo">{photo}</div> : null}
+      <div className="chapter-text">{children}</div>
     </div>
   );
 }
@@ -84,22 +81,18 @@ export default function About() {
             <Reveal
               variant="image"
               delay={150}
-              className="mx-auto w-full max-w-[400px] pr-4 pt-4 md:col-span-5 md:max-w-none md:pl-4 lg:col-span-4 lg:col-start-9"
+              className="mx-auto w-full max-w-[400px] md:col-span-5 md:max-w-none lg:col-span-4 lg:col-start-9"
             >
               <figure>
-                <div className="arch-wrap">
-                  <div className="frame drift aspect-[4/5]">
+                {/* square gold frame, not the arch (client feedback 3 Dec) */}
+                <div className="mat mr-[22px]">
+                  <div className="frame drift ratio">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={ABOUT_PHOTOS.one}
-                      alt="Alina Rogall, Founder & CEO von A.R. ASCENDANCY"
-                      fetchPriority="high"
-                      className="h-full w-full object-cover"
-                    />
+                    <img src={ABOUT_PHOTOS.one} alt="Alina Rogall, Founder & CEO von A.R. ASCENDANCY" fetchPriority="high" />
                   </div>
                 </div>
-                <figcaption className="byline mt-7">
-                  Alina Rogall <span className="mx-1 text-gold-line">•</span> Founder &amp; CEO, A.R. ASCENDANCY{" "}
+                <figcaption className="byline mt-12">
+                  Alina Rogall <span className="mx-1 text-gold-line">•</span> Founder &amp; CEO, A.R. ASCENDANCY{" "}
                   <span className="mx-1 text-gold-line">•</span> Berlin
                 </figcaption>
               </figure>
@@ -110,20 +103,11 @@ export default function About() {
         {/* ───────── Die Reise, Teil 1 — 2023 ───────── */}
         <section className="bg-cream-soft">
           <div className={`${WRAP} journey py-16 md:py-24`}>
-            <Chapter
-              mark="2023"
-              photo={
-                /* on the board this picture sits to the right of the closing lines of this part */
-                <Reveal variant="image" className="mat">
-                  <figure className="frame drift aspect-[4/5]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={ABOUT_PHOTOS.two} alt="Alina Rogall" loading="lazy" />
-                  </figure>
-                </Reveal>
-              }
-            >
+            <Chapter mark="2023">
+              <div className="spread has-photo">
+              <div className="about-body">
               <p>
-                Je mehr Zeit ich dort mit mir selbst verbrachte, desto bewusster nahm ich wahr, was ich jahrelang
+                Je mehr Zeit ich in Berlin mit mir selbst verbrachte, desto bewusster nahm ich wahr, was ich jahrelang
                 übergangen hatte: meinen Körper, meine Gewohnheiten, meine Beziehungen und schließlich meine gesamte
                 bisherige Lebensführung.
               </p>
@@ -136,6 +120,18 @@ export default function About() {
               <p className="about-say is-big" lang="en">
                 I was locked in. For years.
               </p>
+              </div>
+              <div className="spread-photo">
+                <Reveal variant="image" className="mat">
+                  <figure className="frame drift ratio">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={ABOUT_PHOTOS.locked} alt="Alina Rogall" loading="lazy" />
+                  </figure>
+                </Reveal>
+              </div>
+              </div>
+              <div className="spread">
+              <div className="about-body">
               <p>
                 Durch transformative Führung kam ich meinem inneren Selbst und meiner eigenen Spiritualität immer
                 näher. Ich nutzte auch die <B>Astrologie als persönliches Instrument der Selbstreflexion</B> und
@@ -157,6 +153,8 @@ export default function About() {
                   <span lang="en">I quit the Illusion!</span>
                 </B>
               </p>
+              </div>
+              <div className="about-body">
               <p className="about-lead">Hinter dieser Entwicklung stand aber auch eine sehr verletzte Seite von mir:</p>
               <p>
                 Ich bin mit schwierigen familiären Erfahrungen aufgewachsen. Später prägte mich auch, dass ich über
@@ -174,15 +172,15 @@ export default function About() {
                 Mangel, rein in emotionale Kontrolle und eine neue innere Realität.
               </p>
               {/* one paragraph of three lines on the board; her bold middle line is the refrain */}
+              </div>
+              </div>
+              <div className="spread has-photo is-top">
+              <div className="about-body">
               <p>Für mich gab es nur diese eine Option, weil ich wusste:</p>
               <p className="about-say is-pair" lang="en">
                 <span>Nobody’s coming to rescue you.</span> <span>You have to do this on your own.</span>
               </p>
               <p className="about-after-say">Das war transformative Führung auf höchstem Niveau.</p>
-            </Chapter>
-
-            {/* continues the line without a new station */}
-            <Chapter>
               <p>
                 Je länger ich in Berlin lebte und mich Stück für Stück aus dieser Prägung löste, desto mehr entstand
                 in mir etwas vollkommen Gegenteiliges: <B>wahre Fülle.</B> Nicht, weil plötzlich im Außen alles da
@@ -195,18 +193,34 @@ export default function About() {
                 Mit meiner Selbstführung begann ich aus einer anderen inneren Grundlage heraus zu denken, zu wählen
                 und schließlich auch zu kreieren.
               </p>
+              </div>
+              <div className="spread-photo">
+                <Reveal variant="image" className="mat">
+                  <figure className="frame drift ratio">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={ABOUT_PHOTOS.two} alt="Alina Rogall" loading="lazy" />
+                  </figure>
+                </Reveal>
+              </div>
+              </div>
             </Chapter>
 
             {/* ───────── 2025 ───────── */}
             <Chapter mark="2025">
+              <div className="spread is-single">
+              <div className="about-body">
               <p className="about-lead">
                 Ende 2025 gewann meine Vision endgültig an Volumen und Richtung. Und ich schützte sie zunächst
                 vollkommen für mich.
               </p>
+              </div>
+              </div>
             </Chapter>
 
             {/* ───────── 2026 ───────── */}
             <Chapter mark="2026" end>
+              <div className="spread">
+              <div className="about-body">
               <p>
                 Im Januar 2026 verlor ich meine Oma. <B>Meine Kindheit und Vergangenheit holten mich ein.</B>
                 <br />
@@ -222,7 +236,7 @@ export default function About() {
               </p>
               <p>
                 Weil transformative Führung längst mein eigener Standard geworden war, begann ich nur wenige Wochen
-                später <B>A.R. ASCENDANCY</B> als Solopreneurship aufzubauen.
+                später <B>A.R. ASCENDANCY</B> als Solopreneurship aufzubauen.
                 <br />
                 Ohne finanzielles Sicherheitsnetz.
                 <br />
@@ -233,6 +247,8 @@ export default function About() {
                 <B>Ich arbeitete monatelang bewusst im Stillen.</B> Jeden Abend zusätzlich zu meiner 40h-Woche im
                 Gericht.
               </p>
+              </div>
+              <div className="about-body">
               {/* italic on the board */}
               <p className="about-aside" lang="en">
                 I call it <B>uncompromising self-commitment:</B> Go all in for yourself, everyyy time. Even when you
@@ -246,12 +262,14 @@ export default function About() {
               <p>
                 Und ich erzählte meiner Mutter und meinem Bruder davon erst, als die großen Entscheidungen längst
                 gefallen waren: als{" "}
-                <B>A.R. ASCENDANCY bereits online war und ich mein Beamtenverhältnis beendet hatte.</B>
+                <B>A.R. ASCENDANCY bereits online war und ich mein Beamtenverhältnis beendet hatte.</B>
               </p>
               <p>
                 Weil ich wusste: Menschen, die meinen Schmerz oder meine Richtung früher nicht verstanden hatten,
                 mussten meine neue Vision nicht plötzlich verstehen, damit sie für mich richtig sein durfte.
               </p>
+              </div>
+              </div>
             </Chapter>
           </div>
         </section>
@@ -268,7 +286,7 @@ export default function About() {
             <div className="md:col-span-7 lg:col-start-6">
               <div className="about-body">
                 <p>
-                  Monate später, noch in meinem Gründungsjahr, <B>verlor</B> ich auch meinen <B>Vater.</B>
+                  Im Juli, ebenfalls in meinem Gründungsjahr, <B>verlor</B> ich auch meinen <B>Vater.</B>
                   <br />
                   <B>Meine Kindheit und meine alte Realität holten mich damit noch einmal mit voller Wucht ein.</B>
                   <br />
@@ -296,6 +314,8 @@ export default function About() {
         <section className="bg-cream-soft">
           <div className={`${WRAP} journey py-16 md:py-24`}>
             <Chapter mark="Heute" end final>
+              <div className="spread">
+              <div className="about-body">
               <p className="about-lead">Heute habe ich alles und binde mich aus Wahl, statt aus Bedürftigkeit.</p>
               <p>
                 <B>Ich kann eine Realität verlassen, bevor die nächste vollständig sichtbar ist.</B>
@@ -307,10 +327,12 @@ export default function About() {
                 Darin zeigt sich für mich emotionale Kontrolle.
               </p>
               <p>
-                Genau daraus ist <B>A.R. ASCENDANCY</B> entstanden. Gelebte transformative Führung und der
+                Genau daraus ist <B>A.R. ASCENDANCY</B> entstanden. Gelebte transformative Führung und der
                 Überzeugung, dass deine bisherige Realität nicht darüber bestimmen muss, was als Nächstes für dich
                 möglich ist.
               </p>
+              </div>
+              <div className="about-body">
               <p>
                 Heute arbeite ich mit Menschen, die spüren, dass ihre bisherige Realität nicht mehr zu dem passt, was
                 sie eigentlich aufbauen wollen. Menschen, die bereit sind, klar hinzusehen, bewusst zu entscheiden und{" "}
@@ -320,6 +342,10 @@ export default function About() {
                 Ich will weitergeben, was ich selbst lernen musste: Klarheit zu schaffen, bewusst zu entscheiden{" "}
                 <B>und die eigene Richtung so lange zu halten, bis aus einer Vision gelebte Realität wird.</B>
               </p>
+              </div>
+              </div>
+              <div className="spread is-single is-close">
+              <div className="about-body">
               <p className="about-say" lang="en">
                 Think consciously. Change everything.
               </p>
@@ -327,6 +353,8 @@ export default function About() {
                 PS: Heute bin ich Ende 20, unendlich dankbar und zugleich privilegiert, genau das an dich weitergeben
                 zu dürfen.
               </p>
+              </div>
+              </div>
             </Chapter>
           </div>
         </section>
@@ -349,10 +377,10 @@ export default function About() {
           <div className="px-4 pb-5 pt-5 md:px-8 md:pb-8 md:pt-8 lg:px-12">
             <Stagger className="cta-card newsletter-band mx-auto max-w-[1400px] text-brown">
               <div className="flex flex-col items-center gap-9 px-8 py-16 text-center md:px-14 md:py-24">
-                <p data-s className="display text-[2.2rem] leading-[1.08] text-brown sm:text-[3rem] lg:text-[3.8rem]" lang="en">
+                <p data-s className="display text-[2.2rem] leading-[1.08] text-brown sm:text-[2.5rem] lg:text-[3rem]" lang="en">
                   Ready to step into your new reality?
                 </p>
-                <a data-s href={CALENDLY} className="btn btn-solid btn-lg" title="Link zu Calendly">
+                <a data-s href={CALENDLY} className="btn btn-solid" title="Link zu Calendly">
                   Book your free Client Check-In
                   <Arrow />
                 </a>

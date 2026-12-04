@@ -81,7 +81,7 @@ export const PLANS: Plan[] = [
       { text: "Formulierung deiner persönlichen Autosuggestion*" },
       { text: "Suggestion* im Call, auf Wunsch, inkl. Induktionsprozess" },
       { text: "Embodiment" },
-      { text: "Beyond the Mental Work: individuelle Impulse aus dem Resilienz Coaching." },
+      { text: "Beyond the Mental Work: individuelle Impulse aus dem Resilienz Coaching" },
       {
         text: "Erstellung eines individuellen weekly private & business plan, um die Regulation in dein Business zu integrieren",
       },
@@ -124,7 +124,7 @@ export const PLANS: Plan[] = [
       { text: "Begleitung durch den Change und größere Veränderungsphasen" },
       { text: "Embodiment & bewusste Self-Leadership" },
       { text: "Im Kontext: intensives Reconditioning" },
-      { text: "Beyond the Mental Work: individuelle Impulse aus dem Resilienz Coaching." },
+      { text: "Beyond the Mental Work: individuelle Impulse aus dem Resilienz Coaching" },
       {
         text: "Erstellung eines individuellen weekly private & business plan, um die Regulation in dein Business zu integrieren",
       },

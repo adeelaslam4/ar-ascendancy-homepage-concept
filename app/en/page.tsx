@@ -72,7 +72,7 @@ export default function HomeEn() {
         <section className="mx-auto max-w-[1400px] px-6 pb-24 pt-8 md:px-10 md:pb-32 md:pt-12 lg:px-14 lg:pt-16">
           <div className="grid items-center gap-14 md:grid-cols-12 md:gap-10 lg:gap-20">
             <Reveal variant="image" className="mat md:col-span-6 lg:col-span-5">
-              <figure className="frame drift aspect-[4/5] w-full">
+              <figure className="frame drift ratio w-full">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={PHOTOS.hero} alt="Alina Rogall, Founder & CEO A.R. ASCENDANCY" fetchPriority="high" />
               </figure>
@@ -173,14 +173,14 @@ export default function HomeEn() {
             <div className="grid items-center gap-14 md:grid-cols-12 md:gap-10 lg:gap-16">
               <div className="story-copy md:col-span-7 lg:col-span-6">
                 <Reveal as="p" variant="lines" className="display story-h lines-flow-sm text-[1.65rem] leading-[1.35] text-brown sm:text-[1.9rem] lg:text-[2.3rem]">
-                  <Line>I know what it is like to leave</Line>
+                  <Line>I know what it’s like to leave</Line>
                   <Line>a familiar reality before the next</Line>
                   <Line>one is fully visible.</Line>
                 </Reveal>
                 <Reveal delay={200}>
                   <div className="rule rule-draw mt-9 w-16" />
                   <p className="copy measure mt-9">
-                    This is exactly what <strong className="font-semibold">A.R. ASCENDANCY</strong> grew out
+                    This is exactly what <strong className="font-semibold">A.R. ASCENDANCY</strong> grew out
                     of: seeing clearly, deciding consciously and holding your own direction until change
                     becomes lived reality.
                   </p>
@@ -188,7 +188,7 @@ export default function HomeEn() {
                 <Reveal delay={320}>
                   <div className="mt-9">
                     <p className="text-[1.05rem] font-semibold text-brown">Alina Rogall</p>
-                    <p className="mt-1 text-[0.95rem] text-brown-soft">Founder &amp; CEO, A.R. ASCENDANCY · Berlin</p>
+                    <p className="mt-1 text-[0.95rem] text-brown-soft">Founder &amp; CEO, A.R. ASCENDANCY <span className="mx-1 text-gold-line">•</span> Berlin</p>
                   </div>
                   <a href="/en/about" className="textlink mt-9" title="To the About page">
                     Read my story
@@ -197,9 +197,11 @@ export default function HomeEn() {
                 </Reveal>
               </div>
 
-              <Reveal as="figure" variant="image" delay={120} className="frame drift aspect-[4/5] w-full md:col-span-5 md:ml-auto md:max-w-[440px] lg:col-span-4 lg:col-start-9">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
+              <Reveal variant="image" delay={120} className="mat is-left w-full md:col-span-5 md:ml-auto md:max-w-[440px] lg:col-span-4 lg:col-start-9">
+                <figure className="frame drift ratio w-full">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={PHOTOS.story} alt="Alina Rogall" loading="lazy" />
+                </figure>
               </Reveal>
             </div>
           </div>
@@ -209,7 +211,7 @@ export default function HomeEn() {
         <section id="speaking" className="scroll-mt-24">
           <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-10 md:py-32 lg:px-14 lg:py-40">
             <div className="grid items-center gap-14 md:grid-cols-12 md:gap-10 lg:gap-16">
-              <Reveal as="figure" variant="image" className="frame drift aspect-[4/5] w-full md:col-span-5 md:max-w-[460px] lg:col-span-5">
+              <Reveal as="figure" variant="image" className="frame drift ratio w-full md:col-span-5 md:max-w-[460px] lg:col-span-5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={PHOTOS.speaking} alt="" loading="lazy" />
               </Reveal>
@@ -274,9 +276,14 @@ export default function HomeEn() {
           {/* ───────────────────────── FINAL CTA ───────────────────────── */}
           <div className="px-4 pb-5 md:px-8 md:pb-8 lg:px-12">
             <Stagger className="cta-card newsletter-band mx-auto max-w-[1400px] text-brown">
-              <div className="grid gap-10 px-8 py-16 md:grid-cols-12 md:gap-8 md:px-14 md:py-24 lg:px-20 lg:py-28">
+              {/* faint photograph behind the call to action, as behind the Haltung claim (client 3 Dec) */}
+              <div className="haltung-bg on-band" aria-hidden="true">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={PHOTOS.cta} alt="" loading="lazy" />
+              </div>
+              <div className="grid gap-10 px-6 py-16 md:grid-cols-12 md:gap-8 md:px-14 md:py-24 lg:px-20 lg:py-28">
                 <div className="md:col-span-7">
-                  <p data-s className="display text-[2.4rem] leading-[1.05] text-brown sm:text-[3rem] lg:text-[4rem]">
+                  <p data-s className="display text-[2.15rem] leading-[1.05] text-brown sm:text-[2.7rem] lg:text-[3.5rem]">
                     Ready for your
                     <br />
                     new reality?

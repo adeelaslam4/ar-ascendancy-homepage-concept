@@ -196,7 +196,7 @@ export default function Typografie() {
               </span>
             </div>
             <Licence status="kostenpflichtig">
-              Webfont-Lizenz nötig, auch bei 2–3 Platzierungen · Kauf nur durch Sie, auf A.R. ASCENDANCY
+              Webfont-Lizenz nötig, auch bei 2–3 Platzierungen · Kauf nur durch Sie, auf A.R. ASCENDANCY
             </Licence>
           </Card>
           <Card>
@@ -270,7 +270,7 @@ export default function Typografie() {
       </Section>
 
       <footer className="border-t border-gold-line/70 py-10 text-[0.72rem] tracking-[0.06em] text-brown-soft">
-        Vertrauliche Vorschau · PENAXIS (Private) Limited für A.R. ASCENDANCY · Stand Oktober 2026
+        Vertrauliche Vorschau · PENAXIS (Private) Limited für A.R. ASCENDANCY · Stand Oktober 2026
       </footer>
     </main>
   );

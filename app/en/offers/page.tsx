@@ -103,7 +103,7 @@ const OUTCOMES = [
 
 const FAQ: FaqEntry[] = [
   {
-    q: "How exactly does Executive Coaching at A.R. ASCENDANCY work?",
+    q: "How exactly does Executive Coaching at A.R. ASCENDANCY work?",
     a: "Depending on the offer you choose, my Executive Coaching runs over **6 weeks, 12 weeks or 6 months**. In regular 1:1 sessions we work on clarity, decision-making, self-leadership and lasting change. **CLARITY INTENSIVE** focuses on one specific decision and first impulses from Mental Reconditioning. In **ASCENT** we go through the Mental Reconditioning process in much greater depth and accompany the implementation over 12 weeks. **ASCENDANCY** additionally combines the intensive 1:1 guidance over six months with the Secret Space and a long-term embodiment of your personal and professional change. Depending on the offer, the Clarity Mirror and personal Telegram support slots also accompany you between sessions.",
   },
   {
@@ -161,10 +161,16 @@ export default function OffersEn() {
                   through old perspectives and ways of thinking and to redefine what is possible for you.
                 </p>
               </Reveal>
+              <Reveal delay={520}>
+                <a href={CALENDLY} className="btn btn-solid mt-10" title="Free initial consultation – Calendly">
+                  Book a free initial consultation
+                  <Arrow />
+                </a>
+              </Reveal>
             </div>
             <Reveal variant="image" delay={150} className="mx-auto w-full max-w-[420px] pr-4 pt-4 md:col-span-5 md:max-w-none md:pl-4 lg:pl-10">
               <div className="arch-wrap">
-              <figure className="frame drift aspect-[4/5]">
+              <figure className="frame drift ratio">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={OFFER_PHOTOS.intro}
@@ -230,8 +236,8 @@ export default function OffersEn() {
           <div className={`${WRAP} py-24 md:py-32`}>
             <div className="grid items-center gap-14 md:grid-cols-12 md:gap-10 lg:gap-20">
               {/* no arch here (client feedback 29 Nov): the arch stays the opening gesture at the top of the page */}
-              <Reveal variant="image" className="mx-auto w-full max-w-[300px] md:col-span-4 md:max-w-none">
-                <figure className="frame drift aspect-[3/4]">
+              <Reveal variant="image" className="mat is-left mx-auto w-full max-w-[300px] md:col-span-4 md:max-w-none">
+                <figure className="frame drift ratio" style={{ ["--ratio" as string]: "133.333%" }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={OFFER_PHOTOS.quote} alt="Portrait of Alina Rogall" loading="lazy" className="h-full w-full object-cover" />
                 </figure>
@@ -244,7 +250,7 @@ export default function OffersEn() {
                   </blockquote>
                   <div data-s className="rule-accent mt-9" />
                   <figcaption data-s className="byline mt-6">
-                    Alina Rogall <span className="mx-1 text-gold-line">•</span> Founder &amp; CEO, A.R. ASCENDANCY{" "}
+                    Alina Rogall <span className="mx-1 text-gold-line">•</span> Founder &amp; CEO, A.R. ASCENDANCY{" "}
                     <span className="mx-1 text-gold-line">•</span> Berlin
                   </figcaption>
                 </figure>
@@ -347,7 +353,8 @@ export default function OffersEn() {
                 <div>
                   <p className="text-[1rem] tracking-[0.02em] text-brown-soft">&amp; specially for Women:</p>
                   <h2 className="display mt-3 text-[1.75rem] leading-[1.16] text-brown md:text-[2.2rem]">
-                    Cycle-Informed Self-Leadership for the premenopausal years
+                    Cycle-Informed <span className="whitespace-nowrap">Self-Leadership</span> for the{" "}
+                    <span className="whitespace-nowrap">Pre-menopausal</span> Years
                   </h2>
                   <div className="mt-8 space-y-5">
                     <p className="copy">
@@ -356,7 +363,8 @@ export default function OffersEn() {
                     </p>
                     <p className="copy">
                       I took part in a one-week seminar on fasting and nutrition with accompanying expert lectures,
-                      fasted myself and then integrated the principles I learned into my everyday life. During the
+                      fasted myself and then integrated the principles I learned into my everyday life. <span className="block" />
+                      During the
                       fast I was very worried about losing existing muscle mass, because I deliberately went without
                       protein and creatine. I was surprised myself at how quickly my muscle building picked up again
                       afterwards.
@@ -437,7 +445,7 @@ export default function OffersEn() {
                     civil servant in order to build a life that matches my own values and my vision.
                   </p>
                   <p data-s className="copy story-lead measure">
-                    <strong className="font-semibold">A.R. ASCENDANCY</strong> grew out of this story: seeing
+                    <strong className="font-semibold">A.R. ASCENDANCY</strong> grew out of this story: seeing
                     clearly, deciding consciously and holding your own direction until change becomes lived reality.
                   </p>
                 </div>
@@ -450,7 +458,7 @@ export default function OffersEn() {
                 </div>
               </Stagger>
               <Reveal variant="image" className="mat mx-auto w-full max-w-[420px] md:col-span-5 md:max-w-none md:pr-6">
-                <figure className="frame drift aspect-[4/5]">
+                <figure className="frame drift ratio">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={OFFER_PHOTOS.story} alt="Alina Rogall" loading="lazy" className="h-full w-full object-cover" />
                 </figure>

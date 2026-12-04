@@ -1950,3 +1950,99 @@ body {
 @container (max-width: 300px) {
   .pill-note.is-two { flex-direction: column; align-items: center; row-gap: 0.12rem; padding: 0.4rem 0.95rem; }
 }
+
+/* ═════════ Client feedback of 3–4 Dec ═════════ */
+
+/* Photo frames get their height from padding instead of aspect-ratio. Safari sized the grid row of the
+   hero from a stale height, so the portrait hung out of its frame and flickered while scrolling. */
+.frame.ratio { aspect-ratio: auto; }
+.frame.ratio::before { content: ""; display: block; padding-top: var(--ratio, 125%); }
+.frame.ratio > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the scroll drift moves in whole pixels and without a transition of its own (no flicker in Safari) */
+.drift { transition: none; }
+
+/* Square gold frame: also on a wrapper inside a revealed block, and mirrored to the left */
+.img-reveal.is-visible .mat::before { opacity: 0.8; transform: translate(22px, 22px); }
+.mat.is-left::before { transform: translate(-18px, 18px); }
+.mat.is-left.is-visible::before { transform: translate(-22px, 22px); }
+@media (prefers-reduced-motion: reduce) { .mat.is-left::before { transform: translate(-22px, 22px); } }
+
+/* Final call to action with a faint photograph behind it (homepage) */
+.cta-card { position: relative; overflow: hidden; }
+.cta-card > .haltung-bg ~ * { position: relative; }
+.haltung-bg.on-band img { opacity: 0.2; object-position: center 45%; }
+.haltung-bg.on-band::after {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 35%,
+    color-mix(in srgb, color-mix(in srgb, var(--color-gold) 28%, var(--color-cream)) 65%, transparent) 100%
+  );
+}
+
+/* Buttons on phones: two lines at most, evenly broken */
+@media (max-width: 480px) {
+  .btn { white-space: normal; text-wrap: balance; letter-spacing: 0.08em; padding-inline: 1.15rem; gap: 0.6rem; font-size: clamp(0.66rem, 3.3vw, 0.84rem); }
+}
+/* six menu entries, the language switch and the button on one line on small laptops */
+@media (min-width: 1280px) and (max-width: 1399.98px) { .main-nav { gap: 1.5rem; } }
+
+/* ASCENT offer: the underline finer on desktop (phones stay as they are) */
+@media (min-width: 1024px) {
+  .rich-u { text-decoration-thickness: 0.5px; text-decoration-color: color-mix(in srgb, currentColor 60%, transparent); }
+}
+
+/* Offer boxes: opening text and duration in Caviar Dreams; the script lines a touch larger */
+.plan-intro { font-family: var(--font-caviar); font-size: 1.02rem; line-height: 1.65; letter-spacing: 0.01em; color: var(--color-brown); }
+.plan-intro strong { font-weight: 700; }
+.plan-duration { font-family: var(--font-caviar); font-weight: 700; font-size: 1rem; letter-spacing: 0.03em; color: var(--color-brown); }
+.plan-tag { font-size: 1.56rem; }
+@media (min-width: 1280px) { .plan-tag { font-size: 1.68rem; } }
+
+/* ─── About page, fourth pass: on desktop the story runs in landscape ─── */
+.spread + .spread { margin-top: 2.6rem; }
+.spread-photo { margin: 2.6rem auto 0; max-width: 360px; }
+.spread-photo .mat { margin-right: 22px; margin-bottom: 22px; }
+.chapter-mark span { font-size: 2.8rem; }
+@media (max-width: 1023.98px) {
+  .spread > .about-body + .about-body { margin-top: 1.5rem; }
+  .spread > .about-body + .about-body:has(> .about-lead:first-child),
+  .spread > .about-body + .about-body:has(> .about-aside:first-child) { margin-top: 2.4rem; }
+}
+@media (min-width: 1024px) {
+  /* the year on a slim rail at the left, the text in two columns across the rest of the width */
+  .chapter { grid-template-columns: 8.5rem minmax(0, 1fr); }
+  .chapter-mark { padding-right: 2rem; }
+  .chapter-mark span { font-size: 2.2rem; top: 10rem; padding-bottom: 3rem; }
+  .chapter-text { padding: 0.3rem 0 4.5rem 3rem; }
+  .chapter-text::before { top: 0.85rem; }
+  .spread { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3.5rem; align-items: start; }
+  .spread + .spread { margin-top: 3.4rem; }
+  .spread.is-single { display: block; }
+  .spread.is-single .about-body { max-width: 52rem; }
+  .spread.has-photo { align-items: end; }
+  .spread-photo { margin: 0; max-width: none; }
+  .spread-photo .frame.ratio { --ratio: 66.667%; }
+  .spread-photo .frame.ratio > img { object-position: center 22%; }
+  /* the type one step smaller than before: it grew too loud towards the end */
+  .about-body p { font-size: 1.04rem; line-height: 1.8; }
+  .about-body .about-lead { font-size: 1.2rem; }
+  .about-body .about-say { font-size: 1.75rem; margin-top: 2.4rem; padding-top: 2rem; }
+  .about-body .about-say.is-big { font-size: 1.95rem; }
+  .about-body .about-say.is-pair { font-size: min(1.75rem, calc((100vw - 7rem - 11.5rem - 3.5rem) / 28.8)); }
+  .about-body .about-aside { font-size: 1.2rem; margin-bottom: 0; }
+  .about-final-pre { font-size: 1.04rem; }
+}
+@media (min-width: 1280px) {
+  .chapter { grid-template-columns: 10rem minmax(0, 1fr); }
+  .chapter-mark span { font-size: 2.6rem; }
+  .chapter-text { padding-left: 3.75rem; }
+  .spread { column-gap: 4.5rem; }
+  .about-body .about-say.is-pair { font-size: 1.75rem; }
+}
+/* closing claim and signature a little smaller */
+@media (min-width: 768px) {
+  .about-final { font-size: clamp(2.3rem, 3.6vw, 3.2rem); max-width: 22ch; }
+  .about-sign { font-size: 2.6rem; margin-top: 2.2rem; }
+}
+@media (max-width: 359px) { .cta-card .btn { font-size: 0.62rem; padding-inline: 0.9rem; } }
+@media (min-width: 1024px) { .spread.has-photo.is-top { align-items: start; } .spread.has-photo.is-top .spread-photo { padding-top: 0.5rem; } }

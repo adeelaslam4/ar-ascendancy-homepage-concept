@@ -91,7 +91,7 @@ export default function Header({ nav, current, lang = "de" }: { nav?: NavItem[];
         {/* Desktop nav */}
         {/* from 1280px the button is in the bar (client, 1 Dec); five entries, the language switch and the button
             share one line at every width */}
-        <nav className="hidden items-center gap-8 lg:flex lg:gap-9" aria-label={t.main}>
+        <nav className="main-nav hidden items-center gap-8 lg:flex lg:gap-9" aria-label={t.main}>
           {nav.map((n) => (
             <a
               key={n.label}

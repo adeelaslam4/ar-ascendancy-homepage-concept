@@ -6,14 +6,14 @@ import Arrow from "./Arrow";
 const T = {
   de: {
     name: "Vorname", namePh: "Dein Vorname", mail: "E-Mail", mailPh: "deine@adresse.de",
-    consentA: "Ich möchte den Newsletter von A.R. ASCENDANCY erhalten und habe die", policy: "Datenschutzerklärung",
+    consentA: "Ich möchte den Newsletter von A.R. ASCENDANCY erhalten und habe die", policy: "Datenschutzerklärung",
     consentB: " gelesen. Ich kann die Einwilligung jederzeit widerrufen.", soon: "Text folgt",
     optin: "Double-Opt-in: Du bestätigst deine Anmeldung anschließend per E-Mail.",
     sent: "Die Anmeldung wird mit dem Launch der Website freigeschaltet.",
   },
   en: {
     name: "First name", namePh: "Your first name", mail: "E-mail", mailPh: "you@example.com",
-    consentA: "I would like to receive the A.R. ASCENDANCY newsletter and have read the", policy: "privacy policy",
+    consentA: "I would like to receive the A.R. ASCENDANCY newsletter and have read the", policy: "privacy policy",
     consentB: ". I can withdraw my consent at any time.", soon: "Text to follow",
     optin: "Double opt-in: you then confirm your subscription by e-mail.",
     sent: "Sign-up will be activated when the website launches.",
@@ -86,7 +86,7 @@ export default function Newsletter({ lang = "de" }: { lang?: "de" | "en" } = {})
         </span>
       </label>
       <button type="submit" className="btn btn-champagne mt-8">
-        Join A.R. ASCENDANCY
+        Join A.R. ASCENDANCY
         <Arrow />
       </button>
       <p className="mt-4 text-[0.78rem] leading-[1.6] text-brown-soft">
