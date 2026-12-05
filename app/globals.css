@@ -1991,10 +1991,8 @@ body {
   .rich-u { text-decoration-thickness: 0.5px; text-decoration-color: color-mix(in srgb, currentColor 60%, transparent); }
 }
 
-/* Offer boxes: opening text and duration in Caviar Dreams; the script lines a touch larger */
-.plan-intro { font-family: var(--font-caviar); font-size: 1.02rem; line-height: 1.65; letter-spacing: 0.01em; color: var(--color-brown); }
-.plan-intro strong { font-weight: 700; }
-.plan-duration { font-family: var(--font-caviar); font-weight: 700; font-size: 1rem; letter-spacing: 0.03em; color: var(--color-brown); }
+/* Offer boxes: the script lines a touch larger. The opening text and the duration are back in Manrope:
+   the client confirmed on 4 Dec that her original marking was right. */
 .plan-tag { font-size: 1.56rem; }
 @media (min-width: 1280px) { .plan-tag { font-size: 1.68rem; } }
 
@@ -2046,3 +2044,25 @@ body {
 }
 @media (max-width: 359px) { .cta-card .btn { font-size: 0.62rem; padding-inline: 0.9rem; } }
 @media (min-width: 1024px) { .spread.has-photo.is-top { align-items: start; } .spread.has-photo.is-top .spread-photo { padding-top: 0.5rem; } }
+
+/* ─── About page, fifth pass (client, 4 Dec evening): one wide column on desktop ───
+   "Horizontal" meant a single wide text column, each paragraph directly below the previous one,
+   with the photos beside the parts of the story they belong to. No second text column. */
+.spread:not(.has-photo) > .about-body + .about-body { margin-top: 1.5rem; }
+.spread:not(.has-photo) > .about-body + .about-body:has(> .about-lead:first-child),
+.spread:not(.has-photo) > .about-body + .about-body:has(> .about-aside:first-child) { margin-top: 2.4rem; }
+@media (min-width: 1024px) {
+  .spread { display: block; max-width: 56rem; }
+  .spread.is-single .about-body { max-width: none; }
+  .spread.has-photo { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); column-gap: 3.25rem; }
+  .about-body p { font-size: 1.08rem; line-height: 1.78; }
+  .about-body .about-say.is-pair { font-size: min(1.75rem, calc(((100vw - 7rem - 11.5rem) * 0.6 - 3.25rem) / 14.6)); }
+}
+@media (min-width: 1280px) {
+  .spread.has-photo { column-gap: 4rem; }
+  .about-body .about-say.is-pair { font-size: 1.75rem; }
+}
+@media (min-width: 1024px) {
+  /* the blocks with a photo use the full width, so the photo beside the text is not small */
+  .spread.has-photo { max-width: 68rem; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+}

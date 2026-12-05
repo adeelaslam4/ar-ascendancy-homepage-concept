@@ -70,7 +70,7 @@ function Intro({ p }: { p: Plan }) {
   return (
     <>
       {p.intro.map((t) => (
-        <p key={t} className="plan-intro mt-4 first:mt-0">
+        <p key={t} className="mt-4 text-[0.98rem] leading-[1.7] text-brown first:mt-0">
           <Rich text={t} />
         </p>
       ))}
@@ -86,7 +86,7 @@ function Lead({ p }: { p: Plan }) {
       <div className="mt-6">
         <Intro p={p} />
       </div>
-      <p className="plan-duration mt-7">{p.duration}</p>
+      <p className="mt-7 text-[0.95rem] font-semibold tracking-[0.02em] text-brown">{p.duration}</p>
       <p className="plan-tag mt-4">{p.tagline}</p>
       <p className="plan-h mt-9">Included</p>
     </>
