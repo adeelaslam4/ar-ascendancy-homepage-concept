@@ -4,15 +4,15 @@ import Footer from "@/components/Footer";
 import Stagger from "@/components/Stagger";
 import Arrow from "@/components/Arrow";
 import StoryPanel from "@/components/StoryPanel";
-import { ABOUT_PHOTOS } from "@/lib/images";
+import { ABOUT_STAGE_PHOTOS } from "@/lib/images";
 import { CALENDLY } from "@/lib/links";
 
 /* About page, variant 2 (7 Dec) — a second version for the client to compare; /about stays as it is.
    Her feedback of 7 Dec: the text kept changing position, the bold words felt heavy, and she had pictured
    "a block of text and a photo beside it", as on her Miro board.
    - One text column from the headline to the last line, always in the same place.
-   - On desktop the photo stays beside the text and changes with the part of the story being read;
-     the small timeline under it moves on with the years.
+   - On desktop the photo stays beside the text. Each of the four stages (2023, 2025, 2026, Heute) has its own
+     photo; it changes the moment the story reaches the next stage, together with the small timeline under it.
    - On phones the photos sit between the parts of the text, as before.
    - Her words, her bold and her line breaks are unchanged; bold is set lighter (see globals.css, .ab2). */
 
@@ -26,11 +26,12 @@ const B = ({ children }: { children: React.ReactNode }) => <strong>{children}</s
 const WRAP = "mx-auto max-w-[1400px] px-6 md:px-10 lg:px-14";
 
 const YEARS = ["2023", "2025", "2026", "Heute"];
+/** one picture per stage: it changes the moment the story reaches the next year */
 const PANEL = [
-  { src: ABOUT_PHOTOS.one, alt: "Alina Rogall, Founder & CEO von A.R. ASCENDANCY" },
-  { src: ABOUT_PHOTOS.locked, alt: "Alina Rogall" },
-  { src: ABOUT_PHOTOS.two, alt: "Alina Rogall" },
-  { src: ABOUT_PHOTOS.three, alt: "Alina Rogall" },
+  { src: ABOUT_STAGE_PHOTOS[0], alt: "Alina Rogall, Founder & CEO von A.R. ASCENDANCY" },
+  { src: ABOUT_STAGE_PHOTOS[1], alt: "" },
+  { src: ABOUT_STAGE_PHOTOS[2], alt: "" },
+  { src: ABOUT_STAGE_PHOTOS[3], alt: "Alina Rogall" },
 ];
 
 export default function AboutV2() {
@@ -55,14 +56,14 @@ export default function AboutV2() {
                 <div className="mat is-visible">
                   <div className="frame ratio">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={ABOUT_PHOTOS.one} alt="Alina Rogall, Founder & CEO von A.R. ASCENDANCY" loading="lazy" />
+                    <img src={ABOUT_STAGE_PHOTOS[0]} alt="Alina Rogall, Founder & CEO von A.R. ASCENDANCY" loading="lazy" />
                   </div>
                 </div>
               </figure>
             </section>
 
             {/* 2023 */}
-            <section data-scene data-photo="1" data-year="0" className="ab2-part is-year">
+            <section data-scene data-photo="0" data-year="0" className="ab2-part is-year">
               <p className="ab2-year">2023</p>
               <div className="about-body">
               <p>
@@ -84,12 +85,12 @@ export default function AboutV2() {
                 <div className="mat is-visible">
                   <div className="frame ratio">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={ABOUT_PHOTOS.locked} alt="Alina Rogall" loading="lazy" />
+                    <img src={ABOUT_STAGE_PHOTOS[1]} alt="Alina Rogall" loading="lazy" />
                   </div>
                 </div>
               </figure>
             </section>
-            <section data-scene data-photo="1" data-year="0" className="ab2-part">
+            <section data-scene data-photo="0" data-year="0" className="ab2-part">
               <div className="about-body">
               <p>
                 Durch transformative Führung kam ich meinem inneren Selbst und meiner eigenen Spiritualität immer
@@ -131,7 +132,7 @@ export default function AboutV2() {
               {/* one paragraph of three lines on the board; her bold middle line is the refrain */}
               </div>
             </section>
-            <section data-scene data-photo="2" data-year="0" className="ab2-part">
+            <section data-scene data-photo="0" data-year="0" className="ab2-part">
               <div className="about-body">
               <p>Für mich gab es nur diese eine Option, weil ich wusste:</p>
               <p className="about-say is-pair" lang="en">
@@ -155,14 +156,14 @@ export default function AboutV2() {
                 <div className="mat is-visible">
                   <div className="frame ratio">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={ABOUT_PHOTOS.two} alt="Alina Rogall" loading="lazy" />
+                    <img src={ABOUT_STAGE_PHOTOS[2]} alt="Alina Rogall" loading="lazy" />
                   </div>
                 </div>
               </figure>
             </section>
 
             {/* 2025 */}
-            <section data-scene data-photo="2" data-year="1" className="ab2-part is-year">
+            <section data-scene data-photo="1" data-year="1" className="ab2-part is-year">
               <p className="ab2-year">2025</p>
               <div className="about-body">
               <p className="about-lead">
@@ -223,12 +224,12 @@ export default function AboutV2() {
               </p>
               </div>
             </section>
-            <section data-scene data-photo="3" data-year="2" className="ab2-part">
+            <section data-scene data-photo="2" data-year="2" className="ab2-part">
               <figure className="ab2-inline-photo">
                 <div className="mat is-visible">
                   <div className="frame ratio">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={ABOUT_PHOTOS.three} alt="Alina Rogall im Porträt" loading="lazy" />
+                    <img src={ABOUT_STAGE_PHOTOS[3]} alt="Alina Rogall im Porträt" loading="lazy" />
                   </div>
                 </div>
               </figure>
@@ -257,7 +258,7 @@ export default function AboutV2() {
             </section>
 
             {/* today */}
-            <section data-scene data-photo="0" data-year="3" className="ab2-part is-year">
+            <section data-scene data-photo="3" data-year="3" className="ab2-part is-year">
               <p className="ab2-year">Heute</p>
               <div className="about-body">
               <p className="about-lead">Heute habe ich alles und binde mich aus Wahl, statt aus Bedürftigkeit.</p>
@@ -295,7 +296,7 @@ export default function AboutV2() {
             </section>
 
             {/* closing lines and signature, in the same column */}
-            <section data-scene data-photo="0" data-year="3" className="ab2-part ab2-close">
+            <section data-scene data-photo="3" data-year="3" className="ab2-part ab2-close">
               <p className="about-final-pre" lang="en">
                 I became the best version of myself.
               </p>

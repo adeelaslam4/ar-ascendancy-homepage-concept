@@ -24,7 +24,7 @@ export default function StoryPanel({
     let raf = 0;
     const update = () => {
       raf = 0;
-      const line = window.innerHeight * 0.45;
+      const line = window.innerHeight * 0.6; // a stage counts as reached once its heading is well inside the screen
       let cur = scenes[0];
       for (const s of scenes) if (s.getBoundingClientRect().top <= line) cur = s;
       setPhoto(Number(cur.dataset.photo ?? 0));
@@ -57,7 +57,7 @@ export default function StoryPanel({
               alt={i === photo ? p.alt : ""}
               aria-hidden={i !== photo}
               className={i === photo ? "is-on" : undefined}
-              loading={i === 0 ? "eager" : "lazy"}
+              loading="eager" // all four are ready, so the change is immediate
             />
           ))}
         </div>

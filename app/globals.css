@@ -2095,14 +2095,14 @@ body {
 /* the picture beside the story */
 .ab2-stack { width: min(100%, calc((100vh - 23rem) * 0.8)); min-width: 15rem; margin-left: auto; }
 .ab2-stack .mat { margin-right: 22px; }
-.ab2-stack .frame.ratio > img { opacity: 0; transform: scale(1.04); transition: opacity 0.9s ease, transform 1.8s cubic-bezier(0.2, 0.6, 0.2, 1); }
+.ab2-stack .frame.ratio > img { opacity: 0; transition: opacity 0.28s ease; }
 .ab2-stack .frame.ratio > img.is-on, .ab2-stack .frame:hover > img.is-on { opacity: 1; transform: none; }
 /* the journey as a small line under the picture: it fills as the story moves through the years */
 .ab2-timeline { position: relative; height: 2.9rem; margin: calc(22px + 1.9rem) 22px 0 0; list-style: none; padding: 0; }
 .ab2-timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: color-mix(in srgb, var(--color-gold-line) 55%, transparent); }
 .ab2-timeline::after {
   content: ""; position: absolute; left: 0; top: -0.5px; height: 2px; width: var(--fill, 0%);
-  background: var(--color-gold-line); transition: width 0.9s cubic-bezier(0.2, 0.6, 0.2, 1);
+  background: var(--color-gold-line); transition: width 0.45s cubic-bezier(0.2, 0.6, 0.2, 1);
 }
 .ab2-timeline li { position: absolute; top: 0; transform: translateX(-50%); padding-top: 0.95rem; white-space: nowrap; }
 .ab2-timeline li.is-first { transform: none; }

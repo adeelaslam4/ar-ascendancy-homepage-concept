@@ -64,3 +64,13 @@ export const ABOUT_PHOTOS = {
   two: img(EXISTING_SITE_IMAGE_IDS[PICKS.hero], 1200, "4:5", "portrait"),
   three: img(EXISTING_SITE_IMAGE_IDS[PICKS.hero], 1200, "4:5", "portrait"),
 };
+
+/** About page, variant 2: one picture per stage of the journey (2023, 2025, 2026, Heute).
+    Four different photographs from her current website as placeholders: two portraits and two interiors.
+    The same four are used between the text on phones, so nothing is loaded twice. */
+export const ABOUT_STAGE_PHOTOS = [
+  img(EXISTING_SITE_IMAGE_IDS[PICKS.hero], 1200, "4:5", "portrait"),
+  img(EXISTING_SITE_IMAGE_IDS[5], 1200, "4:5", "warm"),
+  img(EXISTING_SITE_IMAGE_IDS[6], 1200, "4:5", "warm"),
+  img(EXISTING_SITE_IMAGE_IDS[PICKS.story], 1200, "4:5", "portrait"),
+];
