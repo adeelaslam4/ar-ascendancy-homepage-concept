@@ -2066,3 +2066,77 @@ body {
   /* the blocks with a photo use the full width, so the photo beside the text is not small */
   .spread.has-photo { max-width: 68rem; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
 }
+
+/* ═════════ About page, variant 2 (/about-v2, 7 Dec) ═════════
+   One text column that never changes position; on desktop the photo stays beside it and changes with the story. */
+.ab2-text { max-width: 44rem; }
+.ab2-panel { display: none; }
+.ab2-part { margin-top: 2.4rem; }
+.ab2-part.is-year { margin-top: 4.75rem; }
+.ab2-year {
+  display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1.7rem;
+  font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 1.9rem; line-height: 1;
+  color: var(--color-gold-line);
+}
+.ab2-year::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--color-gold-line) 70%, transparent); }
+/* her bold stays where she set it, but lighter: it guides the eye without stopping it */
+.ab2 .about-open { font-weight: 560; }
+.ab2 .about-body strong { font-weight: 570; }
+.ab2 .about-body .about-lead { font-weight: 570; font-size: 1.14rem; }
+.ab2 .about-body .about-say strong, .ab2 .about-body .about-aside strong { font-weight: 600; }
+/* photos between the parts of the text (phones and tablets) */
+.ab2-inline-photo { margin: 2.8rem 22px 1.2rem 0; max-width: 380px; }
+.ab2-part > .ab2-inline-photo:first-child { margin-top: 0.4rem; margin-bottom: 2.6rem; }
+/* closing lines, in the same column and on the same left edge */
+.ab2-close { margin-top: 5rem; }
+.ab2-close .about-final { margin-left: 0; margin-right: 0; max-width: 18ch; font-size: clamp(1.9rem, 7.6vw, 2.5rem); }
+.ab2-close .about-sign { margin-top: 2rem; }
+
+/* the picture beside the story */
+.ab2-stack { width: min(100%, calc((100vh - 23rem) * 0.8)); min-width: 15rem; margin-left: auto; }
+.ab2-stack .mat { margin-right: 22px; }
+.ab2-stack .frame.ratio > img { opacity: 0; transform: scale(1.04); transition: opacity 0.9s ease, transform 1.8s cubic-bezier(0.2, 0.6, 0.2, 1); }
+.ab2-stack .frame.ratio > img.is-on, .ab2-stack .frame:hover > img.is-on { opacity: 1; transform: none; }
+/* the journey as a small line under the picture: it fills as the story moves through the years */
+.ab2-timeline { position: relative; height: 2.9rem; margin: calc(22px + 1.9rem) 22px 0 0; list-style: none; padding: 0; }
+.ab2-timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: color-mix(in srgb, var(--color-gold-line) 55%, transparent); }
+.ab2-timeline::after {
+  content: ""; position: absolute; left: 0; top: -0.5px; height: 2px; width: var(--fill, 0%);
+  background: var(--color-gold-line); transition: width 0.9s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+.ab2-timeline li { position: absolute; top: 0; transform: translateX(-50%); padding-top: 0.95rem; white-space: nowrap; }
+.ab2-timeline li.is-first { transform: none; }
+.ab2-timeline li.is-last { transform: translateX(-100%); }
+.ab2-timeline li::before {
+  content: ""; position: absolute; top: -3.5px; left: calc(50% - 3.5px); width: 7px; height: 7px; border-radius: 50%; z-index: 1;
+  background: var(--color-cream); border: 1px solid var(--color-gold-line); transition: background 0.5s ease, transform 0.5s ease;
+}
+.ab2-timeline li.is-first::before { left: 0; }
+.ab2-timeline li.is-last::before { left: calc(100% - 7px); }
+.ab2-timeline li.is-past::before, .ab2-timeline li.is-now::before { background: var(--color-gold-line); }
+.ab2-timeline li.is-now::before { transform: scale(1.45); }
+.ab2-timeline li span {
+  font-family: var(--font-display); font-style: italic; font-size: 1.02rem; line-height: 1;
+  color: color-mix(in srgb, var(--color-brown-soft) 55%, transparent); transition: color 0.5s ease;
+}
+.ab2-timeline li.is-now span { color: var(--color-brown); }
+.ab2-stack .byline { margin-right: 22px; }
+
+@media (min-width: 1024px) {
+  .ab2-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: clamp(3rem, 6vw, 6.5rem); align-items: start; }
+  .ab2-text { max-width: none; }
+  .ab2-panel { display: block; position: sticky; top: 9.75rem; }
+  .ab2-inline-photo { display: none; }
+  .ab2 .about-body p { font-size: 1.07rem; line-height: 1.8; }
+  .ab2 .about-body .about-lead { font-size: 1.17rem; }
+  .ab2 .about-body .about-say { font-size: 1.6rem; }
+  .ab2 .about-body .about-say.is-big { font-size: 1.8rem; }
+  .ab2 .about-body .about-say.is-pair { font-size: min(1.6rem, calc((100vw - 7rem) * 0.5 / 14.6)); }
+  .ab2 .about-body .about-aside { font-size: 1.16rem; }
+  .ab2-year { font-size: 2.1rem; }
+  .ab2-close .about-final { font-size: clamp(2.2rem, 3.2vw, 2.9rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab2-stack .frame.ratio > img, .ab2-timeline::after, .ab2-timeline li::before, .ab2-timeline li span { transition: none; }
+  .ab2-stack .frame.ratio > img { transform: none; }
+}
