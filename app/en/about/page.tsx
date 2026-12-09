@@ -196,7 +196,7 @@ export default function AboutEn() {
                 <br />
                 <B>Without telling my family or the people around me at the time:</B>
                 <br />
-                <B>For months I deliberately worked in silence.</B> Every evening, on top of my 40-hour week at the
+                For months I deliberately worked in silence. Every evening, on top of my 40-hour week at the
                 court.
               </p>
               <p className="about-aside">

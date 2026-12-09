@@ -208,7 +208,7 @@ export default function About() {
                 <br />
                 <B>Ohne meiner Familie oder meinem bisherigen Umfeld davon zu erzählen:</B>
                 <br />
-                <B>Ich arbeitete monatelang bewusst im Stillen.</B> Jeden Abend zusätzlich zu meiner 40h-Woche im
+                Ich arbeitete monatelang bewusst im Stillen. Jeden Abend zusätzlich zu meiner 40h-Woche im
                 Gericht.
               </p>
               {/* italic on the board */}
