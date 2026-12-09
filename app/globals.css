@@ -2170,3 +2170,7 @@ body {
 }
 .legal-slot > span { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; color: var(--color-burgundy); }
 @media (min-width: 1024px) { .legal h2 { font-size: 1.2rem; } .legal section p { font-size: 1.06rem; } }
+.legal section.is-plain { border-top: 0; padding-top: 0; margin-top: 2.2rem; }
+.legal section.is-plain p:first-child { margin-top: 0; color: var(--color-brown); font-weight: 600; }
+.legal-link { text-decoration: underline; text-decoration-color: var(--color-gold-line); text-underline-offset: 0.2em; }
+.legal-link:hover { color: var(--color-burgundy); }

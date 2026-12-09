@@ -2,39 +2,25 @@ import type { Metadata } from "next";
 import LegalPage, { type LegalSection } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: { absolute: "Impressum | A.R.\u00a0ASCENDANCY" },
+  title: { absolute: "Impressum | A.R. ASCENDANCY" },
   description: "Impressum von A.R. ASCENDANCY, Alina Rogall, Berlin.",
 };
 
-/* Structure only. The wording and all details come from the client. */
+/* The client's own Impressum (eRecht24 generator, sent 9 Dec), unchanged.
+   The source line belongs to the generator's terms of use and stays. */
 const SECTIONS: LegalSection[] = [
+  { rows: ["Alina Rogall", "Founder & CEO", "Kastanienallee 90", "12627 Berlin"] },
+  { h2: "Kontakt", rows: ["Telefon: 0151 29738231", "E-Mail: office@ar-ascendancy.com"] },
+  { h2: "Wirtschaftsidentifikationsnummer", rows: ["DE466264307-00001"] },
   {
-    h2: "Angaben gemäß § 5 DDG",
-    rows: ["A.R. ASCENDANCY", "Alina Rogall", { slot: "Straße und Hausnummer" }, { slot: "Postleitzahl, Berlin" }, "Deutschland"],
+    h2: "Verbraucherstreitbeilegung/Universalschlichtungsstelle",
+    rows: [
+      "Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
+      { label: "Quelle:", link: "https://www.e-recht24.de/impressum-generator.html" },
+    ],
   },
-  {
-    h2: "Kontakt",
-    rows: ["E-Mail: office@ar-ascendancy.com", { slot: "Telefonnummer" }],
-  },
-  {
-    h2: "Steuerliche Angaben",
-    rows: [{ slot: "Wirtschafts-Identifikationsnummer (W-IdNr.) oder Umsatzsteuer-Identifikationsnummer" }],
-  },
-  {
-    h2: "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
-    rows: ["Alina Rogall", { slot: "Anschrift wie oben" }],
-  },
-  { h2: "Verbraucherstreitbeilegung", rows: [{ slot: "Text von Alina" }] },
-  { h2: "Haftung für Inhalte und Links", rows: [{ slot: "Text von Alina" }] },
-  { h2: "Urheberrecht", rows: [{ slot: "Text von Alina" }] },
 ];
 
 export default function Impressum() {
-  return (
-    <LegalPage
-      title="Impressum"
-      note="Diese Seite zeigt den Aufbau. Die markierten Stellen füllen wir mit deinen Angaben und deinem Text."
-      sections={SECTIONS}
-    />
-  );
+  return <LegalPage title="Impressum" sections={SECTIONS} />;
 }

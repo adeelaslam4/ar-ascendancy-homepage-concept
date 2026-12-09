@@ -2,31 +2,22 @@ import type { Metadata } from "next";
 import LegalPage, { type LegalSection } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: { absolute: "Legal notice | A.R.\u00a0ASCENDANCY" },
+  title: { absolute: "Legal notice | A.R. ASCENDANCY" },
   description: "Legal notice of A.R. ASCENDANCY, Alina Rogall, Berlin.",
 };
 
-/* Structure only: the English page follows the German one section by section. */
+/* English translation of the client's Impressum, section by section. */
 const SECTIONS: LegalSection[] = [
+  { rows: ["Alina Rogall", "Founder & CEO", "Kastanienallee 90", "12627 Berlin", "Germany"] },
+  { h2: "Contact", rows: ["Phone: +49 151 29738231", "E-mail: office@ar-ascendancy.com"] },
+  { h2: "Business identification number", rows: ["DE466264307-00001"] },
   {
-    h2: "Information according to § 5 DDG",
-    rows: ["A.R. ASCENDANCY", "Alina Rogall", { slot: "Street and house number" }, { slot: "Postcode, Berlin" }, "Germany"],
+    h2: "Consumer dispute resolution / universal arbitration board",
+    rows: [
+      "We are not willing or obliged to take part in dispute resolution proceedings before a consumer arbitration board.",
+      { label: "Source:", link: "https://www.e-recht24.de/impressum-generator.html" },
+    ],
   },
-  {
-    h2: "Contact",
-    rows: ["E-mail: office@ar-ascendancy.com", { slot: "Phone number" }],
-  },
-  {
-    h2: "Tax details",
-    rows: [{ slot: "Business identification number (W-IdNr.) or VAT identification number" }],
-  },
-  {
-    h2: "Responsible for the content according to § 18 (2) MStV",
-    rows: ["Alina Rogall", { slot: "Address as above" }],
-  },
-  { h2: "Consumer dispute resolution", rows: [{ slot: "Translation of Alina’s text" }] },
-  { h2: "Liability for content and links", rows: [{ slot: "Translation of Alina’s text" }] },
-  { h2: "Copyright", rows: [{ slot: "Translation of Alina’s text" }] },
 ];
 
 export default function LegalNotice() {
@@ -34,7 +25,7 @@ export default function LegalNotice() {
     <LegalPage
       lang="en"
       title="Legal notice"
-      note="This page shows the structure. The marked places will be filled with the translation of the German text. The German version is the legally binding one."
+      remark="This is a translation of the German legal notice. The German version is the legally binding one."
       sections={SECTIONS}
     />
   );
