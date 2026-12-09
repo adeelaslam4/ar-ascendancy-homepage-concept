@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import Stagger from "@/components/Stagger";
 import Arrow from "@/components/Arrow";
 import StoryPanel from "@/components/StoryPanel";
+import StoryBar from "@/components/StoryBar";
 import { ABOUT_STAGE_PHOTOS } from "@/lib/images";
 import { CALENDLY } from "@/lib/links";
 
@@ -35,6 +36,20 @@ const PANEL = [
   { src: ABOUT_STAGE_PHOTOS[3], alt: "Alina Rogall" },
 ];
 
+/** Phones and tablets have no room for the picture beside the text, so each stage opens with its own picture:
+    the same four pictures in the same order as on desktop (client, 9 Dec). */
+const StagePhoto = ({ i, children }: { i: number; children?: React.ReactNode }) => (
+  <figure className={`ab2-inline-photo${i ? " is-stage" : ""}`}>
+    <div className="mat is-visible">
+      <div className="frame ratio">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={PANEL[i].src} alt={PANEL[i].alt} loading={i ? "lazy" : "eager"} />
+      </div>
+    </div>
+    {children}
+  </figure>
+);
+
 export default function AboutEn() {
   return (
     <>
@@ -42,6 +57,7 @@ export default function AboutEn() {
 
       <main className="sub ab2" lang="en">
         <div className={`${WRAP} ab2-grid pb-20 pt-8 md:pb-28 md:pt-14 lg:pt-20`}>
+          <StoryBar years={YEARS} />
           <div className="ab2-text">
             {/* opening */}
             <section data-scene data-photo="0" data-year="0" className="about-hero-copy">
@@ -53,14 +69,16 @@ export default function AboutEn() {
                 In 2023 I moved to Berlin on my own: out of the familiar, out of supposed security and into a life
                 that I could not yet grasp myself at that point.
               </p>
-              <figure className="ab2-inline-photo">
-                <div className="mat is-visible">
-                  <div className="frame ratio">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={ABOUT_STAGE_PHOTOS[0]} alt="Alina Rogall, Founder & CEO of A.R. ASCENDANCY" loading="lazy" />
-                  </div>
-                </div>
-              </figure>
+              <StagePhoto i={0}>
+                <figcaption className="byline ab2-byline mt-6">
+                  <span>
+                    Alina Rogall <span className="mx-1 text-gold-line">•</span> Founder &amp; CEO,
+                  </span>
+                  <span>
+                    A.R. ASCENDANCY <span className="mx-1 text-gold-line">•</span> Berlin
+                  </span>
+                </figcaption>
+              </StagePhoto>
             </section>
 
             {/* 2023 */}
@@ -79,14 +97,6 @@ export default function AboutEn() {
               </p>
               <p className="about-say is-big">I was locked in. For years.</p>
               </div>
-              <figure className="ab2-inline-photo">
-                <div className="mat is-visible">
-                  <div className="frame ratio">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={ABOUT_STAGE_PHOTOS[1]} alt="Alina Rogall" loading="lazy" />
-                  </div>
-                </div>
-              </figure>
             </section>
             <section data-scene data-photo="0" data-year="0" className="ab2-part">
               <div className="about-body">
@@ -151,19 +161,12 @@ export default function AboutEn() {
                 foundation.
               </p>
               </div>
-              <figure className="ab2-inline-photo">
-                <div className="mat is-visible">
-                  <div className="frame ratio">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={ABOUT_STAGE_PHOTOS[2]} alt="Alina Rogall" loading="lazy" />
-                  </div>
-                </div>
-              </figure>
             </section>
 
             {/* 2025 */}
             <section data-scene data-photo="1" data-year="1" className="ab2-part is-year">
               <p className="ab2-year">2025</p>
+              <StagePhoto i={1} />
               <div className="about-body">
               <p className="about-lead">
                 At the end of 2025 my vision finally gained volume and direction. And at first I protected it
@@ -175,6 +178,7 @@ export default function AboutEn() {
             {/* 2026 */}
             <section data-scene data-photo="2" data-year="2" className="ab2-part is-year">
               <p className="ab2-year">2026</p>
+              <StagePhoto i={2} />
               <div className="about-body">
               <p>
                 In January 2026 I lost my grandma. <B>My childhood and my past caught up with me.</B>
@@ -219,14 +223,6 @@ export default function AboutEn() {
               </div>
             </section>
             <section data-scene data-photo="2" data-year="2" className="ab2-part">
-              <figure className="ab2-inline-photo">
-                <div className="mat is-visible">
-                  <div className="frame ratio">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={ABOUT_STAGE_PHOTOS[3]} alt="Portrait of Alina Rogall" loading="lazy" />
-                  </div>
-                </div>
-              </figure>
               <div className="about-body">
               <p>
                 In July, likewise in my founding year, I also <B>lost</B> my <B>father.</B>
@@ -254,6 +250,7 @@ export default function AboutEn() {
             {/* today */}
             <section data-scene data-photo="3" data-year="3" className="ab2-part is-year">
               <p className="ab2-year">Today</p>
+              <StagePhoto i={3} />
               <div className="about-body">
               <p className="about-lead">Today I have everything and commit out of choice, not out of neediness.</p>
               <p>

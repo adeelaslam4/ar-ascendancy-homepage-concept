@@ -57,7 +57,7 @@ export default function LegalPage({
                   <p key={i}>{r}</p>
                 ) : "link" in r ? (
                   <p key={i}>
-                    {r.label}{" "}
+                    {r.label ? <>{r.label} </> : null}
                     <a href={r.link} target="_blank" rel="noopener noreferrer" className="legal-link">
                       {r.link}
                     </a>

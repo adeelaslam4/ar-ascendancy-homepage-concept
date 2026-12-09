@@ -2174,3 +2174,22 @@ body {
 .legal section.is-plain p:first-child { margin-top: 0; color: var(--color-brown); font-weight: 600; }
 .legal-link { text-decoration: underline; text-decoration-color: var(--color-gold-line); text-underline-offset: 0.2em; }
 .legal-link:hover { color: var(--color-burgundy); }
+
+/* ── About on phones and tablets (client, 9 Dec): the same story as on desktop ──────────────────────
+   Each stage opens with its own picture, in the desktop order, and the timeline stays under the header. */
+.ab2-inline-photo.is-stage { margin: 0.2rem 22px 2.6rem 0; }
+.ab2-inline-photo .ab2-byline { margin-top: calc(22px + 1.1rem); }
+.ab2-bar {
+  position: sticky; top: var(--bar-top, 101px); z-index: 30;
+  margin: -2rem -1.5rem 2.4rem; padding: 0.85rem 1.5rem 0; /* flush under the header from the first moment */
+  background: color-mix(in srgb, var(--color-cream) 90%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 0 rgba(201, 173, 140, 0.45);
+}
+.ab2-bar .ab2-timeline { margin: 0; height: 2.35rem; }
+.ab2-bar .ab2-timeline li { padding-top: 0.8rem; }
+.ab2-bar .ab2-timeline li span { font-size: 0.98rem; }
+@media (min-width: 768px) {
+  .ab2-bar { top: var(--bar-top, 121px); margin-top: -3.5rem; margin-left: -2.5rem; margin-right: -2.5rem; padding-left: 2.5rem; padding-right: 2.5rem; }
+}
+@media (min-width: 1024px) { .ab2-bar { display: none; } }

@@ -18,6 +18,14 @@ const SECTIONS: LegalSection[] = [
       { label: "Source:", link: "https://www.e-recht24.de/impressum-generator.html" },
     ],
   },
+  { h2: "Responsible for editorial content", rows: ["Alina Rogall", "Kastanienallee 90", "12627 Berlin", "Germany"] },
+  {
+    h2: "Copyright notices",
+    rows: [
+      { label: "", link: "https://pexels.com" },
+      { label: "", link: "https://unsplash.com" },
+    ],
+  },
 ];
 
 export default function LegalNotice() {
