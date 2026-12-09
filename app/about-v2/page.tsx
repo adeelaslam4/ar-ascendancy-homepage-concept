@@ -122,9 +122,14 @@ export default function AboutV2() {
                 Meine Oma und mein Bruder waren dagegen ein großer Teil meiner Kindheit.
               </p>
               <p>
-                <B>Ich bin außerdem mit sehr viel Mangel aufgewachsen. Materiell, aber auch mental.</B> Mir wurde früh
+                <B>Ich bin außerdem mit sehr viel Mangel aufgewachsen. Materiell, aber auch mental.</B>
+                {/* new line here and before "25 Jahre lang" (client, 8 Dec) */}
+                <br />
+                Mir wurde früh
                 vermittelt, dass Mangel normal ist: dass wenig zu haben, wenig zu erwarten und sich damit abzufinden
-                ein selbstverständlicher Teil des Lebens ist. <B>25 Jahre lang</B> war genau das meine{" "}
+                ein selbstverständlicher Teil des Lebens ist.
+                <br />
+                <B>25 Jahre lang</B> war genau das meine{" "}
                 <B>vertraute Realität</B>, weil ich nach den Vorstellungen einer prägenden Bezugsperson gelebt habe.
                 Bis ich Jahre später anfing, mein <B>subconscious mind</B> bewusst zu <B>brainwashen</B>: weg von
                 Mangel, rein in emotionale Kontrolle und eine neue innere Realität.
@@ -141,7 +146,10 @@ export default function AboutV2() {
               <p className="about-after-say">Das war transformative Führung auf höchstem Niveau.</p>
               <p>
                 Je länger ich in Berlin lebte und mich Stück für Stück aus dieser Prägung löste, desto mehr entstand
-                in mir etwas vollkommen Gegenteiliges: <B>wahre Fülle.</B> Nicht, weil plötzlich im Außen alles da
+                in mir etwas vollkommen Gegenteiliges: <B>wahre Fülle.</B>
+                {/* new line here (client, 8 Dec) */}
+                <br />
+                Nicht, weil plötzlich im Außen alles da
                 war.{" "}
                 <B>
                   Sondern weil ich innerlich aufgehört hatte, Mangel zu meiner Normalität und zur Grenze meiner
