@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Reveal from "@/components/Reveal";
-import Drift from "@/components/Drift";
-import ScrollLine from "@/components/ScrollLine";
 import Stagger from "@/components/Stagger";
 import Arrow from "@/components/Arrow";
-import { ABOUT_PHOTOS } from "@/lib/images";
+import StoryPanel from "@/components/StoryPanel";
+import { ABOUT_STAGE_PHOTOS } from "@/lib/images";
 import { CALENDLY } from "@/lib/links";
+
+/* English version of the About page — same layout as app/about/page.tsx, translated text.
+   About page (second design, 7–9 Dec). The client chose it on 8 Dec; it replaces the first design.
+   Her feedback of 7 Dec: the text kept changing position, the bold words felt heavy, and she had pictured
+   "a block of text and a photo beside it", as on her Miro board.
+   - One text column from the headline to the last line, always in the same place.
+   - On desktop the photo stays beside the text. Each of the four stages (2023, 2025, 2026, Heute) has its own
+     photo; it changes the moment the story reaches the next stage, together with the small timeline under it.
+   - On phones the photos sit between the parts of the text, as before.
+   - Her words, her bold and her line breaks are unchanged; bold is set lighter (see globals.css, .ab2). */
 
 export const metadata: Metadata = {
   title: "About – Transformative Leadership at its highest level | A.R. ASCENDANCY",
@@ -15,91 +23,49 @@ export const metadata: Metadata = {
     "Alina Rogall, Founder & CEO of A.R. ASCENDANCY: her story from Berlin in 2023 to founding her company – transformative leadership, self-leadership and emotional control.",
 };
 
-/* English version of the About page (app/about/page.tsx): same layout and classes, translated text.
-   Every word the client set in bold on her board is bold here too, on the matching English words (<B>).
-   Lines she wrote in English stay exactly as they are. Her keyword "transformative Führung" is rendered
-   as "transformative leadership", "Selbstführung" as "self-leadership", "emotionale Kontrolle" as
-   "emotional control". */
-
 const B = ({ children }: { children: React.ReactNode }) => <strong>{children}</strong>;
-
 const WRAP = "mx-auto max-w-[1400px] px-6 md:px-10 lg:px-14";
 
-/** One station of the journey. On desktop the text fills the width in two columns ("landscape",
-    client feedback 3 Dec); the year stays in view on the gold line at the left. */
-function Chapter({
-  mark,
-  end = false,
-  final = false,
-  children,
-}: {
-  mark: string;
-  /** last part of a line: no spacing below */
-  end?: boolean;
-  /** the last station of the journey: filled gold, like "Ascent" in graphic 1 */
-  final?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className={`chapter${end ? " is-end" : ""}${final ? " is-final" : ""}`}>
-      <div className="chapter-mark" aria-hidden="true">
-        <span>{mark}</span>
-      </div>
-      <div className="chapter-text">{children}</div>
-    </div>
-  );
-}
+const YEARS = ["2023", "2025", "2026", "Today"];
+/** one picture per stage: it changes the moment the story reaches the next year */
+const PANEL = [
+  { src: ABOUT_STAGE_PHOTOS[0], alt: "Alina Rogall, Founder & CEO of A.R. ASCENDANCY" },
+  { src: ABOUT_STAGE_PHOTOS[1], alt: "" },
+  { src: ABOUT_STAGE_PHOTOS[2], alt: "" },
+  { src: ABOUT_STAGE_PHOTOS[3], alt: "Alina Rogall" },
+];
 
 export default function AboutEn() {
   return (
-    <div lang="en">
-      <ScrollLine />
+    <>
       <Header current="About" lang="en" />
-      <Drift />
 
-      <main className="sub">
-        {/* ───────── Opening ───────── */}
-        <section className={`${WRAP} pb-20 pt-8 md:pb-28 md:pt-14 lg:pt-20`}>
-          <div className="grid items-center gap-14 md:grid-cols-12 md:gap-10 lg:gap-16">
-            <div className="about-hero-copy md:col-span-7">
-              <Reveal>
-                <h1 className="display about-h1 text-brown">
+      <main className="sub ab2" lang="en">
+        <div className={`${WRAP} ab2-grid pb-20 pt-8 md:pb-28 md:pt-14 lg:pt-20`}>
+          <div className="ab2-text">
+            {/* opening */}
+            <section data-scene data-photo="0" data-year="0" className="about-hero-copy">
+              <h1 className="display about-h1 text-brown">
                   <span>Transformative Leadership</span> <span>at its highest level</span>
                 </h1>
-                <div className="rule rule-draw mt-9 w-20" />
-              </Reveal>
+              <div className="rule mt-9 w-20" />
               <p className="about-open mt-10">
                 In 2023 I moved to Berlin on my own: out of the familiar, out of supposed security and into a life
                 that I could not yet grasp myself at that point.
               </p>
-            </div>
-            <Reveal
-              variant="image"
-              delay={150}
-              className="mx-auto w-full max-w-[400px] md:col-span-5 md:max-w-none lg:col-span-4 lg:col-start-9"
-            >
-              <figure>
-                {/* square gold frame, not the arch (client feedback 3 Dec) */}
-                <div className="mat mr-[22px]">
-                  <div className="frame drift ratio">
+              <figure className="ab2-inline-photo">
+                <div className="mat is-visible">
+                  <div className="frame ratio">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={ABOUT_PHOTOS.one} alt="Alina Rogall, Founder & CEO of A.R. ASCENDANCY" fetchPriority="high" />
+                    <img src={ABOUT_STAGE_PHOTOS[0]} alt="Alina Rogall, Founder & CEO of A.R. ASCENDANCY" loading="lazy" />
                   </div>
                 </div>
-                <figcaption className="byline mt-12">
-                  Alina Rogall <span className="mx-1 text-gold-line">•</span> Founder &amp; CEO, A.R. ASCENDANCY{" "}
-                  <span className="mx-1 text-gold-line">•</span> Berlin
-                </figcaption>
               </figure>
-            </Reveal>
-          </div>
-        </section>
+            </section>
 
-        {/* ───────── The journey, part 1 — 2023 ───────── */}
-        <section className="bg-cream-soft">
-          <div className={`${WRAP} journey py-16 md:py-24`}>
-            <Chapter mark="2023">
-              <div className="spread has-photo">
+            {/* 2023 */}
+            <section data-scene data-photo="0" data-year="0" className="ab2-part is-year">
+              <p className="ab2-year">2023</p>
               <div className="about-body">
               <p>
                 The more time I spent in Berlin with myself, the more consciously I noticed what I had passed over for
@@ -113,16 +79,16 @@ export default function AboutEn() {
               </p>
               <p className="about-say is-big">I was locked in. For years.</p>
               </div>
-              <div className="spread-photo">
-                <Reveal variant="image" className="mat">
-                  <figure className="frame drift ratio">
+              <figure className="ab2-inline-photo">
+                <div className="mat is-visible">
+                  <div className="frame ratio">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={ABOUT_PHOTOS.locked} alt="Alina Rogall" loading="lazy" />
-                  </figure>
-                </Reveal>
-              </div>
-              </div>
-              <div className="spread">
+                    <img src={ABOUT_STAGE_PHOTOS[1]} alt="Alina Rogall" loading="lazy" />
+                  </div>
+                </div>
+              </figure>
+            </section>
+            <section data-scene data-photo="0" data-year="0" className="ab2-part">
               <div className="about-body">
               <p>
                 Through transformative leadership I came closer and closer to my inner self and my own spirituality.
@@ -142,8 +108,6 @@ export default function AboutEn() {
                 And at some point this change became so radical that it felt as if my entire previous reality was
                 being torn away from me. <B>I quit the Illusion!</B>
               </p>
-              </div>
-              <div className="about-body">
               <p className="about-lead">But behind this development there was also a very wounded side of me:</p>
               <p>
                 I grew up with difficult family experiences. Later I was also shaped by having no contact with my
@@ -153,16 +117,20 @@ export default function AboutEn() {
                 My grandma and my brother, on the other hand, were a big part of my childhood.
               </p>
               <p>
-                <B>I also grew up with a great deal of lack. Material, but also mental.</B> I was taught early on
+                <B>I also grew up with a great deal of lack. Material, but also mental.</B>
+                <br />
+                I was taught early on
                 that lack is normal: that having little, expecting little and coming to terms with it is a natural
-                part of life. <B>For 25 years</B> exactly that was my <B>familiar reality</B>, because I lived
+                part of life.
+                <br />
+                <B>For 25 years</B> exactly that was my <B>familiar reality</B>, because I lived
                 according to the ideas of a formative caregiver. Until, years later, I began to consciously{" "}
                 <B>brainwash</B> my <B>subconscious mind</B>: away from lack, into emotional control and a new inner
                 reality.
               </p>
               </div>
-              </div>
-              <div className="spread has-photo is-top">
+            </section>
+            <section data-scene data-photo="0" data-year="0" className="ab2-part">
               <div className="about-body">
               <p>For me there was only this one option, because I knew:</p>
               <p className="about-say is-pair">
@@ -171,7 +139,9 @@ export default function AboutEn() {
               <p className="about-after-say">That was transformative leadership at the highest level.</p>
               <p>
                 The longer I lived in Berlin and freed myself piece by piece from this imprint, the more something
-                completely opposite arose in me: <B>true abundance.</B> Not because suddenly everything was there on
+                completely opposite arose in me: <B>true abundance.</B>
+                <br />
+                Not because suddenly everything was there on
                 the outside.{" "}
                 <B>
                   But because inwardly I had stopped making lack my normality and the limit of my future.
@@ -181,32 +151,30 @@ export default function AboutEn() {
                 foundation.
               </p>
               </div>
-              <div className="spread-photo">
-                <Reveal variant="image" className="mat">
-                  <figure className="frame drift ratio">
+              <figure className="ab2-inline-photo">
+                <div className="mat is-visible">
+                  <div className="frame ratio">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={ABOUT_PHOTOS.two} alt="Alina Rogall" loading="lazy" />
-                  </figure>
-                </Reveal>
-              </div>
-              </div>
-            </Chapter>
+                    <img src={ABOUT_STAGE_PHOTOS[2]} alt="Alina Rogall" loading="lazy" />
+                  </div>
+                </div>
+              </figure>
+            </section>
 
-            {/* ───────── 2025 ───────── */}
-            <Chapter mark="2025">
-              <div className="spread is-single">
+            {/* 2025 */}
+            <section data-scene data-photo="1" data-year="1" className="ab2-part is-year">
+              <p className="ab2-year">2025</p>
               <div className="about-body">
               <p className="about-lead">
                 At the end of 2025 my vision finally gained volume and direction. And at first I protected it
                 completely for myself.
               </p>
               </div>
-              </div>
-            </Chapter>
+            </section>
 
-            {/* ───────── 2026 ───────── */}
-            <Chapter mark="2026" end>
-              <div className="spread">
+            {/* 2026 */}
+            <section data-scene data-photo="2" data-year="2" className="ab2-part is-year">
+              <p className="ab2-year">2026</p>
               <div className="about-body">
               <p>
                 In January 2026 I lost my grandma. <B>My childhood and my past caught up with me.</B>
@@ -231,8 +199,6 @@ export default function AboutEn() {
                 <B>For months I deliberately worked in silence.</B> Every evening, on top of my 40-hour week at the
                 court.
               </p>
-              </div>
-              <div className="about-body">
               <p className="about-aside">
                 I call it <B>uncompromising self-commitment:</B> Go all in for yourself, everyyy time. Even when you
                 have nothing and no one on your side!
@@ -251,54 +217,45 @@ export default function AboutEn() {
                 understand my new vision for it to be right for me.
               </p>
               </div>
-              </div>
-            </Chapter>
-          </div>
-        </section>
-
-        {/* ───────── Turning point — picture left, then the button to the offers ───────── */}
-        <section className={`${WRAP} py-24 md:py-32`}>
-          <div className="grid items-center gap-14 md:grid-cols-12 md:gap-10 lg:gap-20">
-            <Reveal variant="image" className="mat mx-auto w-full max-w-[380px] pr-5 md:col-span-5 md:max-w-none md:pr-6 lg:col-span-4">
-              <figure className="frame drift aspect-[4/5]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={ABOUT_PHOTOS.three} alt="Portrait of Alina Rogall" loading="lazy" />
+            </section>
+            <section data-scene data-photo="2" data-year="2" className="ab2-part">
+              <figure className="ab2-inline-photo">
+                <div className="mat is-visible">
+                  <div className="frame ratio">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={ABOUT_STAGE_PHOTOS[3]} alt="Portrait of Alina Rogall" loading="lazy" />
+                  </div>
+                </div>
               </figure>
-            </Reveal>
-            <div className="md:col-span-7 lg:col-start-6">
               <div className="about-body">
-                <p>
-                  In July, likewise in my founding year, I also <B>lost</B> my <B>father.</B>
-                  <br />
-                  <B>With that, my childhood and my old reality caught up with me once more with full force.</B>
-                  <br />
-                  But after every lesson comes a blessing:
-                  <br />
-                  In this loss, transformative leadership became completely real for me. I walked consciously through
-                  the pain and at the same time saw two versions of myself: the one I once was and the one I am
-                  today. And I knew that I welcome this new version of myself from the bottom of my heart - with
-                  everything it took to become her.
-                  <br />
-                  And today I am at a point where you get to read these lines from me.
-                </p>
+              <p>
+                In July, likewise in my founding year, I also <B>lost</B> my <B>father.</B>
+                <br />
+                <B>With that, my childhood and my old reality caught up with me once more with full force.</B>
+                <br />
+                But after every lesson comes a blessing:
+                <br />
+                In this loss, transformative leadership became completely real for me. I walked consciously through
+                the pain and at the same time saw two versions of myself: the one I once was and the one I am
+                today. And I knew that I welcome this new version of myself from the bottom of my heart - with
+                everything it took to become her.
+                <br />
+                And today I am at a point where you get to read these lines from me.
+              </p>
               </div>
               <div className="mt-10">
-                <a href="/en/offers" className="btn btn-solid" title="To the offers">
+                <a href="/en/offers" className="btn btn-solid" title="Zur Angebotsseite">
                   View my exceptional offers
                   <Arrow />
                 </a>
               </div>
-            </div>
-          </div>
-        </section>
+            </section>
 
-        {/* ───────── The journey, part 2 — Today ───────── */}
-        <section className="bg-cream-soft">
-          <div className={`${WRAP} journey py-16 md:py-24`}>
-            <Chapter mark="Today" end final>
-              <div className="spread">
+            {/* today */}
+            <section data-scene data-photo="3" data-year="3" className="ab2-part is-year">
+              <p className="ab2-year">Today</p>
               <div className="about-body">
-              <p className="about-lead">Today I have everything and commit out of choice, not out of neediness.</p>
+              <p className="about-lead">Today I have everything and commit out of choice, not out of neediness:</p>
               <p>
                 <B>I can leave a reality before the next one is fully visible.</B>
                 <br />
@@ -312,8 +269,6 @@ export default function AboutEn() {
                 This is exactly what <B>A.R. ASCENDANCY</B> grew out of. Lived transformative leadership and the
                 conviction that your current reality does not have to determine what is possible for you next.
               </p>
-              </div>
-              <div className="about-body">
               <p>
                 Today I work with people who sense that their current reality no longer fits what they actually want
                 to build. People who are ready to look clearly, decide consciously and{" "}
@@ -323,34 +278,51 @@ export default function AboutEn() {
                 I want to pass on what I had to learn myself: creating clarity, deciding consciously{" "}
                 <B>and holding your own direction until a vision becomes lived reality.</B>
               </p>
-              </div>
-              </div>
-              <div className="spread is-single is-close">
-              <div className="about-body">
               <p className="about-say">Think consciously. Change everything.</p>
               <p>
                 PS: Today I am in my late twenties, infinitely grateful and at the same time privileged to be able to
                 pass exactly this on to you.
               </p>
               </div>
-              </div>
-            </Chapter>
+            </section>
+          </div>
+
+          <aside className="ab2-panel">
+            <StoryPanel photos={PANEL} years={YEARS}>
+              {/* always two lines, also on wide screens (client, 8 Dec) */}
+              <p className="byline ab2-byline mt-6">
+                <span>
+                  Alina Rogall <span className="mx-1 text-gold-line">•</span> Founder &amp; CEO,
+                </span>
+                <span>
+                  A.R. ASCENDANCY <span className="mx-1 text-gold-line">•</span> Berlin
+                </span>
+              </p>
+            </StoryPanel>
+          </aside>
+        </div>
+
+        {/* closing lines and signature: centred on a band of their own, as on the first About design (client, 8 Dec) */}
+        <section className="ab2-claim">
+          <div className={`${WRAP} py-24 text-center md:py-32`}>
+            <p className="about-final-pre">
+              I became the best version of myself.
+            </p>
+            <p className="display about-final">
+              I became HER. Now I give her back to the world.
+            </p>
+            <p className="script about-sign">
+              Her Ascendancy.
+            </p>
           </div>
         </section>
 
-        {/* ───────── Closing lines and signature ───────── */}
-        <section className={`${WRAP} py-24 text-center md:py-32`}>
-          <p className="about-final-pre">I became the best version of myself.</p>
-          <p className="display about-final">I became HER. Now I give her back to the world.</p>
-          <p className="script about-sign">Her Ascendancy.</p>
-        </section>
-
-        {/* ───────── Final CTA ───────── */}
+        {/* ───────── Abschluss-CTA ───────── */}
         <section className="bg-cream-soft">
           <div className="px-4 pb-5 pt-5 md:px-8 md:pb-8 md:pt-8 lg:px-12">
             <Stagger className="cta-card newsletter-band mx-auto max-w-[1400px] text-brown">
               <div className="flex flex-col items-center gap-9 px-8 py-16 text-center md:px-14 md:py-24">
-                <p data-s className="display text-[2.2rem] leading-[1.08] text-brown sm:text-[2.5rem] lg:text-[3rem]">
+                <p data-s className="display text-[2.2rem] leading-[1.08] text-brown sm:text-[2.5rem] lg:text-[3rem]" lang="en">
                   Ready to step into your new reality?
                 </p>
                 <a data-s href={CALENDLY} className="btn btn-solid" title="Link to Calendly">
@@ -364,6 +336,6 @@ export default function AboutEn() {
       </main>
 
       <Footer lang="en" />
-    </div>
+    </>
   );
 }

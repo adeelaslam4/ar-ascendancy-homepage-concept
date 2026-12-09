@@ -35,6 +35,10 @@ function LangSwitch({ lang, className }: { lang: "de" | "en"; className: string 
 
 /** `current` marks the page you are on; `lang="en"` is set by the English pages under /en. */
 export default function Header({ nav, current, lang = "de" }: { nav?: NavItem[]; current?: string; lang?: "de" | "en" } = {}) {
+  // the page language for browsers and screen readers (the shared layout says "de")
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
   const t = T[lang];
   nav = nav ?? (lang === "en" ? NAV_EN : NAV);
   const [scrolled, setScrolled] = useState(false);
