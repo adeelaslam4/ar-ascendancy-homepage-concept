@@ -2140,3 +2140,9 @@ body {
   .ab2-stack .frame.ratio > img, .ab2-timeline::after, .ab2-timeline li::before, .ab2-timeline li span { transition: none; }
   .ab2-stack .frame.ratio > img { transform: none; }
 }
+
+/* About variant 2: the name line under the timeline always stands on two lines (client, 8 Dec);
+   on a narrow panel the type shrinks slightly instead of breaking into a third line */
+.ab2-stack { container-type: inline-size; }
+.ab2-byline > span { display: block; white-space: nowrap; }
+@supports (font-size: 1cqw) { .ab2-byline { font-size: min(0.78rem, 4.3cqw); } }

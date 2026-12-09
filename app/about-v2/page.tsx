@@ -311,8 +311,15 @@ export default function AboutV2() {
 
           <aside className="ab2-panel">
             <StoryPanel photos={PANEL} years={YEARS}>
-              <p className="byline mt-6">Alina Rogall <span className="mx-1 text-gold-line">•</span> Founder &amp; CEO, A.R. ASCENDANCY{" "}
-                  <span className="mx-1 text-gold-line">•</span> Berlin</p>
+              {/* always two lines, also on wide screens (client, 8 Dec) */}
+              <p className="byline ab2-byline mt-6">
+                <span>
+                  Alina Rogall <span className="mx-1 text-gold-line">•</span> Founder &amp; CEO,
+                </span>
+                <span>
+                  A.R. ASCENDANCY <span className="mx-1 text-gold-line">•</span> Berlin
+                </span>
+              </p>
             </StoryPanel>
           </aside>
         </div>
