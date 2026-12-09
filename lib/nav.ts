@@ -43,6 +43,8 @@ const PAIRS: [string, string][] = [
   ["/about", "/en/about"],
   ["/blog", "/en/blog"],
   [BLOG_DEMO, BLOG_DEMO_EN],
+  ["/impressum", "/en/legal-notice"],
+  ["/datenschutz", "/en/privacy-policy"],
 ];
 
 /** The same page in the other language; falls back to that language's homepage. */

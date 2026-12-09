@@ -2149,3 +2149,24 @@ body {
 
 /* About variant 2: the closing lines stand centred on their own band again, as on the first design (client, 8 Dec) */
 .ab2-claim { background: color-mix(in srgb, var(--color-cream-deep) 55%, var(--color-cream)); }
+
+/* ── Legal pages (Impressum, Datenschutzerklärung and their English pages) ──────────────────────────
+   Quiet reading layout. Until the client's wording is in, every open place is a marked slot. */
+.legal section { margin-top: 2.6rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--color-gold-line) 55%, transparent); }
+.legal h2 { font-size: 1.12rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.01em; color: var(--color-brown); text-wrap: balance; }
+.legal section p { margin-top: 0.55rem; font-size: 1.02rem; line-height: 1.7; color: var(--color-brown-soft); overflow-wrap: anywhere; }
+.legal h2 + p { margin-top: 0.9rem; }
+.legal-note {
+  margin-top: 1.9rem; padding: 0.95rem 1.15rem; border-radius: 14px;
+  background: color-mix(in srgb, var(--color-cream-deep) 70%, var(--color-cream));
+  font-size: 0.95rem; line-height: 1.6; color: var(--color-brown-soft);
+}
+.legal-note strong { font-weight: 600; color: var(--color-brown); }
+.legal section p.legal-slot {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.75rem;
+  width: fit-content; max-width: 100%;
+  padding: 0.5rem 0.9rem; border: 1px dashed var(--color-gold-line); border-radius: 10px;
+  font-size: 0.95rem; line-height: 1.5; color: var(--color-brown);
+}
+.legal-slot > span { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; color: var(--color-burgundy); }
+@media (min-width: 1024px) { .legal h2 { font-size: 1.2rem; } .legal section p { font-size: 1.06rem; } }

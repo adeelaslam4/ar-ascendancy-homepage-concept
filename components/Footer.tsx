@@ -2,18 +2,18 @@ import Image from "next/image";
 import { FOOTER_NAV, FOOTER_NAV_EN, type NavItem } from "@/lib/nav";
 
 const LEGAL = [
-  { label: "Impressum", href: "#impressum" },
-  { label: "Datenschutzerklärung", href: "#datenschutz" },
+  { label: "Impressum", href: "/impressum" },
+  { label: "Datenschutzerklärung", href: "/datenschutz" },
 ];
 
-/* English labels for the trial translation of the homepage top (/en). */
+/* English legal pages: translations of the German ones (the German version is binding). */
 const LEGAL_EN = [
-  { label: "Legal notice", href: "#impressum" },
-  { label: "Privacy policy", href: "#datenschutz" },
+  { label: "Legal notice", href: "/en/legal-notice" },
+  { label: "Privacy policy", href: "/en/privacy-policy" },
 ];
 const T = {
-  de: { line: "Führungskräfte Coaching, Consulting, Mentoring & Strategic Advisory. Berlin.", contact: "Kontakt", mail: "E-Mail an office@ar-ascendancy.com", yt: "YouTube (Link folgt)", ytTitle: "YouTube – Link folgt", nav: "Fußzeilen-Navigation", legal: "Rechtliches", soon: "Text folgt" },
-  en: { line: "Executive Coaching, Consulting, Mentoring & Strategic Advisory. Berlin.", contact: "Contact", mail: "E-mail to office@ar-ascendancy.com", yt: "YouTube (link to follow)", ytTitle: "YouTube – link to follow", nav: "Footer navigation", legal: "Legal", soon: "Text to follow" },
+  de: { line: "Führungskräfte Coaching, Consulting, Mentoring & Strategic Advisory. Berlin.", contact: "Kontakt", mail: "E-Mail an office@ar-ascendancy.com", yt: "YouTube (Link folgt)", ytTitle: "YouTube – Link folgt", nav: "Fußzeilen-Navigation", legal: "Rechtliches" },
+  en: { line: "Executive Coaching, Consulting, Mentoring & Strategic Advisory. Berlin.", contact: "Contact", mail: "E-mail to office@ar-ascendancy.com", yt: "YouTube (link to follow)", ytTitle: "YouTube – link to follow", nav: "Footer navigation", legal: "Legal" },
 };
 
 function IconLinkedIn() {
@@ -115,7 +115,7 @@ export default function Footer({ nav, lang = "de" }: { nav?: NavItem[]; lang?: "
               <span className="label mt-10 text-gold-line">{t.legal}</span>
               <div className="mt-4 flex flex-col gap-2.5">
                 {legal.map((n) => (
-                  <a key={n.label} href={n.href} className="flink text-[0.85rem]" title={t.soon}>
+                  <a key={n.label} href={n.href} className="flink text-[0.85rem]">
                     {n.label}
                   </a>
                 ))}

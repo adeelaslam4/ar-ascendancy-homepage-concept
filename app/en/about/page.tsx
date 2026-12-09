@@ -244,7 +244,7 @@ export default function AboutEn() {
               </p>
               </div>
               <div className="mt-10">
-                <a href="/en/offers" className="btn btn-solid" title="Zur Angebotsseite">
+                <a href="/en/offers" className="btn btn-solid" title="To the offers page">
                   View my exceptional offers
                   <Arrow />
                 </a>
