@@ -294,19 +294,6 @@ export default function AboutV2() {
               </p>
               </div>
             </section>
-
-            {/* closing lines and signature, in the same column */}
-            <section data-scene data-photo="3" data-year="3" className="ab2-part ab2-close">
-              <p className="about-final-pre" lang="en">
-                I became the best version of myself.
-              </p>
-              <p className="display about-final" lang="en">
-                I became HER. Now I give her back to the world.
-              </p>
-              <p className="script about-sign" lang="en">
-                Her Ascendancy.
-              </p>
-            </section>
           </div>
 
           <aside className="ab2-panel">
@@ -323,6 +310,21 @@ export default function AboutV2() {
             </StoryPanel>
           </aside>
         </div>
+
+        {/* closing lines and signature: centred on a band of their own, as on the first About design (client, 8 Dec) */}
+        <section className="ab2-claim">
+          <div className={`${WRAP} py-24 text-center md:py-32`}>
+            <p className="about-final-pre" lang="en">
+              I became the best version of myself.
+            </p>
+            <p className="display about-final" lang="en">
+              I became HER. Now I give her back to the world.
+            </p>
+            <p className="script about-sign" lang="en">
+              Her Ascendancy.
+            </p>
+          </div>
+        </section>
 
         {/* ───────── Abschluss-CTA ───────── */}
         <section className="bg-cream-soft">

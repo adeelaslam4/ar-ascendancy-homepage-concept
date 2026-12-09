@@ -2146,3 +2146,6 @@ body {
 .ab2-stack { container-type: inline-size; }
 .ab2-byline > span { display: block; white-space: nowrap; }
 @supports (font-size: 1cqw) { .ab2-byline { font-size: min(0.78rem, 4.3cqw); } }
+
+/* About variant 2: the closing lines stand centred on their own band again, as on the first design (client, 8 Dec) */
+.ab2-claim { background: color-mix(in srgb, var(--color-cream-deep) 55%, var(--color-cream)); }
