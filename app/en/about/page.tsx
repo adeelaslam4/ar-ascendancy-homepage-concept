@@ -194,7 +194,7 @@ export default function AboutEn() {
                 <br />
                 Without experience in building a company.
                 <br />
-                <B>Without telling my family or the people around me at the time.</B>
+                <B>Without telling my family or the people around me at the time:</B>
                 <br />
                 <B>For months I deliberately worked in silence.</B> Every evening, on top of my 40-hour week at the
                 court.
@@ -255,7 +255,7 @@ export default function AboutEn() {
             <section data-scene data-photo="3" data-year="3" className="ab2-part is-year">
               <p className="ab2-year">Today</p>
               <div className="about-body">
-              <p className="about-lead">Today I have everything and commit out of choice, not out of neediness:</p>
+              <p className="about-lead">Today I have everything and commit out of choice, not out of neediness.</p>
               <p>
                 <B>I can leave a reality before the next one is fully visible.</B>
                 <br />

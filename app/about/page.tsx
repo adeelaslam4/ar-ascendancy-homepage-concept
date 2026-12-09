@@ -206,7 +206,7 @@ export default function About() {
                 <br />
                 Ohne Erfahrung darin, ein Unternehmen aufzubauen.
                 <br />
-                <B>Ohne meiner Familie oder meinem bisherigen Umfeld davon zu erzählen.</B>
+                <B>Ohne meiner Familie oder meinem bisherigen Umfeld davon zu erzählen:</B>
                 <br />
                 <B>Ich arbeitete monatelang bewusst im Stillen.</B> Jeden Abend zusätzlich zu meiner 40h-Woche im
                 Gericht.
@@ -270,7 +270,7 @@ export default function About() {
               <p className="ab2-year">Heute</p>
               <div className="about-body">
               {/* colon instead of a full stop: it leads into the next bold line (client, 8 Dec) */}
-              <p className="about-lead">Heute habe ich alles und binde mich aus Wahl, statt aus Bedürftigkeit:</p>
+              <p className="about-lead">Heute habe ich alles und binde mich aus Wahl, statt aus Bedürftigkeit.</p>
               <p>
                 <B>Ich kann eine Realität verlassen, bevor die nächste vollständig sichtbar ist.</B>
                 <br />
