@@ -210,7 +210,7 @@ export default function Home() {
             <div className="grid items-center gap-14 md:grid-cols-12 md:gap-10 lg:gap-16">
               <Reveal as="figure" variant="image" className="frame drift ratio w-full md:col-span-5 md:max-w-[460px] lg:col-span-5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={PHOTOS.speaking} alt="" loading="lazy" />
+                <img src={PHOTOS.speaking} alt="Alina Rogall" loading="lazy" />
               </Reveal>
 
               <div className="md:col-span-7 lg:col-span-6 lg:col-start-7">

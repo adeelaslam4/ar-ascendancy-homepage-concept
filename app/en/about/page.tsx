@@ -31,8 +31,8 @@ const YEARS = ["2023", "2025", "2026", "Today"];
 /** one picture per stage: it changes the moment the story reaches the next year */
 const PANEL = [
   { src: ABOUT_STAGE_PHOTOS[0], alt: "Alina Rogall, Founder & CEO of A.R. ASCENDANCY" },
-  { src: ABOUT_STAGE_PHOTOS[1], alt: "" },
-  { src: ABOUT_STAGE_PHOTOS[2], alt: "" },
+  { src: ABOUT_STAGE_PHOTOS[1], alt: "Alina Rogall" },
+  { src: ABOUT_STAGE_PHOTOS[2], alt: "Alina Rogall" },
   { src: ABOUT_STAGE_PHOTOS[3], alt: "Alina Rogall" },
 ];
 

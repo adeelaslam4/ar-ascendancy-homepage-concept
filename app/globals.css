@@ -1544,7 +1544,7 @@ body {
 .quote-script { hanging-punctuation: first; }
 /* Golden frame: photograph on top of the left half; on wide screens it stretches to even out the two halves */
 .frame-photo { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--color-cream-deep); }
-.frame-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.frame-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 58% 42%; }
 @media (min-width: 1024px) {
   .frame-photo { aspect-ratio: auto; flex: 1 1 auto; min-height: 17rem; }
 }
