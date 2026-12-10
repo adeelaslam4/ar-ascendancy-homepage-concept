@@ -287,7 +287,7 @@ export default function Angebot() {
         <section className={`${WRAP} py-24 md:py-32 lg:py-36`}>
           <div className="grid gap-10 md:grid-cols-12 md:gap-8">
             <Reveal className="md:col-span-5 lg:col-span-4">
-              <h2 className="display text-[2rem] leading-[1.12] text-brown sm:text-[2.5rem] lg:text-[3.1rem]">
+              <h2 className="display text-[2rem] leading-[1.12] text-brown sm:text-[2.5rem] md:text-[2.2rem] lg:text-[clamp(2.2rem,3.45vw,3.1rem)]">
                 Mental Reconditioning
               </h2>
               <div className="rule rule-draw mt-8 w-16" />
@@ -432,7 +432,7 @@ export default function Angebot() {
           <div className="grid gap-10 md:grid-cols-12 md:gap-8">
             <Reveal className="md:col-span-5 lg:col-span-4">
               <div className="md:sticky md:top-36">
-                <h2 className="display text-[1.9rem] leading-[1.14] text-brown sm:text-[2.3rem] lg:text-[2.8rem]">
+                <h2 className="display text-[1.9rem] leading-[1.14] text-brown sm:text-[2.3rem] md:text-[1.95rem] lg:text-[clamp(1.9rem,3.11vw,2.8rem)]">
                   Nach unserer Zusammenarbeit im Coaching von Führungskräften:
                 </h2>
                 <div className="rule rule-draw mt-8 w-16" />

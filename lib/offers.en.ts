@@ -9,7 +9,7 @@ export const COMPANY_LINES_EN = [
   "Please contact me by e-mail before booking.",
 ];
 export const COMPANY_EN = COMPANY_LINES_EN.join(" ");
-export const START_EN = "Our work on content begins with your first session.";
+export const START_EN = "Our actual work together begins with your first session.";
 
 /** The few fixed strings the offer cards need to recognise (see components/OfferPlans.tsx). */
 export const I18N_EN = {

@@ -38,9 +38,7 @@ export default function LegalPage({
         <article className="legal mx-auto max-w-[820px] px-6 pb-20 pt-10 md:px-8 md:pb-28 md:pt-16">
           <header>
             <span className="label text-brown-soft">{t.label}</span>
-            <h1 className="display mt-6 text-[2.4rem] leading-[1.1] text-brown sm:text-[2.9rem] lg:text-[3.4rem]">
-              {title}
-            </h1>
+            <h1 className="display legal-h1 mt-6 text-brown">{title}</h1>
             {note ? (
               <p className="legal-note">
                 <strong>{t.draft}.</strong> {note}
@@ -51,7 +49,8 @@ export default function LegalPage({
 
           {sections.map((s, n) => (
             <section key={s.h2 ?? n} className={s.h2 ? undefined : "is-plain"}>
-              {s.h2 ? <h2>{s.h2}</h2> : null}
+              {/* a zero-width space after each slash lets long compound headings break there on phones */}
+              {s.h2 ? <h2>{s.h2.replace(/\//g, "/\u200b")}</h2> : null}
               {s.rows.map((r, i) =>
                 typeof r === "string" ? (
                   <p key={i}>{r}</p>

@@ -7,14 +7,14 @@ const T = {
   de: {
     name: "Vorname", namePh: "Dein Vorname", mail: "E-Mail", mailPh: "deine@adresse.de",
     consentA: "Ich möchte den Newsletter von A.R. ASCENDANCY erhalten und habe die", policy: "Datenschutzerklärung",
-    consentB: " gelesen. Ich kann die Einwilligung jederzeit widerrufen.", soon: "Text folgt",
+    consentB: " gelesen. Ich kann die Einwilligung jederzeit widerrufen.",
     optin: "Double-Opt-in: Du bestätigst deine Anmeldung anschließend per E-Mail.",
     sent: "Die Anmeldung wird mit dem Launch der Website freigeschaltet.",
   },
   en: {
     name: "First name", namePh: "Your first name", mail: "E-mail", mailPh: "you@example.com",
     consentA: "I would like to receive the A.R. ASCENDANCY newsletter and have read the", policy: "privacy policy",
-    consentB: ". I can withdraw my consent at any time.", soon: "Text to follow",
+    consentB: ". I can withdraw my consent at any time.",
     optin: "Double opt-in: you then confirm your subscription by e-mail.",
     sent: "Sign-up will be activated when the website launches.",
   },
@@ -79,7 +79,7 @@ export default function Newsletter({ lang = "de" }: { lang?: "de" | "en" } = {})
         />
         <span className="text-[0.84rem] leading-[1.65] text-brown-soft">
           {t.consentA}{" "}
-          <a href="#datenschutz" className="underline decoration-gold-line underline-offset-4 transition-colors hover:text-brown" title={t.soon}>
+          <a href={lang === "en" ? "/en/privacy-policy" : "/datenschutz"} className="underline decoration-gold-line underline-offset-4 transition-colors hover:text-brown">
             {t.policy}
           </a>
           {t.consentB}

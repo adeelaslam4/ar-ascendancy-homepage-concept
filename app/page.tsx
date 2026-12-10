@@ -131,7 +131,7 @@ export default function Home() {
 
         {/* ───────────────────────── ANGEBOTE — zwei Einleitungen, nebeneinander ───────────────────────── */}
         <section id="angebote" className="mx-auto max-w-[1400px] px-6 py-24 md:px-10 md:py-32 lg:px-14 lg:py-36">
-          <Reveal as="h2" variant="lines" className="display lines-flow-sm text-center text-[1.5rem] leading-[1.15] text-brown sm:text-[2rem] md:text-[2.6rem] lg:text-[3rem]">
+          <Reveal as="h2" variant="lines" className="display lines-flow-sm text-center text-[1.5rem] leading-[1.15] text-brown max-[340px]:text-[1.4rem] sm:text-[2rem] md:text-[2.6rem] lg:text-[3rem]">
             <Line>Für Menschen in Entscheidungspositionen</Line>
           </Reveal>
 
@@ -279,15 +279,16 @@ export default function Home() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={PHOTOS.cta} alt="" loading="lazy" />
               </div>
-              <div className="grid gap-10 px-6 py-16 md:grid-cols-12 md:gap-8 md:px-14 md:py-24 lg:px-20 lg:py-28">
-                <div className="md:col-span-7">
+              {/* heading and button sit side by side only where both fit (from 1280px); below that the button goes under the heading */}
+              <div className="grid gap-10 px-6 py-16 md:px-14 md:py-24 lg:px-20 lg:py-28 xl:grid-cols-12 xl:gap-8">
+                <div className="xl:col-span-7">
                   <p data-s className="display text-[2.15rem] leading-[1.05] text-brown sm:text-[2.7rem] lg:text-[3.5rem]">
                     Ready for your
                     <br />
                     new reality?
                   </p>
                 </div>
-                <div className="flex md:col-span-5 md:col-start-8 md:items-end md:justify-end">
+                <div className="flex xl:col-span-5 xl:col-start-8 xl:items-end xl:justify-end">
                   <a data-s href={CALENDLY} className="btn btn-solid" title="Kostenfreies Erstgespräch – Calendly">
                     Kostenfreies Erstgespräch vereinbaren
                     <Arrow />
