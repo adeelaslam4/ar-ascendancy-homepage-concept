@@ -5,13 +5,17 @@ import Reveal, { Line } from "@/components/Reveal";
 import Stagger from "@/components/Stagger";
 import Drift from "@/components/Drift";
 import Arrow from "@/components/Arrow";
+import Rich from "@/components/Rich";
 import HeaderHeightVar from "@/components/HeaderHeightVar";
 import { CALENDLY, SPEAKING_MAIL } from "@/lib/links";
+import { BLOG_DEMO } from "@/lib/nav";
 
 /* ─── Photo options (client, 11 Dec) ──────────────────────────────────────────────────────────────────
    A review page for Alina, not part of the website and not linked in the menu.
    Seven sections of the homepage and the 1:1 page are shown several times, once per photo, so she can
    compare the photos in the real layout and name the version she wants (A1, A2, …).
+   The other photo places (H to M) have only one photo from her and are shown once, so the page covers
+   every photo on the website.
    The sections are 1:1 copies of the live ones (app/page.tsx, app/angebot/page.tsx); only the photo differs.
    Version 1 is always the photo that is on the website now.
    Once she has chosen: put the chosen file in the place in lib/images.ts and delete this page. */
@@ -32,6 +36,39 @@ const RESILIENZ = [
   "Movement & Breathwork",
   "Conscious Daily Routines",
 ];
+
+const PATTERNS = [
+  "Du erkennst deine eigenen Bedürfnisse nicht oder **priorisierst dich selbst nicht?**",
+  "Du **lenkst dich ab**, um dich nicht mit deinen wahren Needs beschäftigen zu müssen",
+  "Führen dich **bestimmte Denk- und Reaktionsweisen** immer wieder ins Alte zurück?",
+  "Treten die **selben Konflikte** wiederholt auf?",
+  "**Steckst du in einem geschaffenen System fest**, das dich unglücklich macht und nicht zu deinem wahren Selbst passt?",
+  "Erleidest du **körperliche Beschwerden** und innere Anspannung?",
+  "Du bist **erfolgreich** in deinem Job und **trotzdem unzufrieden**?",
+  "Du hast schon **viel innere Arbeit** geleistet und trotzdem hat sich **nichts im Außen verändert?**",
+];
+
+const OUTCOMES = [
+  "hast du eine **bewusste Art der Selbstführung gelernt** und wie du **dich selbst priorisierst.**",
+  "Du ersetzt eingefahrene Routinen in deinem Alltag durch **bewusste Routinen**, die dir gut tun.",
+  "Du trägst den **Change durch die Übergangsphase,** statt beim ersten Widerstand zurückzukehren.",
+  "Du lernst Trigger gezielt umzulenken und ermöglichst dir dadurch **frei zu entscheiden**.",
+  "Du **durchbrichst alte Muster** und vermeidest damit wiederkehrende Konflikte.",
+  "Durch Selbstreflexion gewinnst du **innere Klarheit** und eine Richtung, in die du dich entwickeln möchtest.",
+  "Durch einen besseren Zugang zu dir selbst, kannst du **neue Handlungsweisen langfristig etablieren.**",
+  "Du entwickelst ein besseres Verständnis für die Signale deines Körpers und **lernst, belastende innere Anspannung zu reduzieren.**",
+  "Mit Hilfe von Mental Reconditioning durchbrechen wir alte Limitierungen und **etablieren neue, bewusste Denk- und Verhaltensmuster.**",
+];
+
+const FEATURED = {
+  title: "Warum Erholung nicht reicht, wenn du anschließend in dasselbe System zurückkehrst",
+  // the opening lines of her article, unchanged
+  excerpt:
+    "Du kommst nach ein oder zwei Wochen zurück und bist nach dem Urlaub wieder erschöpft. Hello, Post-Holiday-Syndrom. Doch vielleicht liegt es nicht daran, dass du dich im Urlaub falsch erholt hast.",
+  // 714 words in her text
+  minutes: 4,
+  href: BLOG_DEMO,
+};
 
 function HomeHero({ photo }: P) {
   return (
@@ -378,6 +415,194 @@ function OfferStory({ photo }: P) {
   );
 }
 
+function HomeHaltung({ photo }: P) {
+  return (
+        <section className="haltung relative overflow-hidden bg-cream-soft">
+          {/* Faint photographic ground behind the claim (as on the reference site) — her own interior photography */}
+          <div className="haltung-bg" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={photo} alt="" loading="lazy" />
+          </div>
+          <div className="relative mx-auto max-w-[1400px] px-6 py-24 text-center md:px-10 md:py-36 lg:px-14">
+            <Reveal>
+              <span className="label text-brown-soft">Clarity - Decision - Ascent</span>
+            </Reveal>
+            <Reveal as="p" variant="lines" delay={120} className="display lines-flow-sm mx-auto mt-7 max-w-[900px] text-[1.8rem] leading-[1.3] text-brown sm:text-[2.2rem] lg:text-[2.8rem]">
+              <Line>Klarheit, die Entscheidungen trägt</Line>
+              <Line>und Führung verändert.</Line>
+            </Reveal>
+          </div>
+        </section>
+  );
+}
+
+function OfferPain({ photo }: P) {
+  return (
+        <section className="haltung relative overflow-hidden bg-cream-soft">
+          <div className="haltung-bg" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={photo} alt="" loading="lazy" />
+          </div>
+          <div className={`${WRAP} relative py-24 md:py-32`}>
+            <Reveal className="text-center">
+              <h2 className="display mx-auto max-w-[900px] text-[1.9rem] leading-[1.16] text-brown sm:text-[2.4rem] lg:text-[3rem]">
+                Spiegeln sich folgende Muster bei dir wieder?
+              </h2>
+            </Reveal>
+            <Reveal delay={120} className="mx-auto mt-12 max-w-[1120px] md:mt-16">
+              <ul className="dlist is-2col">
+                {PATTERNS.map((t) => (
+                  <li key={t}>
+                    <Rich text={t} />
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </section>
+  );
+}
+
+function OfferQuote({ photo }: P) {
+  return (
+        <section className="bg-cream-soft">
+          <div className={`${WRAP} py-24 md:py-32`}>
+            <div className="grid items-center gap-14 md:grid-cols-12 md:gap-10 lg:gap-20">
+              {/* no arch here (client feedback 29 Nov): the arch stays the opening gesture at the top of the page */}
+              <Reveal variant="image" className="mat is-left mx-auto w-full max-w-[300px] md:col-span-4 md:max-w-none">
+                <figure className="frame drift ratio" style={{ ["--ratio" as string]: "133.333%" }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={photo} alt="Alina Rogall im Porträt" loading="lazy" className="h-full w-full object-cover" />
+                </figure>
+              </Reveal>
+              <Stagger className="md:col-span-8">
+                <figure>
+                  <blockquote data-s className="quote-script" lang="en">
+                    „Ascendancy is what happens when clarity becomes a decision, a decision becomes embodied change,
+                    and that change becomes your new reality.“
+                  </blockquote>
+                  <div data-s className="rule-accent mt-9" />
+                  <figcaption data-s className="byline mt-6">
+                    Alina Rogall <span className="mx-1 text-gold-line">•</span> Founder &amp; CEO, A.R. ASCENDANCY{" "}
+                    <span className="mx-1 text-gold-line">•</span> Berlin
+                  </figcaption>
+                </figure>
+                <div data-s className="mt-10">
+                  <a href={CALENDLY} className="btn btn-solid" title="Link zu Calendly">
+                    Sichere dir dein kostenfreies Erstgespräch
+                    <Arrow />
+                  </a>
+                </div>
+              </Stagger>
+            </div>
+          </div>
+        </section>
+  );
+}
+
+function OfferAfter({ photo }: P) {
+  return (
+        <section className="haltung relative overflow-hidden">
+          {/* the photograph that used to sit behind the pain points (client feedback 29 Nov) */}
+          <div className="haltung-bg on-cream" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={photo} alt="" loading="lazy" />
+          </div>
+          <div className={`${WRAP} relative py-24 md:py-32 lg:py-36`}>
+          <div className="grid gap-10 md:grid-cols-12 md:gap-8">
+            <Reveal className="md:col-span-5 lg:col-span-4">
+              <div className="md:sticky md:top-48">
+                <h2 className="display text-[1.9rem] leading-[1.14] text-brown sm:text-[2.3rem] md:text-[1.95rem] lg:text-[clamp(1.9rem,3.11vw,2.8rem)]">
+                  Nach unserer Zusammenarbeit im Coaching von Führungskräften:
+                </h2>
+                <div className="rule rule-draw mt-8 w-16" />
+              </div>
+            </Reveal>
+            <Reveal delay={120} className="md:col-span-7 lg:col-span-7 lg:col-start-6">
+              <ul className="dlist">
+                {OUTCOMES.map((t) => (
+                  <li key={t}>
+                    <Rich text={t} />
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+          </div>
+        </section>
+  );
+}
+
+function BlogFeature({ photo }: P) {
+  return (
+    <section className={`${WRAP} pb-20 pt-4 md:pb-28 md:pt-8`}>
+          <article className="post-feature mt-12 md:mt-16">
+            <Reveal variant="image" className="post-feature-img mat">
+              <a href={FEATURED.href} className="frame is-whole block" aria-hidden="true" tabIndex={-1}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={photo} alt="" width={1500} height={2096} loading="lazy" />
+              </a>
+            </Reveal>
+            <div className="post-feature-card">
+              <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+                <span className="label text-burgundy">Neuester Beitrag</span>
+                <span className="label text-brown-soft">{FEATURED.minutes} Min. Lesezeit</span>
+              </div>
+              <div className="rule-accent mt-6" />
+              <h2 className="display mt-7 text-[1.6rem] leading-[1.16] text-brown md:text-[1.95rem] xl:text-[2.3rem]">
+                <a href={FEATURED.href} className="post-title-link">
+                  {FEATURED.title}
+                </a>
+              </h2>
+              <p className="mt-5 text-[1rem] leading-[1.75] text-brown-soft lg:text-[1.05rem]">{FEATURED.excerpt}</p>
+              <a href={FEATURED.href} className="btn btn-solid mt-8">
+                Weiterlesen
+                <Arrow />
+              </a>
+            </div>
+          </article>
+    </section>
+  );
+}
+
+/* The four pictures of the About page, one per stage of her story. On the About page itself they change
+   while scrolling; here they stand side by side so all four can be seen at once. */
+const ABOUT = [
+  { year: "2023", src: live("about-2023"), file: "aboutpage.2023.transformativeführung" },
+  { year: "2025", src: live("about-2025"), file: "aboutpage.2025schütztemeinevisionvollkommenfürmich" },
+  { year: "2026", src: live("about-2026"), file: "aboutpage.2026" },
+  { year: "Heute", src: live("about-heute"), file: "aboutpage.final.heute" },
+];
+function AboutStages() {
+  return (
+    <section className={`${WRAP} py-20 md:py-28`}>
+      <div className="grid grid-cols-2 gap-x-10 gap-y-14 pl-5 lg:grid-cols-4">
+        {ABOUT.map((a) => (
+          <figure key={a.year}>
+            <div className="mat is-visible">
+              <div className="frame ratio">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={a.src} alt="Alina Rogall" loading="lazy" />
+              </div>
+            </div>
+            <figcaption className="mt-9">
+              <span className="display block text-[1.6rem] leading-none text-brown">{a.year}</span>
+              <span className="opt-file mt-2 block">Photo: {a.file}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="copy measure mt-14">
+        On the About page these four photos change one after the other while you scroll through the years.
+      </p>
+      <a href="/about" className="textlink mt-6">
+        Open the About page
+        <Arrow />
+      </a>
+    </section>
+  );
+}
+
 type Option = { src: string; file: string; note?: string; pos?: string };
 type Group = { code: string; page: string; place: string; sub?: boolean; Section: (p: P) => React.ReactNode; options: Option[] };
 
@@ -420,7 +645,27 @@ const GROUPS: Group[] = [
     { src: m("opt-offer-story-2"), file: "IMG_0566", note: "with the laptop" },
     { src: m("opt-offer-story-3"), file: "whichpage" },
   ] },
+  // ── places with one photo from her: shown once
+  { code: "H", page: "Homepage", place: "Faint background behind “Klarheit, die Entscheidungen trägt”", Section: HomeHaltung, options: [
+    { src: live("home-haltung"), file: "IMG_0620 (golden canvas)", note: NOW },
+  ] },
+  { code: "I", page: "1:1 page", place: "Faint background behind “Spiegeln sich folgende Muster”", sub: true, Section: OfferPain, options: [
+    { src: live("offer-pain"), file: "SpiegelnsichfolgendeMusterbeidirwieder_", note: NOW },
+  ] },
+  { code: "J", page: "1:1 page", place: "Photo beside the quote", sub: true, Section: OfferQuote, options: [
+    { src: live("offer-quote"), file: "ascendancyzitat.final", note: NOW },
+  ] },
+  { code: "K", page: "1:1 page", place: "Faint background behind “Nach unserer Zusammenarbeit”", sub: true, Section: OfferAfter, options: [
+    { src: live("offer-ground"), file: "IMG_0628 (golden canvas)", note: NOW },
+  ] },
+  { code: "L", page: "Blog", place: "Photo of the first article", sub: true, Section: BlogFeature, options: [
+    { src: live("blog-featured"), file: "Blogfoto", note: NOW },
+  ] },
+  { code: "M", page: "About page", place: "The four photos, one per year", sub: true, Section: AboutStages, options: [
+    { src: live("about-2023") + "#all", file: "the four “aboutpage” photos", note: NOW },
+  ] },
 ];
+const count = (n: number) => `${n} version${n === 1 ? "" : "s"}`;
 
 export default function PhotoOptions() {
   return (
@@ -435,11 +680,14 @@ export default function PhotoOptions() {
           <h1 className="display mt-6 text-[2.6rem] leading-[1.05] text-brown sm:text-[3.4rem] lg:text-[4.4rem]">Photo options</h1>
           <div className="rule mt-8 w-20" />
           <p className="copy measure mt-8">
-            Seven sections are shown here several times, each time with a different photo and exactly as they look on
-            the website. Every version has a code, for example A2. Please tell us the code you like best for each
-            section.
+            Every section of the website that has a photo is on this page, exactly as it looks on the website.
+            Sections A to G are shown several times, each time with a different photo. Every version has a code, for
+            example A2. Please tell us the code you like best for each section.
           </p>
-          <p className="copy measure mt-4">Version 1 is always the photo that is on the website now.</p>
+          <p className="copy measure mt-4">
+            Version 1 is always the photo that is on the website now. Sections H to M have one photo from you and are
+            shown once. If you would like a different photo there, tell us which one.
+          </p>
           <ul className="opts-index mt-10">
             {GROUPS.map((g) => (
               <li key={g.code}>
@@ -448,7 +696,7 @@ export default function PhotoOptions() {
                   <span>
                     <strong>{g.page}</strong> · {g.place}
                   </span>
-                  <span className="opts-count">{g.options.length} versions</span>
+                  <span className="opts-count">{count(g.options.length)}</span>
                 </a>
               </li>
             ))}
@@ -463,7 +711,7 @@ export default function PhotoOptions() {
                 <h2 className="display text-[1.7rem] leading-[1.15] md:text-[2.3rem]">
                   {g.page}: {g.place}
                 </h2>
-                <p>{g.options.length} versions, one below the other</p>
+                <p>{g.options.length === 1 ? "1 version: the photo on the website now" : `${g.options.length} versions, one below the other`}</p>
               </div>
             </div>
             {g.options.map((o, i) => (
