@@ -2230,3 +2230,44 @@ main[lang="de"] .legal h2 { hyphens: auto; }
   .post-feature-card { grid-column: 6 / span 7; margin: 0; }
 }
 .post-photo { max-width: 31rem; }
+
+/* ─── Photo options (review page for the client, 11 Dec; not part of the website) ───
+   Each version of a section carries a slim bar that stays under the header while that version is on screen. */
+.opts-code {
+  display: inline-grid; place-items: center; flex: none;
+  min-width: 2.5rem; height: 1.9rem; padding: 0 0.55rem;
+  background: var(--color-brown); color: var(--color-cream);
+  font-family: var(--font-caviar); font-size: 0.86rem; letter-spacing: 0.1em;
+}
+.opts-code.is-large { min-width: 3.2rem; height: 3.2rem; font-size: 1.35rem; }
+.opts-index { display: grid; gap: 0.6rem; max-width: 46rem; }
+.opts-index a {
+  display: flex; align-items: center; gap: 1rem; padding: 0.7rem 0.9rem 0.7rem 0.7rem;
+  border: 1px solid var(--color-gold-line); color: var(--color-brown); font-size: 0.98rem; line-height: 1.35;
+  transition: background-color 0.3s ease;
+}
+.opts-index a:hover { background: var(--color-cream-soft); }
+.opts-index strong { font-weight: 600; }
+.opts-count { margin-left: auto; white-space: nowrap; color: var(--color-brown-soft); font-size: 0.86rem; }
+.opts-group { scroll-margin-top: 7rem; }
+.opts-head { background: var(--color-brown); color: var(--color-cream); padding: 2.6rem 0 2.8rem; }
+.opts-head > div { display: grid; grid-template-columns: auto 1fr; column-gap: 1.25rem; align-items: center; }
+.opts-head .opts-code { background: var(--color-cream); color: var(--color-brown); grid-row: 1 / span 2; }
+.opts-head h2 { color: var(--color-cream); text-wrap: balance; }
+.opts-head p { grid-column: 2; margin-top: 0.4rem; font-size: 0.92rem; color: color-mix(in srgb, var(--color-cream) 72%, transparent); }
+.opt { scroll-margin-top: 6rem; }
+.opt-bar {
+  position: sticky; top: var(--header-h, 101px); z-index: 30;
+  background: color-mix(in srgb, var(--color-cream-deep) 92%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 0 rgba(201, 173, 140, 0.6), 0 -1px 0 0 rgba(201, 173, 140, 0.6);
+}
+.opt-bar-in { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 1rem; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.opt-what { color: var(--color-brown); font-size: 0.95rem; }
+.opt-what strong { font-weight: 600; }
+.opt-file { margin-left: auto; color: var(--color-brown-soft); font-size: 0.84rem; overflow-wrap: anywhere; min-width: 0; }
+@media (max-width: 639.98px) {
+  .opt-file { margin-left: 0; flex-basis: 100%; font-size: 0.78rem; }
+  .opts-count { display: none; }
+  .opts-head { padding: 2rem 0 2.1rem; }
+}
