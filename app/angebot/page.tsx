@@ -187,7 +187,7 @@ export default function Angebot() {
               </Reveal>
             </div>
             <Reveal variant="image" delay={150} className="mx-auto w-full max-w-[420px] pr-4 pt-4 md:col-span-5 md:max-w-none md:pl-4 lg:pl-10">
-              <div className="arch-wrap">
+              <div className="arch-wrap is-straight">
               <figure className="frame drift ratio">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -253,7 +253,7 @@ export default function Angebot() {
         <section className="bg-cream-soft">
           <div className={`${WRAP} py-24 md:py-32`}>
             <div className="grid items-center gap-14 md:grid-cols-12 md:gap-10 lg:gap-20">
-              {/* no arch here (client feedback 29 Nov): the arch stays the opening gesture at the top of the page */}
+              {/* no arch here (client feedback 29 Nov); since 11 Dec the photo at the top of the page has a straight frame too */}
               <Reveal variant="image" className="mat is-left mx-auto w-full max-w-[300px] md:col-span-4 md:max-w-none">
                 <figure className="frame drift ratio" style={{ ["--ratio" as string]: "133.333%" }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
