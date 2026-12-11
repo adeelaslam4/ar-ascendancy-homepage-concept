@@ -31,7 +31,7 @@ export const img = (id: string, w = 1400, ar = "4:5", grade: "warm" | "portrait"
  * like every page (the older /api/img pictures come from her public website and are not gated).
  * The crops are made by a small script kept outside the repo; bump V when a file is replaced.
  */
-const V = 1;
+const V = 2;
 const media = (name: string) => `/media/${name}.jpg?v=${V}`;
 
 export const PHOTOS = {
