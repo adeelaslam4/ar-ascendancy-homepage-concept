@@ -42,9 +42,9 @@ export default function BlogIndexEn() {
 
           <article className="post-feature mt-12 md:mt-16">
             <Reveal variant="image" className="post-feature-img mat">
-              <a href={FEATURED.href} className="frame block h-full" aria-hidden="true" tabIndex={-1}>
+              <a href={FEATURED.href} className="frame is-whole block" aria-hidden="true" tabIndex={-1}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={OFFER_PHOTOS.blog} alt="" fetchPriority="high" />
+                <img src={OFFER_PHOTOS.blog} alt="" width={1500} height={2096} fetchPriority="high" />
               </a>
             </Reveal>
             <div className="post-feature-card">

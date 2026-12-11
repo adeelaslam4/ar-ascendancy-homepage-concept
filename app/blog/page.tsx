@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 /* Layout after the client's example (her screenshot "Blog-Designbeispiel", 29 Nov):
-   the newest article large at the top with its text card set over the picture,
+   the newest article large at the top with its picture shown whole and the text card beside it,
    the other articles beneath in rows of three.
    Only her first article exists so far — the three cards below are marked placeholders.
    The newsletter block is the one from the homepage, unchanged: readers of an article are the
@@ -46,12 +46,12 @@ export default function BlogIndex() {
             <div className="rule rule-draw mt-8 w-20" />
           </Reveal>
 
-          {/* ───────── Neuester Beitrag: großes Bild, die Textkarte liegt darüber ───────── */}
+          {/* ───────── Neuester Beitrag: das Beitragsbild ganz gezeigt, die Textkarte daneben ───────── */}
           <article className="post-feature mt-12 md:mt-16">
             <Reveal variant="image" className="post-feature-img mat">
-              <a href={FEATURED.href} className="frame block h-full" aria-hidden="true" tabIndex={-1}>
+              <a href={FEATURED.href} className="frame is-whole block" aria-hidden="true" tabIndex={-1}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={OFFER_PHOTOS.blog} alt="" fetchPriority="high" />
+                <img src={OFFER_PHOTOS.blog} alt="" width={1500} height={2096} fetchPriority="high" />
               </a>
             </Reveal>
             <div className="post-feature-card">

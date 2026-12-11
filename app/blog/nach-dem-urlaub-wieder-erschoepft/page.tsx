@@ -135,10 +135,10 @@ export default function BlogPost() {
           </header>
 
           {/* ───────── Beitragsbild mit Alt-Text ───────── */}
-          <Reveal variant="image" className="mx-auto max-w-[1400px] px-4 md:px-8 lg:px-12">
-            <div className="frame aspect-[16/9] md:aspect-[16/7]">
+          <Reveal variant="image" className="post-photo mx-auto px-6 md:px-8">
+            <div className="frame is-whole">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={OFFER_PHOTOS.blog} alt={IMG_ALT} className="h-full w-full object-cover" />
+              <img src={OFFER_PHOTOS.blog} alt={IMG_ALT} width={1500} height={2096} />
             </div>
           </Reveal>
 

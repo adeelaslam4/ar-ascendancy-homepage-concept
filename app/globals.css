@@ -2214,3 +2214,19 @@ main[lang="de"] .legal h2 { hyphens: auto; }
 @media (min-width: 640px) and (max-width: 1023px) {
   .sub .btn { max-width: 100%; min-width: 0; flex: 0 1 auto; white-space: normal; text-wrap: balance; }
 }
+
+/* ─── Blog photo shown whole (client, 10 Dec) ───
+   The article picture is no longer cut to a wide strip: it keeps its own proportions on the overview and in
+   the article, and the text card stands beside it (below it on phones) instead of lying over it. */
+.frame.is-whole img { height: auto; }
+.post-feature-img { aspect-ratio: auto; width: 100%; max-width: 27rem; margin-inline: auto; }
+.post-feature-card { margin: 2.25rem 0 0; }
+@media (min-width: 900px) {
+  .post-feature-img { grid-column: 1 / span 5; aspect-ratio: auto; max-width: none; margin: 0; }
+  .post-feature-card { grid-column: 6 / span 7; margin: 0 0 0 2.5rem; }
+}
+@media (min-width: 1280px) {
+  .post-feature-img { grid-column: 1 / span 4; }
+  .post-feature-card { grid-column: 6 / span 7; margin: 0; }
+}
+.post-photo { max-width: 31rem; }
