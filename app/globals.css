@@ -2271,10 +2271,28 @@ main[lang="de"] .legal h2 { hyphens: auto; }
   .opts-count { display: none; }
   .opts-head { padding: 2rem 0 2.1rem; }
 }
-
-/* ─── 1:1 page header without the round arch (client, 11 Dec: "kein runder Bogen") ───
-   Same picture, same gold outline set off behind it, straight corners. Remove `is-straight` in the two
-   page files to get the arch back. */
-.arch-wrap.is-straight::before,
-.arch-wrap.is-straight .frame { border-radius: 0; }
 .opts-done { display: flex; flex-wrap: wrap; gap: 0.9rem 2.2rem; }
+
+/* ─── Client feedback of 12 Dec ─── */
+/* "Her Ascendancy" centred under the claim at the top of the homepage */
+.hero-sign { display: inline-flex; flex-direction: column; max-width: 100%; }
+.hero-sign .script { text-align: center; }
+/* Newsletter button in her burgundy with white text; the champagne button stays for Speaking */
+.btn-burgundy { background: var(--color-burgundy); border-color: var(--color-burgundy); color: #fff; }
+.btn-burgundy::before { background: var(--color-brown); }
+.btn-burgundy:hover { border-color: var(--color-brown); color: #fff; }
+/* Faint background photos with their own cut for phones */
+.haltung-bg picture { display: block; width: 100%; height: 100%; }
+@media (max-width: 639.98px) {
+  /* "Ready for your new reality?" card: the 6:5 cut, so face, hand and pearls show as on desktop */
+  .haltung-bg.on-band img { object-position: center; }
+  /* behind the pain points the section is three screens tall on a phone, and filling it showed only hair.
+     The upright cut now stands at the top in its own proportions and fades out below. */
+  .haltung-bg.phone-top picture { height: auto; }
+  .haltung-bg.phone-top img {
+    height: auto; aspect-ratio: 4 / 5; object-position: center;
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  }
+  .haltung-bg.phone-top::after { background: linear-gradient(to bottom, var(--color-cream-soft) 0, transparent 3.5rem); }
+}
