@@ -27,14 +27,14 @@ export const metadata: Metadata = {
    Her bold and underlined words are carried over to the matching English words. */
 
 const PATTERNS = [
-  "You do not recognize your own needs or **do not prioritize yourself?**",
+  "Do you struggle to recognize your own needs or **prioritize yourself?**",
   "You **distract yourself** so that you do not have to deal with your true needs",
-  "Do **certain ways of thinking and reacting** keep leading you back into the old?",
+  "Do **certain ways of thinking and reacting** keep leading you back into old patterns?",
   "Do the **same conflicts** come up again and again?",
-  "**Are you stuck in a system you created** that makes you unhappy and does not fit your true self?",
+  "**Are you stuck in a system** that makes you unhappy and does not fit your true self?",
   "Do you suffer from **physical complaints** and inner tension?",
-  "You are **successful** in your job and **still dissatisfied**?",
-  "You have already done **a lot of inner work** and still **nothing has changed on the outside?**",
+  "Are you **successful** in your job and **still dissatisfied**?",
+  "Have you already done **a lot of inner work**, yet **nothing has changed on the outside?**",
 ];
 
 /* On wide screens the explanations sit under the stations (JOURNEY_TEXT below). On phones and tablets the
@@ -44,17 +44,17 @@ const JOURNEY = [
   { title: "Mindset & Clarity", text: "You recognize what is really there right now and what limits you in your thinking." },
   { title: "Decision", lead: "Decision Making", text: "Clarity is followed by a conscious decision about what you want instead: your insight becomes your direction." },
   { title: "Conscious Leadership" },
-  { title: "Change", lead: "Lead yourself through change with Mental Reconditioning", text: "You are able to carry the decision through the transition phase, instead of falling back into old patterns of thinking, deciding or behaving at the first resistance." },
+  { title: "Change", lead: "Lead yourself through change with Mental Reconditioning", text: "You are able to carry the decision through the transition phase, instead of falling back into old patterns of thinking, deciding or behaving at the first sign of resistance." },
   { title: "Embodiment", text: "You begin to truly embody this new way of thinking, deciding and acting." },
-  { title: "Ascent", text: "the ascent into a new personal, mental and real way of leading your life." },
+  { title: "Ascent", text: "The ascent into a new way of leading your life: personally, mentally and in practice." },
 ];
 
 const JOURNEY_TEXT = [
   { t: "Mindset & Clarity", d: "You recognize what is really there right now and what limits you in your thinking." },
   { t: "Decision Making", d: "Clarity is followed by a conscious decision about what you want instead: your insight becomes your direction." },
-  { t: "Lead yourself through change with Mental Reconditioning", d: "You are able to carry the decision through the transition phase, instead of falling back into old patterns of thinking, deciding or behaving at the first resistance." },
+  { t: "Lead yourself through change with Mental Reconditioning", d: "You are able to carry the decision through the transition phase, instead of falling back into old patterns of thinking, deciding or behaving at the first sign of resistance." },
   { t: "Embodiment", d: "You begin to truly embody this new way of thinking, deciding and acting." },
-  { t: "Ascent", d: "the ascent into a new personal, mental and real way of leading your life." },
+  { t: "Ascent", d: "The ascent into a new way of leading your life: personally, mentally and in practice." },
 ];
 
 const METHODS = [
@@ -90,9 +90,9 @@ const RESILIENZ = [
 ];
 
 const OUTCOMES = [
-  "you have **learned a conscious way of leading yourself** and how to **prioritize yourself.**",
+  "You have **learned a conscious way of leading yourself** and how to **prioritize yourself.**",
   "You replace ingrained routines in your everyday life with **conscious routines** that are good for you.",
-  "You carry the **change through the transition phase,** instead of turning back at the first resistance.",
+  "You carry the **change through the transition phase,** instead of turning back at the first sign of resistance.",
   "You learn to redirect triggers deliberately and thereby make it possible to **decide freely**.",
   "You **break through old patterns** and thereby avoid recurring conflicts.",
   "Through self-reflection you gain **inner clarity** and a direction in which you want to develop.",
@@ -104,10 +104,10 @@ const OUTCOMES = [
 const FAQ: FaqEntry[] = [
   {
     q: "How exactly does Executive Coaching at A.R. ASCENDANCY work?",
-    a: "Depending on the offer you choose, my Executive Coaching runs over **6 weeks, 12 weeks or 6 months**. In regular 1:1 sessions we work on clarity, decision-making, self-leadership and lasting change. **CLARITY INTENSIVE** focuses on one specific decision and first impulses from Mental Reconditioning. In **ASCENT** we go through the Mental Reconditioning process in much greater depth and accompany the implementation over 12 weeks. **ASCENDANCY** additionally combines the intensive 1:1 guidance over six months with the Secret Space and a long-term embodiment of your personal and professional change. Depending on the offer, the Clarity Mirror and personal Telegram support slots also accompany you between sessions.",
+    a: "Depending on the offer you choose, my Executive Coaching runs over **6 weeks, 12 weeks or 6 months**. In regular 1:1 sessions we work on clarity, decision-making, self-leadership and lasting change. **CLARITY INTENSIVE** focuses on one specific decision and initial insights from Mental Reconditioning. In **ASCENT** we go through the Mental Reconditioning process in much greater depth and accompany the implementation over 12 weeks. **ASCENDANCY** additionally combines the intensive 1:1 guidance over six months with the Secret Space and a long-term embodiment of your personal and professional change. Depending on the offer, the Clarity Mirror and personal Telegram support slots also accompany you between sessions.",
   },
   {
-    q: "Who is Executive Coaching suited for?",
+    q: "Who is this executive coaching suitable for?",
     a: "The work is aimed at executives, self-employed professionals and people with a high level of personal responsibility who carry a lot professionally and at the same time notice that certain ways of thinking, routines or inner patterns no longer fit their next stage of development.",
   },
   {
@@ -116,7 +116,7 @@ const FAQ: FaqEntry[] = [
   },
   {
     q: "How is Mental Reconditioning used in our work together?",
-    a: "Mental Reconditioning is tailored individually to your situation. We first look at which existing patterns shape your decisions and reactions, and then work on consciously anchoring new mental and practical ways of acting and putting them into practice in everyday life.",
+    a: "Mental Reconditioning is tailored individually to your situation. We first look at which existing patterns shape your decisions and reactions, and then work on consciously anchoring new ways of thinking and acting and putting them into practice in everyday life.",
   },
   {
     q: "What do you mean by Resilience Coaching?",
@@ -298,7 +298,7 @@ export default function OffersEn() {
               <p className="copy">
                 In summary, Mental Reconditioning forms the foundation of lasting self-leadership: you recognize
                 deeply rooted patterns of thinking, judging and reacting, change automatic processes and develop the
-                ability to lead yourself consciously, clearly and on your own responsibility.
+                ability to lead yourself consciously, clearly and with personal responsibility.
               </p>
             </Reveal>
           </div>
@@ -354,7 +354,7 @@ export default function OffersEn() {
                 <div className="gold-divider" aria-hidden="true" />
 
                 <div>
-                  <p className="text-[1rem] tracking-[0.02em] text-brown-soft">&amp; specially for Women:</p>
+                  <p className="text-[1rem] tracking-[0.02em] text-brown-soft">&amp; especially for women:</p>
                   <h2 className="display mt-3 text-[1.75rem] leading-[1.16] text-brown md:text-[2.2rem]">
                     Cycle-Informed <span className="whitespace-nowrap">Self-Leadership</span> for the{" "}
                     <span className="whitespace-nowrap">Pre-menopausal</span> Years
@@ -387,7 +387,7 @@ export default function OffersEn() {
 
               <div className="mt-12 text-center md:mt-16">
                 <p className="display mx-auto max-w-[900px] text-[1.35rem] leading-[1.35] text-brown md:text-[1.8rem]">
-                  We then integrate exactly this into your own, personal weekly private &amp; business plan.
+                  We then integrate exactly this into your own weekly plan for your personal &amp; professional life.
                 </p>
                 <div className="mt-8 flex flex-wrap items-center justify-center gap-x-9 gap-y-4">
                   <a href="#ascent" className="textlink">
@@ -562,7 +562,7 @@ export default function OffersEn() {
           <div className={`${WRAP} py-24 md:py-32`}>
             <div className="grid gap-12 md:grid-cols-12 md:gap-8">
               <Reveal className="md:col-span-4 lg:col-span-3">
-                <h2 className="display text-[2.2rem] leading-[1.08] text-brown lg:text-[2.9rem]">FAQ&apos;s</h2>
+                <h2 className="display text-[2.2rem] leading-[1.08] text-brown lg:text-[2.9rem]">FAQs</h2>
                 <div className="rule rule-draw mt-8 w-16" />
               </Reveal>
               <Reveal delay={120} className="md:col-span-8 lg:col-span-8 lg:col-start-5">

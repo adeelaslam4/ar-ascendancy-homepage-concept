@@ -1,75 +1,107 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Reveal, { Line } from "@/components/Reveal";
 import Arrow from "@/components/Arrow";
 import HeaderHeightVar from "@/components/HeaderHeightVar";
+import { CALENDLY } from "@/lib/links";
+import { PHOTOS } from "@/lib/images";
 
-/* ─── Photo options, round 3 (client, 12 Dec) ─────────────────────────────────────────────────────────
+/* ─── Review page, round 4 (client, 14 Dec) ───────────────────────────────────────────────────────────
    A review page for Alina, not part of the website and not linked in the menu.
-   Round 1 (11 Dec) showed every photo section with its possible photos; her selection and her corrections
-   of 12 Dec are on the real pages (see lib/images.ts). One choice is still open: the "Heute" photo of the
-   About page. She named IMG_0517 and IMG_0526, is not fully happy with IMG_0517 on desktop and asked how
-   the other one looks, so both are shown here.
-   Once she has chosen: put the chosen file in the place in lib/images.ts and delete this page,
-   components/HeaderHeightVar.tsx, the "Photo options" CSS block and the unused public/media/opt-*.jpg files. */
+   The photo choices are all made and on the real pages. One layout question is left: on desktop, where
+   should "Her Ascendancy" sit in the homepage header? She asked to see an alternative before deciding.
+     S1  as on the website now: centred under the claim, the claim stays left
+     S2  claim and signature centred in the text column
+     S3  claim and signature centred across the whole header, above the button
+   The header is a 1:1 copy of the live one (app/page.tsx). The versions differ from 1024px only;
+   on phones and tablets all three look like the website.
+   Once she has chosen: apply it in app/page.tsx and app/en/page.tsx and delete this page,
+   components/HeaderHeightVar.tsx, the "Photo options" CSS block and the public/media/opt-*.jpg files. */
 
-export const metadata: Metadata = { title: "Photo options (review) | A.R. ASCENDANCY", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Header options (review) | A.R. ASCENDANCY", robots: { index: false, follow: false } };
 
-const m = (name: string) => `/media/${name}.jpg?v=2`;
-const live = (name: string) => `/media/${name}.jpg?v=5`; // the file that is on the website now (same address as in lib/images.ts)
+const HERO = PHOTOS.hero;
 const WRAP = "mx-auto max-w-[1400px] px-6 md:px-10 lg:px-14";
-type P = { photo: string };
+type Sign = "under" | "column" | "page";
 
-/* The "Heute" picture of the About page in its frame. On the About page it stands beside the last part
-   of her story (desktop) or above it (phones). */
-function AboutHeute({ photo }: P) {
+function HomeHero({ sign }: { sign: Sign }) {
   return (
-    <section className={`${WRAP} py-20 md:py-28`}>
-      <div className="grid items-center gap-12 md:grid-cols-12 md:gap-10">
-        <figure className="mx-auto w-full max-w-[380px] pl-5 md:col-span-5 md:max-w-[440px]">
-          <div className="mat is-visible">
-            <div className="frame ratio">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={photo} alt="Alina Rogall" loading="lazy" />
+        <section className="mx-auto max-w-[1400px] px-6 pb-24 pt-8 md:px-10 md:pb-32 md:pt-12 lg:px-14 lg:pt-16">
+          <div className="grid items-center gap-14 md:grid-cols-12 md:gap-10 lg:gap-20">
+            <Reveal variant="image" className="mat md:col-span-6 lg:col-span-5">
+              <figure className="frame drift ratio w-full">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={HERO} alt="Alina Rogall, Founder & CEO A.R. ASCENDANCY" loading="lazy" />
+              </figure>
+            </Reveal>
+
+            <div className="hero-copy md:col-span-6 lg:col-span-6 lg:col-start-7">
+              {/* One typography for the whole positioning line, exactly as in the Miro board.
+                  .hero-h1 sizes the type to the column so the three lines never re-wrap
+                  (desktop, MacBook or phone: always exactly three lines). */}
+              <Reveal as="p" variant="lines" delay={80} className="display hero-h1 text-[1.9rem] leading-[1.2] text-brown sm:text-[2.2rem] lg:text-[2.6rem] xl:text-[2.85rem]">
+                <Line>Führungskräfte Coaching -</Line>
+                <Line>CONSULTING, MENTORING</Line>
+                <Line>&amp; STRATEGIC ADVISORY</Line>
+              </Reveal>
+
+              <Reveal delay={360}>
+                <div className="rule rule-draw mt-9 w-16" />
+                <p className="copy measure mt-9">
+                  Als Consultant, Mentor &amp; Strategic Advisor unterstütze ich Menschen mit
+                  Veränderungswunsch dabei Klarheit zu finden, selbstsichere Entscheidungen zu
+                  treffen und sich selbst zu führen.
+                </p>
+                <p className="copy measure mt-5">
+                  Meine Mission ist es, dich zu begleiten, diesen hohen Standard zu erreichen.
+                </p>
+              </Reveal>
+
+              <Reveal delay={480} className={sign === "page" ? "lg:hidden" : undefined}>
+                <div className={`hero-sign mt-9${sign === "column" ? " is-column" : ""}`}>
+                  <p className="text-[1.1rem] font-semibold tracking-[0.01em] text-brown">
+                    Think consciously. Change everything.
+                  </p>
+                  <p className="script mt-3 text-[2rem] text-burgundy md:text-[2.2rem]" aria-label="Her Ascendancy">
+                    Her Ascendancy
+                  </p>
+                </div>
+              </Reveal>
+
             </div>
           </div>
-        </figure>
-        <div className="md:col-span-6 md:col-start-7">
-          <p className="display text-[2.2rem] leading-none text-brown md:text-[2.8rem]">Heute</p>
-          <div className="rule mt-7 w-16" />
-          <p className="copy measure mt-7">
-            This is the last of the four photos on the About page. It appears when the reader reaches “Heute” in your
-            story.
-          </p>
-          <a href="/about" className="textlink mt-7">
-            Open the About page
-            <Arrow />
-          </a>
-        </div>
-      </div>
-    </section>
+
+          {sign === "page" ? (
+            <Reveal delay={480} className="hero-sign-page hidden lg:block">
+              <p className="text-[1.1rem] font-semibold tracking-[0.01em] text-brown">
+                Think consciously. Change everything.
+              </p>
+              <p className="script mt-3 text-[2rem] text-burgundy md:text-[2.2rem]" aria-label="Her Ascendancy">
+                Her Ascendancy
+              </p>
+            </Reveal>
+          ) : null}
+
+          {/* CTA centred beneath the self-presentation (client wish 30 Oct), label bold for emphasis */}
+          <Reveal delay={200} className="mt-16 flex flex-col items-center gap-5 text-center md:mt-20">
+            <span className="label-strong text-brown">Ready to meet the standard?</span>
+            <a href={CALENDLY} className="btn btn-solid" title="Kostenfreies Erstgespräch – Calendly">
+              Kostenfreies Erstgespräch vereinbaren
+              <Arrow />
+            </a>
+          </Reveal>
+        </section>
   );
 }
 
-type Option = { src: string; file: string; note?: string };
-type Group = { code: string; page: string; place: string; Section: (p: P) => React.ReactNode; options: Option[] };
-
-const NOW = "on the website now";
-const GROUPS: Group[] = [
-  { code: "N", page: "About page", place: "The photo for “Heute”", Section: AboutHeute, options: [
-    { src: live("about-heute"), file: "IMG_0517", note: NOW },
-    { src: m("opt-about-heute-2"), file: "IMG_0526" },
-  ] },
-];
-const code = (g: Group, i: number) => `${g.code}${i + 1}`;
-
-const DONE = [
-  { href: "/", label: "Homepage" },
-  { href: "/angebot", label: "1:1 page" },
-  { href: "/about", label: "About page" },
+const OPTIONS: { code: string; sign: Sign; what: string; note?: string }[] = [
+  { code: "S1", sign: "under", what: "Centred under the line “Think consciously. Change everything.”", note: "on the website now" },
+  { code: "S2", sign: "column", what: "Both lines centred in the text column" },
+  { code: "S3", sign: "page", what: "Both lines centred across the whole header, above the button" },
 ];
 
-export default function PhotoOptions() {
+export default function HeaderOptions() {
   return (
     <>
       <Header />
@@ -78,70 +110,51 @@ export default function PhotoOptions() {
       <main className="opts">
         <section className={`${WRAP} pb-16 pt-10 md:pb-20 md:pt-16`}>
           <p className="label text-burgundy">Review page · not part of the website</p>
-          <h1 className="display mt-6 text-[2.6rem] leading-[1.05] text-brown sm:text-[3.4rem] lg:text-[4.4rem]">Photo options</h1>
+          <h1 className="display mt-6 text-[2.6rem] leading-[1.05] text-brown sm:text-[3.4rem] lg:text-[4.4rem]">Header options</h1>
           <div className="rule mt-8 w-20" />
           <p className="copy measure mt-8">
-            Thank you for your detailed feedback. Everything from it is on the website now: the looser crops with
-            three gold buttons, the same contrast across each photo series, C5 for Speaking, and the round frame on
-            the 1:1 page.
+            You asked to see an alternative for “Her Ascendancy” in the homepage header on desktop. Here are three
+            versions of the header, one below the other. Please open this page on a desktop screen and tell us the
+            code you prefer.
           </p>
-          <ul className="opts-done mt-6">
-            {DONE.map((d) => (
-              <li key={d.href}>
-                <a href={d.href} className="textlink">
-                  {d.label}
-                  <Arrow />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="copy measure mt-10">
-            One choice is still open: the photo for “Heute” on the About page. You asked how the other photo would
-            look, so both are shown below. Please tell us the code you prefer.
-          </p>
-          <ul className="opts-index mt-8">
-            {GROUPS.map((g) => (
-              <li key={g.code}>
-                <a href={`#${g.code}`}>
-                  <span className="opts-code">{g.code}</span>
-                  <span>
-                    <strong>{g.page}</strong> · {g.place}
-                  </span>
-                  <span className="opts-count">{g.options.map((_, i) => code(g, i)).join(" or ")}</span>
+          <p className="copy measure mt-4">On phones all three look the same as the website, so nothing changes there.</p>
+          <ul className="opts-index mt-10">
+            {OPTIONS.map((o) => (
+              <li key={o.code}>
+                <a href={`#${o.code}`}>
+                  <span className="opts-code">{o.code}</span>
+                  <span>{o.what}</span>
+                  {o.note ? <span className="opts-count">{o.note}</span> : null}
                 </a>
               </li>
             ))}
           </ul>
         </section>
 
-        {GROUPS.map((g) => (
-          <div key={g.code} id={g.code} className="opts-group">
-            <div className="opts-head">
-              <div className={WRAP}>
-                <span className="opts-code is-large">{g.code}</span>
-                <h2 className="display text-[1.7rem] leading-[1.15] md:text-[2.3rem]">
-                  {g.page}: {g.place}
-                </h2>
-                <p>2 versions, one below the other</p>
-              </div>
+        <div className="opts-group">
+          <div className="opts-head">
+            <div className={WRAP}>
+              <span className="opts-code is-large">S</span>
+              <h2 className="display text-[1.7rem] leading-[1.15] md:text-[2.3rem]">Homepage: “Her Ascendancy” in the header</h2>
+              <p>3 versions, one below the other</p>
             </div>
-            {g.options.map((o, i) => (
-              <div key={o.src} id={code(g, i)} className="opt">
-                <div className="opt-bar">
-                  <div className={`${WRAP} opt-bar-in`}>
-                    <span className="opts-code">{code(g, i)}</span>
-                    <span className="opt-what">
-                      <strong>Version {code(g, i)}</strong>
-                      {o.note ? ` · ${o.note}` : ""}
-                    </span>
-                    <span className="opt-file">Photo: {o.file}</span>
-                  </div>
-                </div>
-                <g.Section photo={o.src} />
-              </div>
-            ))}
           </div>
-        ))}
+          {OPTIONS.map((o) => (
+            <div key={o.code} id={o.code} className="opt">
+              <div className="opt-bar">
+                <div className={`${WRAP} opt-bar-in`}>
+                  <span className="opts-code">{o.code}</span>
+                  <span className="opt-what">
+                    <strong>Version {o.code}</strong>
+                    {o.note ? ` · ${o.note}` : ""}
+                  </span>
+                  <span className="opt-file">{o.what}</span>
+                </div>
+              </div>
+              <HomeHero sign={o.sign} />
+            </div>
+          ))}
+        </div>
       </main>
 
       <Footer />

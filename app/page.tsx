@@ -197,7 +197,8 @@ export default function Home() {
                 </Reveal>
               </div>
 
-              <Reveal variant="image" delay={120} className="mat is-left w-full md:col-span-5 md:ml-auto md:max-w-[440px] lg:col-span-4 lg:col-start-9">
+              {/* on phones the photo comes first, then the text, so it is not directly followed by the Speaking photo (client, 14 Dec) */}
+              <Reveal variant="image" delay={120} className="mat is-left order-first w-full md:order-none md:col-span-5 md:ml-auto md:max-w-[440px] lg:col-span-4 lg:col-start-9">
                 <figure className="frame drift ratio w-full">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={PHOTOS.story} alt="Alina Rogall" loading="lazy" />

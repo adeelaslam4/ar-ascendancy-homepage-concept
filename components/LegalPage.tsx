@@ -1,13 +1,43 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-/** One row of a legal page: fixed text, or a marked place where the client's own wording goes. */
-export type LegalRow = string | { slot: string } | { label: string; link: string };
-export type LegalSection = { h2?: string; rows: LegalRow[] };
+/** One row of a legal page: a paragraph, a sub-heading, a list, an address block,
+    a labelled link, or a marked place where the client's own wording still goes. */
+export type LegalRow =
+  | string
+  | { slot: string }
+  | { label: string; link: string }
+  | { h3: string }
+  | { h4: string }
+  | { ul: string[] }
+  | { lines: string[] };
+/** `added`: the section was written by PENAXIS, not taken from the client's own legal text (shown with a mark for her review). */
+export type LegalSection = { h2?: string; rows: LegalRow[]; added?: boolean };
+
+/** Web addresses inside a paragraph become links. A full stop at the very end of the sentence stays outside the link. */
+function Linked({ text }: { text: string }) {
+  const parts = text.split(/(https?:\/\/[^\s]+)/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        if (!/^https?:\/\//.test(part)) return part;
+        const url = part.replace(/[.,;:]+$/, "");
+        return (
+          <span key={i}>
+            <a href={url} target="_blank" rel="noopener noreferrer" className="legal-link">
+              {url}
+            </a>
+            {part.slice(url.length)}
+          </span>
+        );
+      })}
+    </>
+  );
+}
 
 const T = {
-  de: { label: "Rechtliches", draft: "Entwurf", slot: "Folgt" },
-  en: { label: "Legal", draft: "Draft", slot: "To follow" },
+  de: { label: "Rechtliches", draft: "Entwurf", slot: "Folgt", added: "Ergänzt von PENAXIS · bitte prüfen" },
+  en: { label: "Legal", draft: "Draft", slot: "To follow", added: "Added by PENAXIS · please review" },
 };
 
 /**
@@ -50,10 +80,29 @@ export default function LegalPage({
           {sections.map((s, n) => (
             <section key={s.h2 ?? n} className={s.h2 ? undefined : "is-plain"}>
               {/* a zero-width space after each slash lets long compound headings break there on phones */}
+              {s.added ? <span className="legal-added">{t.added}</span> : null}
               {s.h2 ? <h2>{s.h2.replace(/\//g, "/\u200b")}</h2> : null}
               {s.rows.map((r, i) =>
                 typeof r === "string" ? (
-                  <p key={i}>{r}</p>
+                  <p key={i}>
+                    <Linked text={r} />
+                  </p>
+                ) : "h3" in r ? (
+                  <h3 key={i}>{r.h3}</h3>
+                ) : "h4" in r ? (
+                  <h4 key={i}>{r.h4}</h4>
+                ) : "ul" in r ? (
+                  <ul key={i}>
+                    {r.ul.map((li) => (
+                      <li key={li}>{li}</li>
+                    ))}
+                  </ul>
+                ) : "lines" in r ? (
+                  <p key={i} className="legal-lines">
+                    {r.lines.map((line, k) => (
+                      <span key={k}>{line}</span>
+                    ))}
+                  </p>
                 ) : "link" in r ? (
                   <p key={i}>
                     {r.label ? <>{r.label} </> : null}

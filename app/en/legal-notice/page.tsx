@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 /* English translation of the client's Impressum, section by section. */
 const SECTIONS: LegalSection[] = [
-  { rows: ["Alina Rogall", "Founder & CEO", "Kastanienallee 90", "12627 Berlin", "Germany"] },
+  { rows: ["Alina Rogall", "Founder & CEO, A.R. ASCENDANCY", "Kastanienallee 90", "12627 Berlin", "Germany"] },
   { h2: "Contact", rows: ["Phone: +49 151 29738231", "E-mail: office@ar-ascendancy.com"] },
   { h2: "Business identification number", rows: ["DE466264307-00001"] },
   {

@@ -36,7 +36,7 @@ export const img = (id: string, w = 1400, ar = "4:5", grade: "warm" | "portrait"
  * like every page (the older /api/img pictures come from her public website and are not gated).
  * The crops are made by a small script kept outside the repo; bump V when a file is replaced.
  */
-const V = 5;
+const V = 6;
 const media = (name: string) => `/media/${name}.jpg?v=${V}`;
 
 export const PHOTOS = {
@@ -52,7 +52,8 @@ export const PHOTOS = {
   haltung: img(EXISTING_SITE_IMAGE_IDS[5], 1800, "16:7", "warm"),
   /** faint ground behind the final call to action: "Readyforyournewreality_2Start" (in 1 her face would sit behind the button) */
   cta: media("home-cta"),
-  /** the same photo cut 6:5 for phones, where the card is nearly square (12 Dec: the wide cut showed only her face there) */
+  /** the same photo cut for phones, where the card is nearly square. 15 Dec: closer, her face on the right beside
+      the text, the pearls of her cuff in, the raised elbow out, more canvas on the left */
   ctaPhone: media("home-cta-m"),
 };
 
@@ -60,7 +61,8 @@ export const PHOTOS = {
 export const OFFER_PHOTOS = {
   /** top of the page, in the arch: "HeaderOffersPage.final.favorite", whole upper body with three gold buttons (12 Dec) */
   intro: media("offer-hero"),
-  /** beside the quote: "ascendancyzitat.final", more contrast (12 Dec) */
+  /** beside the quote: "ascendancyzitat.final". 15 Dec: her face toned down and warmer, more definition,
+      so it sits with the self-introduction photo of the same series further down the page */
   quote: media("offer-quote"),
   /** golden box above "Beyond the mental work": "beyondthemental2.favorite" (her selection F2, 11 Dec) */
   frame: media("offer-frame"),
@@ -79,5 +81,8 @@ export const OFFER_PHOTOS = {
 /** About page: one picture per stage of the journey (2023, 2025, 2026, Heute).
     The same four are used between the text on phones, so nothing is loaded twice.
     Her selection of 11 Dec: 2023 is now "where_" cropped close (at most three golden buttons, darker, more contrast),
-    2025 is darker with more contrast, Heute is IMG_0517 (her other candidate, IMG_0526, is opt-about-heute-2.jpg). */
+    2025 is darker with more contrast and, since 15 Dec, cut from the right and a little closer, without her left hand.
+    Heute (her decision of 14 Dec): IMG_0517 on phones and tablets, IMG_0526 on desktop. */
 export const ABOUT_STAGE_PHOTOS = [media("about-2023"), media("about-2025"), media("about-2026"), media("about-heute")];
+/** the "Heute" picture of the desktop side panel (from 1024px): IMG_0526 */
+export const ABOUT_HEUTE_DESKTOP = media("about-heute-d");

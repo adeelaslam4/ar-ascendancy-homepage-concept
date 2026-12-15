@@ -11,7 +11,7 @@ export const metadata: Metadata = {
    Added at her request the same day: who is responsible for editorial content (the site has a blog)
    and the picture sources from her previous Impressum. */
 const SECTIONS: LegalSection[] = [
-  { rows: ["Alina Rogall", "Founder & CEO", "Kastanienallee 90", "12627 Berlin"] },
+  { rows: ["Alina Rogall", "Founder & CEO, A.R. ASCENDANCY", "Kastanienallee 90", "12627 Berlin"] },
   { h2: "Kontakt", rows: ["Telefon: 0151 29738231", "E-Mail: office@ar-ascendancy.com"] },
   { h2: "Wirtschaftsidentifikationsnummer", rows: ["DE466264307-00001"] },
   {

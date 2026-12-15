@@ -5,7 +5,7 @@ import Stagger from "@/components/Stagger";
 import Arrow from "@/components/Arrow";
 import StoryPanel from "@/components/StoryPanel";
 import StoryBar from "@/components/StoryBar";
-import { ABOUT_STAGE_PHOTOS } from "@/lib/images";
+import { ABOUT_STAGE_PHOTOS, ABOUT_HEUTE_DESKTOP } from "@/lib/images";
 import { CALENDLY } from "@/lib/links";
 
 /* About page (second design, 7–9 Dec). The client chose it on 8 Dec; it replaces the first design.
@@ -34,6 +34,8 @@ const PANEL = [
   { src: ABOUT_STAGE_PHOTOS[2], alt: "Alina Rogall" },
   { src: ABOUT_STAGE_PHOTOS[3], alt: "Alina Rogall" },
 ];
+/* "Heute" has its own picture on desktop (client, 14 Dec): IMG_0526 in the side panel, IMG_0517 between the text on phones */
+const PANEL_DESKTOP = PANEL.map((p, i) => (i === 3 ? { ...p, src: ABOUT_HEUTE_DESKTOP } : p));
 
 /** Phones and tablets have no room for the picture beside the text, so each stage opens with its own picture:
     the same four pictures in the same order as on desktop (client, 9 Dec). */
@@ -303,7 +305,7 @@ export default function About() {
           </div>
 
           <aside className="ab2-panel">
-            <StoryPanel photos={PANEL} years={YEARS}>
+            <StoryPanel photos={PANEL_DESKTOP} years={YEARS}>
               {/* always two lines, also on wide screens (client, 8 Dec) */}
               <p className="byline ab2-byline mt-6">
                 <span>

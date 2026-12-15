@@ -19,7 +19,7 @@ export const I18N_EN = {
   importantPrefix: "Important:",
 };
 
-const WEEKLY_PLAN = "Creation of an individual weekly private & business plan to integrate regulation into your business";
+const WEEKLY_PLAN = "Creation of an individual weekly plan for your personal & professional life to integrate regulation into your business";
 
 export const PLANS_EN: Plan[] = [
   {
@@ -37,7 +37,7 @@ export const PLANS_EN: Plan[] = [
       { text: "shifts in perspective and uncovering mental limitations" },
       { text: "Decision Making" },
       { text: "clear focus on what is to be built next" },
-      { text: "first impulses from my Mental Reconditioning approach" },
+      { text: "initial insights from my Mental Reconditioning approach" },
       { text: "Clarity Mirror access between sessions" },
     ],
     preview: 9,

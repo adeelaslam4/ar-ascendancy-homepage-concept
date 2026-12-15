@@ -17,12 +17,12 @@ import { CALENDLY, SPEAKING_MAIL_EN } from "@/lib/links";
 export const metadata: Metadata = {
   title: "A.R. ASCENDANCY — Executive Coaching, Consulting, Mentoring & Strategic Advisory",
   description:
-    "As a consultant, mentor & strategic advisor, I support people who want change in finding clarity, making confident decisions and leading themselves.",
+    "As a consultant, mentor & strategic advisor, I help people who want change find clarity, make confident decisions and lead themselves.",
 };
 
 const FAQ = [
   {
-    q: "Who is the Executive Coaching suited for?",
+    q: "Who is this executive coaching suitable for?",
     a: "For executives, self-employed professionals and successful people who notice that their current reality no longer fits what they want to build. Especially when a lot of reflection has already happened, but decisions, patterns or changes have not yet truly been put into practice in everyday life.",
   },
   {
@@ -30,7 +30,7 @@ const FAQ = [
     a: "No. I also work with self-employed professionals and other successful people who want to realign themselves personally or professionally. The common denominator is not the job title, but the willingness to take responsibility for your own change.",
   },
   {
-    q: "How does your work differ from classic executive coaching?",
+    q: "How does your work differ from traditional executive coaching?",
     a: "I bring in my own perspective, challenge existing ways of thinking and combine strategic clarity with deep personal change. The decision always remains yours.",
   },
   {
@@ -48,15 +48,15 @@ const OFFERS = [
     title: "Executive Coaching for individuals, self-employed professionals & executives",
     paras: [
       "1:1 Executive Coaching - Consulting, Mentoring & Strategic Advisory for people who, despite outward success, sense that their current reality no longer fits them.",
-      "Based on Mental Reconditioning and decision-making methods, I guide you to decide more clearly, lead yourself more consciously and change deeply rooted patterns for good.",
+      "Based on Mental Reconditioning and decision-making methods, I help you make clearer decisions, lead yourself more consciously and make lasting changes to deeply rooted patterns.",
     ],
   },
   {
     title: "Executive Coaching for executives & teams",
     paras: [
       "Executive Coaching - Consulting, Mentoring & Strategic Advisory for companies, executives and teams who want to strengthen conscious self-leadership, clear decision-making and lasting change in a targeted way.",
-      "I combine Mental Reconditioning with decision-making methods and guide change individually and hands-on.",
-      "Individually as a 1:1 collaboration or as team work.",
+      "I combine Mental Reconditioning with decision-making methods and provide individual, practical guidance through change.",
+      "Through individual 1:1 work or sessions with your team.",
     ],
   },
 ];
@@ -88,8 +88,8 @@ export default function HomeEn() {
               <Reveal delay={360}>
                 <div className="rule rule-draw mt-9 w-16" />
                 <p className="copy measure mt-9">
-                  As a consultant, mentor &amp; strategic advisor, I support people who want change
-                  in finding clarity, making confident decisions and leading themselves.
+                  As a consultant, mentor &amp; strategic advisor, I help people who want change
+                  find clarity, make confident decisions and lead themselves.
                 </p>
                 <p className="copy measure mt-5">
                   My mission is to guide you in reaching this high standard.
@@ -200,7 +200,8 @@ export default function HomeEn() {
                 </Reveal>
               </div>
 
-              <Reveal variant="image" delay={120} className="mat is-left w-full md:col-span-5 md:ml-auto md:max-w-[440px] lg:col-span-4 lg:col-start-9">
+              {/* on phones the photo comes first, then the text, so it is not directly followed by the Speaking photo (client, 14 Dec) */}
+              <Reveal variant="image" delay={120} className="mat is-left order-first w-full md:order-none md:col-span-5 md:ml-auto md:max-w-[440px] lg:col-span-4 lg:col-start-9">
                 <figure className="frame drift ratio w-full">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={PHOTOS.story} alt="Alina Rogall" loading="lazy" />
@@ -269,7 +270,7 @@ export default function HomeEn() {
           <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-10 md:py-32 lg:px-14 lg:py-40">
             <div className="grid gap-12 md:grid-cols-12 md:gap-10">
               <Reveal className="md:col-span-4 lg:col-span-3">
-                <h2 className="display text-[2.2rem] leading-[1.08] text-brown lg:text-[2.9rem]">FAQ&apos;s</h2>
+                <h2 className="display text-[2.2rem] leading-[1.08] text-brown lg:text-[2.9rem]">FAQs</h2>
                 <div className="rule rule-draw mt-8 w-16" />
               </Reveal>
               <Reveal delay={120} className="md:col-span-8 lg:col-span-8 lg:col-start-5">

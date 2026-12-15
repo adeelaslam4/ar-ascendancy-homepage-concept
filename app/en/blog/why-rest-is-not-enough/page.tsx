@@ -24,7 +24,7 @@ type Block = string | { list: string[] } | { strong: string; text: string };
 
 const INTRO: Block[] = [
   "You come back after a week or two and are exhausted again after your vacation. Hello, post-holiday syndrome.",
-  "But perhaps it is not because you rested the wrong way on vacation. Perhaps you are simply returning to a system that immediately claims your newly gained energy again.",
+  "But perhaps it is not because you hadn’t rested properly on vacation. Perhaps you are simply returning to a system that immediately claims your newly gained energy again.",
   "You slept, gained distance and perhaps felt, for the first time in months, how you are actually doing. But as soon as everyday life begins, the same routines take hold: the same responsibility, the same unspoken boundaries and the same expectations of yourself.",
 ];
 
@@ -33,7 +33,7 @@ const SECTIONS: { h2: string; blocks: Block[] }[] = [
     h2: "When vacation becomes a maintenance window",
     blocks: [
       "During my time at the court I was able to observe this phenomenon again and again. When I asked colleagues whether they would be traveling, the answer was often the same: No. Just stay at home, sleep and get all the things done that they otherwise never get to.",
-      "The work calendar was swapped for a private to-do list. Things left undone were caught up on, sleep was made up for and their own ability to function was slowly restored.",
+      "The work calendar was swapped for a private to-do list. Unfinished tasks were dealt with, lost sleep was caught up on and their own ability to function was slowly restored.",
       "Then they came back. Better rested. But not necessarily recovered.",
       "The vacation had enabled them to function in their everyday life again. But it had changed nothing about the conditions that had exhausted them so much in the first place.",
       "This is exactly where the difference between regeneration and restoration lies: you can regain your strength without changing anything about the system that regularly uses it up.",
@@ -44,7 +44,7 @@ const SECTIONS: { h2: string; blocks: Block[] }[] = [
     h2: "Why you often only notice your needs once you are exhausted",
     blocks: [
       "As long as you are able to perform, many signals can be ignored. You can compensate for tiredness, control inner tension and answer a lack of motivation with discipline.",
-      "That does not make your needs disappear. They are simply given no room as long as your everyday life does not demand an immediate consequence from you.",
+      "That does not make your needs disappear. They are simply given no room as long as your daily life does not demand an immediate consequence from you.",
       "Only when your body forces you to stop does it become noticeable what you had previously managed to integrate into your daily routine: the constant tension, the irritability, the need to withdraw or the feeling of not really being able to switch off even in free moments.",
       "Then the impression quickly arises that you simply need more sleep, more distance or the next vacation.",
       "No recovery despite vacation can therefore mean that, for too long, your needs have only been considered where they do not affect your performance.",
@@ -61,7 +61,7 @@ const SECTIONS: { h2: string; blocks: Block[] }[] = [
       {
         list: [
           "you keep having conversations that cost you strength.",
-          "you keep up tasks that should long since have been delegated or ended.",
+          "you continue doing tasks that should long since have been delegated or ended.",
           "you fulfill expectations that no one openly places on you anymore, but that you yourself still treat as binding.",
         ],
       },
@@ -72,10 +72,10 @@ const SECTIONS: { h2: string; blocks: Block[] }[] = [
   {
     h2: "When regeneration becomes real change",
     blocks: [
-      "There is one decisive question I would like to give you to take with you: What was I able to notice from a distance that I regularly pass over in everyday life?",
+      "There is one crucial question I’d like you to take away: What was I able to notice from a distance that I regularly pass over in everyday life?",
       "Perhaps on vacation you noticed how much calmer you become when you are not constantly reachable. How little you miss certain tasks. Or how heavily the mere thought of your return weighs.",
       "These perceptions are not temporary side effects of your time off. They are important information about the life you are returning to.",
-      "Regeneration becomes change when you draw a consequence from this information:",
+      "Regeneration becomes change when you act on this information:",
       {
         list: [
           "a boundary that is not only recognized inwardly but spoken out loud.",
@@ -87,7 +87,7 @@ const SECTIONS: { h2: string; blocks: Block[] }[] = [
       "These insights are a chance to realign your existing system precisely. Step by step, so that the change also lasts in the long term.",
       { strong: "One last shift:", text: "Perhaps you do not need the next break." },
       "Rather, your everyday life needs change, so that you do not have to recover from it again and again.",
-      "Which structure in your everyday life regularly uses up the energy you laboriously win back?",
+      "Which structure in your everyday life regularly uses up the energy you work so hard to regain?",
     ],
   },
 ];

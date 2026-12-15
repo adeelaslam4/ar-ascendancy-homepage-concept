@@ -21,7 +21,7 @@ const FEATURED = {
   title: "Why rest is not enough if you then return to the same system",
   // the opening lines of her article, translated
   excerpt:
-    "You come back after a week or two and are exhausted again after your vacation. Hello, post-holiday syndrome. But perhaps it is not because you rested the wrong way on vacation.",
+    "You come back after a week or two and are exhausted again after your vacation. Hello, post-holiday syndrome. But perhaps it is not because you hadn’t rested properly on vacation.",
   minutes: 4,
   href: BLOG_DEMO_EN,
 };

@@ -5,7 +5,7 @@ import Stagger from "@/components/Stagger";
 import Arrow from "@/components/Arrow";
 import StoryPanel from "@/components/StoryPanel";
 import StoryBar from "@/components/StoryBar";
-import { ABOUT_STAGE_PHOTOS } from "@/lib/images";
+import { ABOUT_STAGE_PHOTOS, ABOUT_HEUTE_DESKTOP } from "@/lib/images";
 import { CALENDLY } from "@/lib/links";
 
 /* English version of the About page — same layout as app/about/page.tsx, translated text.
@@ -35,6 +35,8 @@ const PANEL = [
   { src: ABOUT_STAGE_PHOTOS[2], alt: "Alina Rogall" },
   { src: ABOUT_STAGE_PHOTOS[3], alt: "Alina Rogall" },
 ];
+/* "Heute" has its own picture on desktop (client, 14 Dec): IMG_0526 in the side panel, IMG_0517 between the text on phones */
+const PANEL_DESKTOP = PANEL.map((p, i) => (i === 3 ? { ...p, src: ABOUT_HEUTE_DESKTOP } : p));
 
 /** Phones and tablets have no room for the picture beside the text, so each stage opens with its own picture:
     the same four pictures in the same order as on desktop (client, 9 Dec). */
@@ -87,7 +89,7 @@ export default function AboutEn() {
               <div className="about-body">
               <p>
                 The more time I spent in Berlin with myself, the more consciously I noticed what I had passed over for
-                years: my body, my habits, my relationships and, finally, my entire way of living up to then.
+                years: my body, my habits, my relationships and, finally, the entire way I had lived until then.
               </p>
               <p>
                 I changed my diet, began to train consistently, questioned my routines and withdrew more and more. I
@@ -134,7 +136,7 @@ export default function AboutEn() {
                 part of life.
                 <br />
                 <B>For 25 years</B> exactly that was my <B>familiar reality</B>, because I lived
-                according to the ideas of a formative caregiver. Until, years later, I began to consciously{" "}
+                according to the expectations of a key figure in my upbringing. Until, years later, I began to consciously{" "}
                 <B>brainwash</B> my <B>subconscious mind</B>: away from lack, into emotional control and a new inner
                 reality.
               </p>
@@ -183,7 +185,7 @@ export default function AboutEn() {
               <p>
                 In January 2026 I lost my grandma. <B>My childhood and my past caught up with me.</B>
                 <br />
-                Because self-leadership is lived everyday life for me, I packed my suitcase a week later and flew to
+                Because self-leadership is part of my everyday life, I packed my suitcase a week later and flew to
                 Dubai alone for three weeks.
                 <br />
                 The mentality there resonated deeply with what I had long since established within myself:{" "}
@@ -208,13 +210,13 @@ export default function AboutEn() {
                 have nothing and no one on your side!
               </p>
               <p>
-                <B>I began founding on my iPad.</B> At that point I had no other means.
+                <B>I began building my business on my iPad.</B> At that point I had no other means.
                 <br />
                 I mean: build from wherever you are. <B>My vision was big enough for that.</B>
               </p>
               <p>
                 And I only told my mother and my brother about it when the big decisions had long been made: when{" "}
-                <B>A.R. ASCENDANCY was already online and I had ended my status as a civil servant.</B>
+                <B>A.R. ASCENDANCY was already online and I had left the civil service.</B>
               </p>
               <p>
                 Because I knew: people who had not understood my pain or my direction before did not suddenly have to
@@ -225,7 +227,7 @@ export default function AboutEn() {
             <section data-scene data-photo="2" data-year="2" className="ab2-part">
               <div className="about-body">
               <p>
-                In July, likewise in my founding year, I also <B>lost</B> my <B>father.</B>
+                In July of that same year, when I was building my business, I also <B>lost</B> my <B>father.</B>
                 <br />
                 <B>With that, my childhood and my old reality caught up with me once more with full force.</B>
                 <br />
@@ -268,8 +270,8 @@ export default function AboutEn() {
               </p>
               <p>
                 Today I work with people who sense that their current reality no longer fits what they actually want
-                to build. People who are ready to look clearly, decide consciously and{" "}
-                <B>take responsibility for their next version.</B>
+                to build. People who are ready to take an honest look, decide consciously and{" "}
+                <B>take responsibility for the next version of themselves.</B>
               </p>
               <p>
                 I want to pass on what I had to learn myself: creating clarity, deciding consciously{" "}
@@ -285,7 +287,7 @@ export default function AboutEn() {
           </div>
 
           <aside className="ab2-panel">
-            <StoryPanel photos={PANEL} years={YEARS}>
+            <StoryPanel photos={PANEL_DESKTOP} years={YEARS}>
               {/* always two lines, also on wide screens (client, 8 Dec) */}
               <p className="byline ab2-byline mt-6">
                 <span>
