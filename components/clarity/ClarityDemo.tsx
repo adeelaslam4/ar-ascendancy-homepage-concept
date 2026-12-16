@@ -167,6 +167,7 @@ export default function ClarityDemo() {
   };
   const patch = (id: string, fn: (c: Client) => Client) => setClients((list) => list.map((c) => (c.id === id ? fn(c) : c)));
   const focusCompose = () => document.getElementById("cm-compose")?.focus();
+  const toWidget = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
   const activeClients = clients.filter((c) => c.status === "active" || c.status === "paused");
   const waitingList = clients.filter(waiting);
@@ -271,14 +272,13 @@ export default function ClarityDemo() {
                 {screen === "space" ? (
                   <>
                     <RailBtn icon="mirror" label={t.reflections} current onClick={showPane} />
-                    <RailBtn icon="plus" label={t.newReflection} onClick={focusCompose} />
-                    <RailBtn icon="book" label={t.guidelines} onClick={() => document.getElementById("cm-guide")?.scrollIntoView({ behavior: "smooth", block: "nearest" })} />
-                    <RailBtn icon="download" label={t.exportMine} onClick={() => setToast(t.exportToast)} />
+                    <RailBtn icon="clock" label={t.yourAccess} onClick={() => toWidget("cm-access")} />
+                    <RailBtn icon="book" label={t.guidelines} onClick={() => toWidget("cm-guide")} />
+                    <RailBtn icon="download" label={t.exportMine} onClick={() => toWidget("cm-own")} />
                   </>
                 ) : (
                   <>
-                    <RailBtn icon="users" label={t.clients} current={mode === "thread"} onClick={() => setMode("thread")} />
-                    <RailBtn icon="plus" label={t.newClient} current={mode === "new"} onClick={() => (setMode("new"), showPane())} />
+                    <RailBtn icon="users" label={t.clients} current={mode !== "settings"} onClick={() => setMode("thread")} />
                     <RailBtn icon="gear" label={t.settings} current={mode === "settings"} onClick={() => (setMode("settings"), showPane())} />
                   </>
                 )}
@@ -345,14 +345,13 @@ export default function ClarityDemo() {
                           <span className="cm-card-head">
                             <span className="cm-date-chip">
                               <Icon name="cal" size={14} />
-                              {e.date === DEMO_TODAY ? t.today : fmt.short(e.date)}
+                              {e.date === DEMO_TODAY ? t.today : fmt.long(e.date)}
                             </span>
                             <span className="cm-go">
                               <Icon name="ne" size={15} />
                             </span>
                           </span>
-                          <strong className="display-sm cm-card-title">{t.reflectionOf(fmt.mid(e.date))}</strong>
-                          <span className="cm-card-text">{tx(e.text)}</span>
+                          <strong className="display-sm cm-card-title is-excerpt">{tx(e.text)}</strong>
                           <span className={`cm-tag${e.reply ? " is-done" : " is-wait"}`}>{e.reply ? t.repliedShort : t.pendingShort}</span>
                         </button>
                       ))}
@@ -377,11 +376,7 @@ export default function ClarityDemo() {
                             <span className="cm-card-head">
                               <span className="cm-who">
                                 <span className="cm-initials">{initials(c.name)}</span>
-                                <span>
-                                  {c.programme}
-                                  <br />
-                                  {c.status === "ended" ? t.stEnded : t.daysLeft(Math.max(0, daysBetween(DEMO_TODAY, c.end)))}
-                                </span>
+                                <span>{c.programme}</span>
                               </span>
                               <span className="cm-go">
                                 <Icon name="ne" size={15} />
@@ -411,32 +406,19 @@ export default function ClarityDemo() {
                   {screen === "space" && (
                     <>
                       <div className="cm-pane-head">
-                        <span className="cm-chip">
-                          <Icon name="lock" size={14} />
-                          {t.onlyYou}
-                        </span>
+                        {entryId === "welcome" || !entry ? (
+                          <span className="cm-tag is-off">{t.fromAlina}</span>
+                        ) : (
+                          <span className={`cm-tag${entry.reply ? " is-done" : " is-wait"}`}>{entry.reply ? t.repliedShort : t.pendingShort}</span>
+                        )}
                         <span className="cm-pane-date">{entryId === "welcome" || !entry ? fmt.long(me.start) : fmt.long(entry.date)}</span>
                       </div>
-                      <div className="cm-person">
+                      <div className="cm-person is-ruled">
                         <span className="cm-portrait">
                           <Image src={PHOTO.alina} alt="Alina Rogall" width={320} height={400} unoptimized />
                         </span>
                         <strong className="display-sm">Alina Rogall</strong>
                         <span>{t.role}</span>
-                      </div>
-                      <div className="cm-pills">
-                        <button type="button" className="cm-pill" onClick={focusCompose}>
-                          <Icon name="plus" size={15} />
-                          {t.newReflection}
-                        </button>
-                        <button type="button" className="cm-pill" onClick={() => document.getElementById("cm-guide")?.scrollIntoView({ behavior: "smooth", block: "nearest" })}>
-                          <Icon name="book" size={15} />
-                          {t.guidelines}
-                        </button>
-                        <button type="button" className="cm-pill" onClick={() => setToast(t.exportToast)}>
-                          <Icon name="download" size={15} />
-                          PDF
-                        </button>
                       </div>
 
                       <div className="cm-body">
@@ -472,7 +454,7 @@ export default function ClarityDemo() {
                         id="cm-compose"
                         placeholder={t.writeHere}
                         sendLabel={t.send}
-                        note={t.composeLabel}
+                        note={`${t.today} · ${fmt.long(DEMO_TODAY)}`}
                         onSend={(text) => {
                           const id = `n${me.entries.length + 1}`;
                           patch(me.id, (c) => ({ ...c, entries: [{ id, date: DEMO_TODAY, text }, ...c.entries] }));
@@ -506,15 +488,18 @@ export default function ClarityDemo() {
                           </button>
                         )}
                         {active.status !== "ended" && (
-                          <button type="button" className="cm-pill is-icon" title={t.endNow} aria-label={t.endNow} onClick={() => patch(active.id, (c) => ({ ...c, end: DEMO_TODAY, status: "ended" }))}>
+                          <button type="button" className="cm-pill is-icon" aria-label={t.endNow} onClick={() => patch(active.id, (c) => ({ ...c, end: DEMO_TODAY, status: "ended" }))}>
                             <Icon name="stop" size={15} />
+                            <span className="cm-pill-label">{t.endNow}</span>
                           </button>
                         )}
-                        <button type="button" className="cm-pill is-icon" title={t.exportClient} aria-label={t.exportClient} onClick={() => setToast(t.exportToast)}>
+                        <button type="button" className="cm-pill is-icon" aria-label={t.exportClient} onClick={() => setToast(t.exportToast)}>
                           <Icon name="download" size={15} />
+                          <span className="cm-pill-label">{t.exportClient}</span>
                         </button>
-                        <button type="button" className="cm-pill is-icon" title={t.remove} aria-label={t.remove} onClick={() => setAskDelete(true)}>
+                        <button type="button" className="cm-pill is-icon" aria-label={t.remove} onClick={() => setAskDelete(true)}>
                           <Icon name="trash" size={15} />
+                          <span className="cm-pill-label">{t.remove}</span>
                         </button>
                       </div>
                       {askDelete && (
@@ -696,7 +681,7 @@ export default function ClarityDemo() {
                 <aside className="cm-side">
                   {screen === "space" ? (
                     <>
-                      <section className="cm-widget">
+                      <section className="cm-widget" id="cm-access">
                         <h2 className="cm-widget-title">
                           <Icon name="clock" />
                           {t.yourAccess}
@@ -730,7 +715,7 @@ export default function ClarityDemo() {
                         </ul>
                       </section>
 
-                      <section className="cm-widget is-dark">
+                      <section className="cm-widget is-dark" id="cm-own">
                         <h2 className="cm-widget-title">
                           <Icon name="download" />
                           {t.ownTitle}
@@ -789,10 +774,6 @@ export default function ClarityDemo() {
                               <span className="cm-stripe is-wide" aria-hidden="true">
                                 <span style={{ width: `${pct(active)}%` }} />
                               </span>
-                              <label className="cm-switchrow">
-                                <input type="checkbox" className="cm-switch" checked={active.status === "paused"} onChange={() => patch(active.id, (c) => ({ ...c, status: c.status === "paused" ? "active" : "paused" }))} />
-                                <span>{t.paused}</span>
-                              </label>
                             </>
                           )}
                         </section>
@@ -843,7 +824,10 @@ export default function ClarityDemo() {
 
 function RailBtn({ icon, label, current = false, onClick }: { icon: keyof typeof ICONS; label: string; current?: boolean; onClick: () => void }) {
   return (
-    <button type="button" className="cm-rail-btn" aria-label={label} title={label} aria-current={current ? "page" : undefined} onClick={onClick}>
+    <button type="button" className="cm-rail-btn" aria-label={label} aria-current={current ? "page" : undefined} onClick={onClick}>
+      <span className="cm-tip" aria-hidden="true">
+        {label}
+      </span>
       <Icon name={icon} />
     </button>
   );
@@ -866,7 +850,10 @@ function Composer({ id, placeholder, sendLabel, note, onSend }: { id: string; pl
       <textarea ref={area} id={id} rows={2} value={text} placeholder={placeholder} aria-label={note} onChange={(e) => setText(e.target.value)} />
       <div className="cm-compose-foot">
         <span className="cm-compose-note">{note}</span>
-        <button type="submit" className="cm-send" aria-label={sendLabel} title={sendLabel}>
+        <button type="submit" className="cm-send" aria-label={sendLabel}>
+          <span className="cm-tip is-left" aria-hidden="true">
+            {sendLabel}
+          </span>
           <Icon name="up" />
         </button>
       </div>
