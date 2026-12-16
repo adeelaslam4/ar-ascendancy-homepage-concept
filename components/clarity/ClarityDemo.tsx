@@ -1,29 +1,29 @@
 "use client";
 
-/* ─── Clarity Mirror: clickable design preview, version 2 (16 Dec 2026) ────────────────────────
-   One page, six screens, held in memory only. It shows how the client area could look and feel
-   in the design of Alina's website: her photos in the gold frames, the same type, buttons, bands
-   and fine rules. It is not the product: there is no login, no database, no email.
-   Screens: login → client space · Alina's studio → one client · new client · settings.
-   What the client writes shows up in the studio, and Alina's reply shows up in the client space,
+/* ─── Clarity Mirror: clickable design preview, version 3 (16 Dec 2026) ────────────────────────
+   One page, held in memory only: no login, no database, no email. Layout idea from the reference
+   Adeel shared (a soft dashboard: icon rail, list of cards, reading pane, small widgets), drawn
+   entirely in Alina's own colours, type and photos.
+   Client view:  rail · her reflections as cards · one reflection with Alina's reply · widgets
+   Alina's view: rail · her clients as cards · one client's exchange with reply field · widgets
+   What the client writes shows up in Alina's view and her reply shows up in the client view,
    so the whole exchange can be walked through in a call. */
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import Arrow from "@/components/Arrow";
 import { DEFAULTS, DEMO_TODAY, PROGRAMMES, SEED, STR, type Bi, type Client, type Entry, type Lang } from "@/lib/clarity-demo";
 
-type Screen = "login" | "space" | "inbox" | "client" | "new" | "settings";
+type Screen = "login" | "space" | "studio";
+type StudioMode = "thread" | "new" | "settings";
 type T = (typeof STR)["de"];
 type Fmt = ReturnType<typeof makeFmt>;
 
 const V = 6;
 const PHOTO = {
   login: `/media/home-hero.jpg?v=${V}`,
-  letter: `/media/offer-story.jpg?v=${V}`,
-  band: `/media/home-cta.jpg?v=${V}`,
+  alina: `/media/offer-story.jpg?v=${V}`,
+  welcome: `/media/home-cta.jpg?v=${V}`,
 };
-const WRAP = "mx-auto w-full max-w-[1400px] px-6 md:px-10 lg:px-14";
 
 const DAY = 86400000;
 const toDate = (iso: string) => new Date(`${iso}T00:00:00Z`);
@@ -36,45 +36,118 @@ const initials = (name: string) =>
     .slice(0, 2)
     .join("")
     .toUpperCase();
+const pct = (c: Client) => {
+  const left = daysBetween(DEMO_TODAY, c.end);
+  const total = Math.max(1, daysBetween(c.start, c.end));
+  return Math.min(100, Math.max(0, (1 - left / total) * 100));
+};
+const waiting = (c: Client) => c.status !== "ended" && c.entries.some((e) => !e.reply);
 
 function makeFmt(lang: Lang) {
   const loc = lang === "de" ? "de-DE" : "en-GB";
   const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(loc, { timeZone: "UTC", ...o });
   const long = f({ day: "numeric", month: "long", year: "numeric" });
   const short = f({ day: "numeric", month: "short" });
-  const full = f({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  const day = f({ day: "2-digit" });
-  const month = f({ month: "long", year: "numeric" });
+  const mid = f({ day: "numeric", month: "long" });
   return {
     long: (iso: string) => long.format(toDate(iso)),
     short: (iso: string) => short.format(toDate(iso)),
-    full: (iso: string) => full.format(toDate(iso)),
-    day: (iso: string) => day.format(toDate(iso)).replace(".", ""),
-    month: (iso: string) => month.format(toDate(iso)),
+    mid: (iso: string) => mid.format(toDate(iso)),
   };
 }
 
-const waiting = (c: Client) => c.status !== "ended" && c.entries.some((e) => !e.reply);
+/* Line icons, drawn for this page */
+const ICONS: Record<string, React.ReactNode> = {
+  mirror: (
+    <>
+      <path d="M10 2.5c3 0 5 2.6 5 6s-2 6-5 6-5-2.6-5-6 2-6 5-6Z" />
+      <path d="M10 14.500V18M7 18h6" />
+    </>
+  ),
+  users: (
+    <>
+      <circle cx="7.5" cy="7" r="2.8" />
+      <path d="M2.5 16.500c.400-2.8 2.4-4.3 5-4.300s4.6 1.5 5 4.3" />
+      <path d="M13 4.600a2.6 2.6 0 0 1 0 5M15 12.500c1.5.600 2.3 1.9 2.5 3.7" />
+    </>
+  ),
+  book: (
+    <>
+      <path d="M4 3.500h9.500a2 2 0 0 1 2 2v11H6a2 2 0 0 1-2-2v-11Z" />
+      <path d="M4 14.500a2 2 0 0 1 2-2h9.500M7.5 7h5" />
+    </>
+  ),
+  download: <path d="M10 3v9.500m0 0 3.5-3.500M10 12.5 6.5 9M4 16.500h12" />,
+  plus: <path d="M10 4v12M4 10h12" />,
+  gear: (
+    <>
+      <circle cx="10" cy="10" r="2.6" />
+      <path d="M10 2.500v2.200M10 15.300v2.200M2.5 10h2.200M15.3 10h2.200M4.7 4.700l1.6 1.600M13.7 13.700l1.6 1.600M4.7 15.300l1.6-1.600M13.7 6.300l1.6-1.6" />
+    </>
+  ),
+  search: (
+    <>
+      <circle cx="9" cy="9" r="5.2" />
+      <path d="m13 13 4 4" />
+    </>
+  ),
+  out: <path d="M8 3.500H4.500v13H8M12.5 6.5 16 10l-3.5 3.500M16 10H8" />,
+  up: <path d="M10 16V4.500m0 0L5.5 9M10 4.5 14.5 9" />,
+  ne: <path d="M6 14 14 6M7.5 6H14v6.5" />,
+  pause: <path d="M7 4.500v11M13 4.500v11" />,
+  play: <path d="M7 4.500v11l8.5-5.500L7 4.500Z" />,
+  trash: <path d="M4 6h12M8 6V4h4v2M6 6l.700 10.500h6.600L14 6M8.5 9v5M11.5 9v5" />,
+  stop: <rect x="5" y="5" width="10" height="10" />,
+  clock: (
+    <>
+      <circle cx="10" cy="10" r="7" />
+      <path d="M10 6v4.300l2.7 1.7" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="4.5" y="9" width="11" height="7.5" rx="1.5" />
+      <path d="M7 9V6.500a3 3 0 0 1 6 0V9" />
+    </>
+  ),
+  cal: (
+    <>
+      <rect x="3.5" y="4.5" width="13" height="12" rx="2" />
+      <path d="M3.5 8.500h13M7 3v3M13 3v3" />
+    </>
+  ),
+};
+function Icon({ name, size = 18 }: { name: keyof typeof ICONS; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {ICONS[name]}
+    </svg>
+  );
+}
 
 export default function ClarityDemo() {
   const [lang, setLang] = useState<Lang>("de");
   const [screen, setScreen] = useState<Screen>("login");
   const [clients, setClients] = useState<Client[]>(SEED);
-  const [activeId, setActiveId] = useState("helena");
+  const [entryId, setEntryId] = useState<string>("h3");
+  const [clientId, setClientId] = useState("helena");
+  const [mode, setMode] = useState<StudioMode>("thread");
+  const [query, setQuery] = useState("");
   const [toast, setToast] = useState("");
-  const [welcomeOpen, setWelcomeOpen] = useState(true);
   const [welcome, setWelcome] = useState<Bi>(DEFAULTS.welcome);
   const [guidelines, setGuidelines] = useState<string[] | null>(null);
   const [deleteAfter, setDeleteAfter] = useState(DEFAULTS.deleteAfterDays);
+  const [askDelete, setAskDelete] = useState(false);
   const top = useRef<HTMLDivElement>(null);
+  const pane = useRef<HTMLElement>(null);
 
   const t = STR[lang];
   const fmt = useMemo(() => makeFmt(lang), [lang]);
   const tx = (v: Bi) => (typeof v === "string" ? v : v[lang]);
   const me = clients.find((c) => c.id === "helena") ?? clients[0];
-  const active = clients.find((c) => c.id === activeId);
+  const active = clients.find((c) => c.id === clientId) ?? clients[0];
   const guideList = guidelines ?? DEFAULTS.guidelines[lang];
-  const isStudio = screen === "inbox" || screen === "client" || screen === "new" || screen === "settings";
+  const q = query.trim().toLowerCase();
 
   useEffect(() => {
     if (!toast) return;
@@ -84,18 +157,35 @@ export default function ClarityDemo() {
 
   const go = (s: Screen) => {
     setScreen(s);
+    setQuery("");
+    setAskDelete(false);
     top.current?.scrollIntoView({ block: "start" });
   };
-  const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  const patch = (id: string, fn: (c: Client) => Client) => setClients((list) => list.map((c) => (c.id === id ? fn(c) : c)));
-  const openClient = (id: string) => {
-    setActiveId(id);
-    go("client");
+  const showPane = () => {
+    if (window.matchMedia("(max-width: 1023.98px)").matches) pane.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    else pane.current?.querySelector(".cm-body, .cm-formpane")?.scrollTo({ top: 0 });
   };
+  const patch = (id: string, fn: (c: Client) => Client) => setClients((list) => list.map((c) => (c.id === id ? fn(c) : c)));
+  const focusCompose = () => document.getElementById("cm-compose")?.focus();
 
   const activeClients = clients.filter((c) => c.status === "active" || c.status === "paused");
   const waitingList = clients.filter(waiting);
-  const endingSoon = activeClients.filter((c) => daysBetween(DEMO_TODAY, c.end) <= 30).length;
+  const endingSoon = activeClients.filter((c) => daysBetween(DEMO_TODAY, c.end) <= 30);
+  const ended = clients.filter((c) => c.status === "ended");
+
+  /* ── Client view ─────────────────────────────────────────────────────────── */
+  const myEntries = me ? me.entries.filter((e) => !q || tx(e.text).toLowerCase().includes(q) || (e.reply && tx(e.reply.text).toLowerCase().includes(q))) : [];
+  const entry = me?.entries.find((e) => e.id === entryId);
+  const meLeft = me ? Math.max(0, daysBetween(DEMO_TODAY, me.end)) : 0;
+
+  /* ── Alina's view ────────────────────────────────────────────────────────── */
+  const shownClients = [...clients]
+    .filter((c) => !q || c.name.toLowerCase().includes(q) || c.programme.toLowerCase().includes(q))
+    .sort((a, b) => Number(waiting(b)) - Number(waiting(a)) || Number(a.status === "ended") - Number(b.status === "ended"));
+  const openEntry = active ? [...active.entries].reverse().find((e) => !e.reply) : undefined;
+  const activeLeft = active ? Math.max(0, daysBetween(DEMO_TODAY, active.end)) : 0;
+  const statusOf = (c: Client) =>
+    c.status === "ended" ? t.stEnded : c.status === "paused" ? t.stPaused : c.status === "invited" ? t.stInvited : !c.entries.length ? t.stEmpty : waiting(c) ? t.stWaiting : t.stAnswered;
 
   return (
     <div ref={top} className="cm" lang={lang}>
@@ -103,10 +193,10 @@ export default function ClarityDemo() {
         <span>{t.demoNote}</span>
         <div className="cm-demo-switch">
           <div className="cm-seg" role="group" aria-label="View">
-            <button type="button" aria-pressed={!isStudio} onClick={() => go("space")}>
+            <button type="button" aria-pressed={screen !== "studio"} onClick={() => go("space")}>
               {t.viewClient}
             </button>
-            <button type="button" aria-pressed={isStudio} onClick={() => go("inbox")}>
+            <button type="button" aria-pressed={screen === "studio"} onClick={() => go("studio")}>
               {t.viewAlina}
             </button>
           </div>
@@ -121,550 +211,628 @@ export default function ClarityDemo() {
         </div>
       </div>
 
-      {screen === "login" ? (
-        <main key="login" className={`cm-login cm-in ${WRAP}`}>
-          <div className="cm-login-photo">
-            <div className="arch-wrap">
-              <figure className="frame cm-login-frame">
-                <Image src={PHOTO.login} alt="Alina Rogall" width={1600} height={2000} unoptimized priority />
-              </figure>
+      <div className="cm-canvas">
+        {screen === "login" && (
+          <main key="login" className="cm-shell cm-login cm-in">
+            <figure className="cm-login-photo">
+              <Image src={PHOTO.login} alt="Alina Rogall" width={1600} height={2000} unoptimized priority />
+              <figcaption>
+                <span>{t.claim}</span>
+                <span className="cm-script">Her Ascendancy</span>
+              </figcaption>
+            </figure>
+            <div className="cm-login-side">
+              <Image src="/logo/lockup-original@2x.png" alt="A.R. ASCENDANCY" width={1000} height={1000} unoptimized className="cm-login-logo" />
+              <p className="label cm-login-tag">Clarity - Decision - Ascent</p>
+              <h1 className="display cm-login-title">{t.loginTitle}</h1>
+              <p className="cm-login-lead">{t.loginLead}</p>
+              <form
+                className="cm-form"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  go("space");
+                }}
+              >
+                <label className="cm-field">
+                  <span>{t.email}</span>
+                  <input type="email" value="helena.brandt@example.com" readOnly />
+                </label>
+                <label className="cm-field">
+                  <span>{t.password}</span>
+                  <input type="text" value="••••••••••••" readOnly aria-describedby="cm-login-demo" />
+                </label>
+                <div className="cm-login-actions">
+                  <button type="submit" className="cm-primary">
+                    {t.signIn}
+                    <Icon name="ne" size={16} />
+                  </button>
+                  <span className="cm-quiet">{t.forgot}</span>
+                </div>
+              </form>
+              <p className="cm-quiet cm-lockline">
+                <Icon name="lock" size={15} />
+                {t.inviteOnly}
+              </p>
+              <p id="cm-login-demo" className="cm-quiet cm-faint">
+                {t.loginDemo}
+              </p>
             </div>
-          </div>
-          <div className="cm-login-side">
-            <Image src="/logo/lockup-original@2x.png" alt="A.R. ASCENDANCY" width={1000} height={1000} unoptimized className="cm-login-logo" />
-            <p className="label cm-login-tag">Clarity - Decision - Ascent</p>
-            <h1 className="display cm-login-title">{t.loginTitle}</h1>
-            <div className="rule-accent" aria-hidden="true" />
-            <p className="copy copy-soft cm-login-lead">{t.loginLead}</p>
-            <form
-              className="cm-login-form"
-              onSubmit={(e) => {
-                e.preventDefault();
-                go("space");
-              }}
-            >
-              <label className="cm-ufield">
-                <span className="label">{t.email}</span>
-                <span className="field-wrap">
-                  <input className="field" type="email" value="helena.brandt@example.com" readOnly />
-                </span>
-              </label>
-              <label className="cm-ufield">
-                <span className="label">{t.password}</span>
-                <span className="field-wrap">
-                  <input className="field" type="text" value="••••••••••••" readOnly aria-describedby="cm-login-demo" />
-                </span>
-              </label>
-              <div className="cm-login-actions">
-                <button type="submit" className="btn btn-solid">
-                  {t.signIn}
-                  <Arrow />
-                </button>
-                <span className="cm-quiet">{t.forgot}</span>
-              </div>
-            </form>
-            <p className="cm-quiet">{t.inviteOnly}</p>
-            <p id="cm-login-demo" className="cm-quiet cm-faint">
-              {t.loginDemo}
-            </p>
-            <p className="cm-claim">
-              <span>{t.claim}</span>
-              <span className="script cm-script">Her Ascendancy</span>
-            </p>
-          </div>
-        </main>
-      ) : (
-        <>
-          <header className="cm-head">
-            <div className={`cm-head-in ${WRAP}`}>
-              <button type="button" className="cm-brand" onClick={() => go(isStudio ? "inbox" : "space")} aria-label={t.product}>
-                <Image src="/logo/lockup-original@2x.png" alt="A.R. ASCENDANCY" width={1000} height={1000} unoptimized />
-                <span className="label">Clarity Mirror</span>
-              </button>
-              <nav className="cm-nav" aria-label={t.product}>
-                {isStudio ? (
+          </main>
+        )}
+
+        {screen !== "login" && (
+          <div key={screen} className="cm-shell cm-app cm-in">
+            {/* Rail */}
+            <aside className="cm-rail">
+              <span className="cm-rail-logo">
+                <Image src="/logo/monogram-original@2x.png" alt="A.R. ASCENDANCY" width={400} height={400} unoptimized />
+              </span>
+              <nav className="cm-rail-nav" aria-label={t.product}>
+                {screen === "space" ? (
                   <>
-                    <button type="button" className="navlink" aria-current={screen === "inbox" || screen === "client" ? "page" : undefined} onClick={() => go("inbox")}>
-                      {t.clients}
-                    </button>
-                    <button type="button" className="navlink" aria-current={screen === "new" ? "page" : undefined} onClick={() => go("new")}>
-                      {t.newClient}
-                    </button>
-                    <button type="button" className="navlink" aria-current={screen === "settings" ? "page" : undefined} onClick={() => go("settings")}>
-                      {t.settings}
-                    </button>
+                    <RailBtn icon="mirror" label={t.reflections} current onClick={showPane} />
+                    <RailBtn icon="plus" label={t.newReflection} onClick={focusCompose} />
+                    <RailBtn icon="book" label={t.guidelines} onClick={() => document.getElementById("cm-guide")?.scrollIntoView({ behavior: "smooth", block: "nearest" })} />
+                    <RailBtn icon="download" label={t.exportMine} onClick={() => setToast(t.exportToast)} />
                   </>
                 ) : (
                   <>
-                    <button type="button" className="navlink" onClick={() => jump("cm-write")}>
-                      {t.composeLabel}
-                    </button>
-                    <button type="button" className="navlink" onClick={() => jump("cm-history")}>
-                      {t.history}
-                    </button>
-                    <button type="button" className="navlink" onClick={() => jump("cm-guide")}>
-                      {t.guidelines}
-                    </button>
+                    <RailBtn icon="users" label={t.clients} current={mode === "thread"} onClick={() => setMode("thread")} />
+                    <RailBtn icon="plus" label={t.newClient} current={mode === "new"} onClick={() => (setMode("new"), showPane())} />
+                    <RailBtn icon="gear" label={t.settings} current={mode === "settings"} onClick={() => (setMode("settings"), showPane())} />
                   </>
                 )}
               </nav>
-              <button type="button" className="cm-pill" onClick={() => go("login")}>
-                {t.signOut}
-              </button>
-            </div>
-          </header>
-
-          {screen === "space" && me && (
-            <main key="space" className="cm-in">
-              {/* Greeting and Alina's welcome letter */}
-              <section className={`cm-hero ${WRAP}`}>
-                <div className="cm-hero-text">
-                  <p className="label cm-kicker">{t.spaceKicker(me.programme)}</p>
-                  <h1 className="display cm-h1">{t.hello(me.name.split(" ")[0])}</h1>
-                  <div className="rule-accent" aria-hidden="true" />
-                  <p className="copy cm-lead">{t.spaceLead}</p>
-                  <Access client={me} t={t} fmt={fmt} />
-                </div>
-                {welcomeOpen ? (
-                  <aside className="cm-letter-card mat is-visible" aria-label={t.welcomeLabel}>
-                    <div className="cm-letter-in">
-                      <figure className="frame cm-letter-photo">
-                        <Image src={PHOTO.letter} alt="Alina Rogall" width={1600} height={2000} unoptimized />
-                      </figure>
-                      <div>
-                        <div className="cm-letter-head">
-                          <p className="label">{t.welcomeLabel}</p>
-                          <button type="button" className="cm-x" onClick={() => setWelcomeOpen(false)}>
-                            {t.close}
-                          </button>
-                        </div>
-                        <p className="cm-letter">{tx(welcome)}</p>
-                        <p className="script cm-sign">Alina</p>
-                      </div>
-                    </div>
-                  </aside>
+              <div className="cm-rail-end">
+                <RailBtn icon="out" label={t.signOut} onClick={() => go("login")} />
+                {screen === "space" ? (
+                  <span className="cm-rail-me">{initials(me.name)}</span>
                 ) : (
-                  <div className="cm-hero-photo mat is-visible">
-                    <figure className="frame">
-                      <Image src={PHOTO.letter} alt="Alina Rogall" width={1600} height={2000} unoptimized />
-                    </figure>
-                  </div>
+                  <span className="cm-rail-me is-photo">
+                    <Image src={PHOTO.alina} alt="Alina Rogall" width={160} height={200} unoptimized />
+                  </span>
                 )}
-              </section>
+              </div>
+            </aside>
 
-              {/* Writing */}
-              <section id="cm-write" className="cm-band">
-                <div className={`cm-write ${WRAP}`}>
-                  <div>
-                    <h2 className="display cm-h2 is-italic">{t.writeTitle}</h2>
-                    <div className="rule-accent" aria-hidden="true" />
-                    <p className="copy copy-soft cm-lead">{t.writeLead}</p>
-                    <p className="cm-lock">
-                      <Lock />
-                      {t.onlyYou}
-                    </p>
-                  </div>
-                  <Composer
-                    dateLine={fmt.full(DEMO_TODAY)}
-                    label={t.composeLabel}
-                    placeholder={t.composePlaceholder}
-                    button={t.send}
-                    rows={7}
-                    onSend={(text) => {
-                      patch(me.id, (c) => ({ ...c, entries: [{ id: `n${c.entries.length + 1}`, date: DEMO_TODAY, text }, ...c.entries] }));
-                      setToast(t.sentToast);
-                    }}
-                  />
-                </div>
-              </section>
-
-              {/* History */}
-              <section id="cm-history" className={`cm-sec ${WRAP}`}>
-                <div className="cm-sec-head">
-                  <h2 className="display cm-h2">{t.history}</h2>
-                  <div className="rule-accent" aria-hidden="true" />
-                  <p className="copy copy-soft">{t.historyLead}</p>
-                </div>
-                <Thread entries={me.entries} fmt={fmt} t={t} tx={tx} side="client" />
-              </section>
-
-              {/* Guidelines */}
-              <section id="cm-guide" className="cm-band">
-                <div className={`cm-guide-grid ${WRAP}`}>
-                  <div>
-                    <h2 className="display cm-h2">{t.guidelines}</h2>
-                    <div className="rule-accent" aria-hidden="true" />
-                    <p className="copy copy-soft cm-lead">{t.guideLead}</p>
-                  </div>
-                  <ul className="dlist cm-guide">
-                    {guideList.map((g) => (
-                      <li key={g}>{g}</li>
-                    ))}
-                  </ul>
-                </div>
-              </section>
-
-              {/* Export */}
-              <section className={`cm-own-wrap ${WRAP}`}>
-                <div className="cm-own">
-                  <div className="haltung-bg on-band" aria-hidden="true">
-                    <Image src={PHOTO.band} alt="" width={2400} height={1050} unoptimized />
-                  </div>
-                  <div className="cm-own-in">
-                    <div>
-                      <h2 className="display cm-h2">{t.ownTitle}</h2>
-                      <p className="copy cm-own-lead">{t.ownLead}</p>
-                    </div>
-                    <button type="button" className="btn btn-solid" onClick={() => setToast(t.exportToast)}>
-                      {t.download}
-                      <Arrow />
+            <div className="cm-main">
+              {/* Top bar */}
+              <div className="cm-top">
+                <label className="cm-search">
+                  <Icon name="search" />
+                  <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={screen === "space" ? t.searchMine : t.searchClients} aria-label={screen === "space" ? t.searchMine : t.searchClients} />
+                </label>
+                <div className="cm-top-end">
+                  <p className="cm-top-brand">
+                    <span className="display-sm">Clarity Mirror</span>
+                    <span className="label">{screen === "space" ? me.programme : "Studio"}</span>
+                  </p>
+                  {screen === "space" ? (
+                    <button type="button" className="cm-primary" onClick={focusCompose}>
+                      <Icon name="plus" size={16} />
+                      {t.newReflection}
                     </button>
-                  </div>
-                </div>
-              </section>
-            </main>
-          )}
-
-          {screen === "inbox" && (
-            <main key="inbox" className="cm-in">
-              <section className={`cm-hero is-studio ${WRAP}`}>
-                <div className="cm-hero-text">
-                  <p className="label cm-kicker">{t.studioKicker}</p>
-                  <h1 className="display cm-h1">{t.inboxHello}</h1>
-                  <div className="rule-accent" aria-hidden="true" />
-                  <p className="copy cm-lead">{t.waitingCount(waitingList.length)}</p>
-                </div>
-                <dl className="cm-stats">
-                  <div>
-                    <dd className="numeral">{waitingList.length}</dd>
-                    <dt className="label">{t.statWaiting}</dt>
-                  </div>
-                  <div>
-                    <dd className="numeral">{activeClients.length}</dd>
-                    <dt className="label">{t.statActive}</dt>
-                  </div>
-                  <div>
-                    <dd className="numeral">{endingSoon}</dd>
-                    <dt className="label">{t.statEnding}</dt>
-                  </div>
-                </dl>
-              </section>
-
-              <section className="cm-band">
-                <div className={WRAP}>
-                  <div className="cm-sec-head is-left">
-                    <h2 className="display cm-h2 is-italic">{t.waitingTitle}</h2>
-                    <div className="rule-accent" aria-hidden="true" />
-                  </div>
-                  {waitingList.length === 0 ? (
-                    <p className="copy copy-soft">{t.allAnswered}</p>
                   ) : (
-                    <div className="cm-cards">
-                      {waitingList.map((c) => {
-                        const e = c.entries.find((x) => !x.reply)!;
-                        return (
-                          <article key={c.id} className="cm-card">
-                            <div className="cm-card-top">
-                              <span className="cm-initials" aria-hidden="true">
-                                {initials(c.name)}
-                              </span>
-                              <div>
-                                <h3 className="display-sm">{c.name}</h3>
-                                <p className="label">
-                                  {c.programme} · {fmt.long(e.date)}
-                                </p>
-                              </div>
-                            </div>
-                            <p className="cm-excerpt">{tx(e.text)}</p>
-                            <button type="button" className="textlink" onClick={() => openClient(c.id)}>
-                              {t.answer}
-                              <Arrow />
-                            </button>
-                          </article>
-                        );
-                      })}
-                    </div>
+                    <button type="button" className="cm-primary" onClick={() => (setMode("new"), showPane())}>
+                      <Icon name="plus" size={16} />
+                      {t.newClient}
+                    </button>
                   )}
                 </div>
-              </section>
+              </div>
 
-              <section className={`cm-sec ${WRAP}`}>
-                <div className="cm-sec-head is-left">
-                  <h2 className="display cm-h2">{t.allClients}</h2>
-                  <div className="rule-accent" aria-hidden="true" />
-                </div>
-                <div className="cm-ledger" role="table" aria-label={t.allClients}>
-                  <div className="cm-row cm-row-head" role="row">
-                    <span role="columnheader">{t.colClient}</span>
-                    <span role="columnheader">{t.colLast}</span>
-                    <span role="columnheader">{t.colStatus}</span>
-                    <span role="columnheader">{t.colAccess}</span>
-                  </div>
-                  {[...clients]
-                    .sort((a, b) => Number(waiting(b)) - Number(waiting(a)) || Number(a.status === "ended") - Number(b.status === "ended"))
-                    .map((c) => {
-                      const last = c.entries[0];
-                      const left = daysBetween(DEMO_TODAY, c.end);
-                      const total = Math.max(1, daysBetween(c.start, c.end));
-                      const status =
-                        c.status === "ended"
-                          ? t.stEnded
-                          : c.status === "paused"
-                            ? t.stPaused
-                            : c.status === "invited"
-                              ? t.stInvited
-                              : !last
-                                ? t.stEmpty
-                                : waiting(c)
-                                  ? t.stWaiting
-                                  : t.stAnswered;
-                      return (
-                        <button key={c.id} type="button" role="row" className={`cm-row${c.status === "ended" ? " is-ended" : ""}`} onClick={() => openClient(c.id)}>
-                          <span role="cell" className="cm-cell-name">
-                            <span className="cm-initials" aria-hidden="true">
-                              {initials(c.name)}
-                            </span>
-                            <span>
-                              <strong className="display-sm">{c.name}</strong>
-                              <em>{c.programme}</em>
-                            </span>
+              <div className={`cm-cols is-${screen}`}>
+                {/* ── Column 1: cards ── */}
+                <section className="cm-list" aria-label={screen === "space" ? t.history : t.clients}>
+                  {screen === "space" ? (
+                    <>
+                      {!q && (
+                        <button type="button" className={`cm-card is-welcome${entryId === "welcome" ? " is-current" : ""}`} onClick={() => (setEntryId("welcome"), showPane())}>
+                          <span className="cm-card-photo" aria-hidden="true">
+                            <Image src={PHOTO.welcome} alt="" width={2400} height={1050} unoptimized />
                           </span>
-                          <span role="cell" className="cm-cell-last">
-                            {last ? (
-                              <>
-                                <b>{fmt.short(last.date)}</b> {tx(last.text)}
-                              </>
-                            ) : (
-                              "–"
-                            )}
+                          <span className="cm-card-welcome">
+                            <span className="label">{t.fromAlina}</span>
+                            <strong className="display-sm">{t.welcomeLabel}</strong>
                           </span>
-                          <span role="cell">
-                            <i className={`cm-pill-status${waiting(c) && c.status === "active" ? " is-waiting" : ""}`}>{status}</i>
-                          </span>
-                          <span role="cell" className="cm-cell-access">
-                            {c.status === "ended" ? (
-                              t.deletionOn(fmt.short(addDays(c.end, deleteAfter)))
-                            ) : (
-                              <>
-                                {t.daysLeft(Math.max(0, left))}
-                                <span className="cm-meter" aria-hidden="true">
-                                  <span style={{ width: `${Math.min(100, Math.max(0, (1 - left / total) * 100))}%` }} />
-                                </span>
-                              </>
-                            )}
+                          <span className="cm-go">
+                            <Icon name="ne" size={15} />
                           </span>
                         </button>
-                      );
-                    })}
-                </div>
-              </section>
-            </main>
-          )}
-
-          {screen === "client" && active && (
-            <main key={`client-${active.id}`} className="cm-in">
-              <section className={`cm-client-head ${WRAP}`}>
-                <button type="button" className="textlink is-back" onClick={() => go("inbox")}>
-                  <Arrow className="cm-flip" />
-                  {t.back}
-                </button>
-                <div className="cm-client-title">
-                  <span className="cm-initials is-large" aria-hidden="true">
-                    {initials(active.name)}
-                  </span>
-                  <div>
-                    <p className="label cm-kicker">
-                      {active.programme} · {active.email}
-                    </p>
-                    <h1 className="display cm-h1">{active.name}</h1>
-                  </div>
-                </div>
-                {active.status === "ended" && <p className="cm-notice">{t.endedNote}</p>}
-                {active.status === "paused" && <p className="cm-notice">{t.pausedNote}</p>}
-              </section>
-              <section className={`cm-split ${WRAP}`}>
-                <div>
-                  {active.entries.length === 0 ? (
-                    <p className="copy copy-soft">{t.noEntries}</p>
+                      )}
+                      {myEntries.map((e) => (
+                        <button key={e.id} type="button" className={`cm-card${entryId === e.id ? " is-current" : ""}`} onClick={() => (setEntryId(e.id), showPane())}>
+                          <span className="cm-card-head">
+                            <span className="cm-date-chip">
+                              <Icon name="cal" size={14} />
+                              {e.date === DEMO_TODAY ? t.today : fmt.short(e.date)}
+                            </span>
+                            <span className="cm-go">
+                              <Icon name="ne" size={15} />
+                            </span>
+                          </span>
+                          <strong className="display-sm cm-card-title">{t.reflectionOf(fmt.mid(e.date))}</strong>
+                          <span className="cm-card-text">{tx(e.text)}</span>
+                          <span className={`cm-tag${e.reply ? " is-done" : " is-wait"}`}>{e.reply ? t.repliedShort : t.pendingShort}</span>
+                        </button>
+                      ))}
+                      {myEntries.length === 0 && <p className="cm-empty">{t.noResults}</p>}
+                    </>
                   ) : (
-                    <Thread
-                      entries={active.entries}
-                      fmt={fmt}
-                      t={t}
-                      tx={tx}
-                      side="alina"
-                      canReply={active.status !== "ended"}
-                      onReply={(entryId, text) => {
-                        patch(active.id, (c) => ({
-                          ...c,
-                          entries: c.entries.map((e) => (e.id === entryId ? { ...e, reply: { date: DEMO_TODAY, text } } : e)),
-                        }));
-                        setToast(t.replyToast);
-                      }}
-                    />
+                    <>
+                      {shownClients.map((c) => {
+                        const last = c.entries[0];
+                        return (
+                          <button
+                            key={c.id}
+                            type="button"
+                            className={`cm-card${mode === "thread" && clientId === c.id ? " is-current" : ""}${c.status === "ended" ? " is-ended" : ""}`}
+                            onClick={() => {
+                              setClientId(c.id);
+                              setMode("thread");
+                              setAskDelete(false);
+                              showPane();
+                            }}
+                          >
+                            <span className="cm-card-head">
+                              <span className="cm-who">
+                                <span className="cm-initials">{initials(c.name)}</span>
+                                <span>
+                                  {c.programme}
+                                  <br />
+                                  {c.status === "ended" ? t.stEnded : t.daysLeft(Math.max(0, daysBetween(DEMO_TODAY, c.end)))}
+                                </span>
+                              </span>
+                              <span className="cm-go">
+                                <Icon name="ne" size={15} />
+                              </span>
+                            </span>
+                            <strong className="display-sm cm-card-title">{c.name}</strong>
+                            <span className="cm-card-time">{last ? t.reflectionOf(fmt.mid(last.date)) : t.stEmpty}</span>
+                            {last && <span className="cm-card-text">{tx(last.text)}</span>}
+                            <span className="cm-card-foot">
+                              <span className={`cm-tag${waiting(c) && c.status === "active" ? " is-wait" : c.status === "ended" ? " is-off" : " is-done"}`}>{statusOf(c)}</span>
+                              {c.status !== "ended" && (
+                                <span className="cm-stripe" aria-hidden="true">
+                                  <span style={{ width: `${pct(c)}%` }} />
+                                </span>
+                              )}
+                            </span>
+                          </button>
+                        );
+                      })}
+                      {shownClients.length === 0 && <p className="cm-empty">{t.noResults}</p>}
+                    </>
                   )}
-                </div>
-                <ManagePanel
-                  key={active.id}
-                  client={active}
-                  t={t}
-                  fmt={fmt}
-                  deleteAfter={deleteAfter}
-                  onExtend={() => patch(active.id, (c) => ({ ...c, end: addDays(c.end < DEMO_TODAY ? DEMO_TODAY : c.end, 30), status: c.status === "ended" ? "active" : c.status }))}
-                  onPause={() => patch(active.id, (c) => ({ ...c, status: c.status === "paused" ? "active" : "paused" }))}
-                  onEnd={() => patch(active.id, (c) => ({ ...c, end: DEMO_TODAY, status: "ended" }))}
-                  onExport={() => setToast(t.exportToast)}
-                  onRemove={() => {
-                    setClients((list) => list.filter((c) => c.id !== active.id));
-                    setToast(t.removedToast);
-                    go("inbox");
-                  }}
-                />
-              </section>
-            </main>
-          )}
+                </section>
 
-          {screen === "new" && (
-            <main key="new" className={`cm-in cm-formpage ${WRAP}`}>
-              <div className="newsletter-band cm-formband">
-                <div>
-                  <p className="label cm-kicker">{t.studioKicker}</p>
-                  <h1 className="display cm-h2 is-italic">{t.newClient}</h1>
-                  <div className="rule-accent" aria-hidden="true" />
-                  <p className="copy copy-soft cm-lead">{t.newLead}</p>
-                  <p className="cm-lock">
-                    <Lock />
-                    {t.inviteNote}
-                  </p>
-                </div>
-                <form
-                  className="cm-uform"
-                  noValidate
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    const f = new FormData(e.currentTarget);
-                    const name = String(f.get("name") ?? "").trim();
-                    const email = String(f.get("email") ?? "").trim();
-                    if (!name || !email.includes("@")) return setToast(t.needName);
-                    setClients((list) => [
-                      ...list,
-                      {
-                        id: `c${Date.now()}`,
-                        name,
-                        email,
-                        programme: String(f.get("programme") ?? PROGRAMMES[0]),
-                        start: DEMO_TODAY,
-                        end: String(f.get("end") || addDays(DEMO_TODAY, 90)),
-                        status: "invited",
-                        entries: [],
-                      },
-                    ]);
-                    setToast(t.invitedToast);
-                    go("inbox");
-                  }}
-                >
-                  <label className="cm-ufield">
-                    <span className="label">{t.name}</span>
-                    <span className="field-wrap">
-                      <input className="field" name="name" type="text" autoComplete="off" />
-                    </span>
-                  </label>
-                  <label className="cm-ufield">
-                    <span className="label">{t.email}</span>
-                    <span className="field-wrap">
-                      <input className="field" name="email" type="email" autoComplete="off" />
-                    </span>
-                  </label>
-                  <div className="cm-ufield-row">
-                    <label className="cm-ufield">
-                      <span className="label">{t.programme}</span>
-                      <span className="field-wrap">
-                        <select className="field" name="programme" defaultValue={PROGRAMMES[1]}>
-                          {PROGRAMMES.map((p) => (
-                            <option key={p}>{p}</option>
+                {/* ── Column 2: reading pane ── */}
+                <section ref={pane} className="cm-pane" aria-live="polite">
+                  {screen === "space" && (
+                    <>
+                      <div className="cm-pane-head">
+                        <span className="cm-chip">
+                          <Icon name="lock" size={14} />
+                          {t.onlyYou}
+                        </span>
+                        <span className="cm-pane-date">{entryId === "welcome" || !entry ? fmt.long(me.start) : fmt.long(entry.date)}</span>
+                      </div>
+                      <div className="cm-person">
+                        <span className="cm-portrait">
+                          <Image src={PHOTO.alina} alt="Alina Rogall" width={320} height={400} unoptimized />
+                        </span>
+                        <strong className="display-sm">Alina Rogall</strong>
+                        <span>{t.role}</span>
+                      </div>
+                      <div className="cm-pills">
+                        <button type="button" className="cm-pill" onClick={focusCompose}>
+                          <Icon name="plus" size={15} />
+                          {t.newReflection}
+                        </button>
+                        <button type="button" className="cm-pill" onClick={() => document.getElementById("cm-guide")?.scrollIntoView({ behavior: "smooth", block: "nearest" })}>
+                          <Icon name="book" size={15} />
+                          {t.guidelines}
+                        </button>
+                        <button type="button" className="cm-pill" onClick={() => setToast(t.exportToast)}>
+                          <Icon name="download" size={15} />
+                          PDF
+                        </button>
+                      </div>
+
+                      <div className="cm-body">
+                        {entryId === "welcome" || !entry ? (
+                          <div className="cm-reply">
+                            <p className="label">{t.welcomeLabel}</p>
+                            <p className="cm-letter">{tx(welcome)}</p>
+                            <p className="cm-sign">Alina</p>
+                          </div>
+                        ) : (
+                          <>
+                            <p className="label">{t.you}</p>
+                            <p className="cm-text">{tx(entry.text)}</p>
+                            {entry.reply ? (
+                              <div className="cm-reply">
+                                <p className="label">
+                                  {t.replyFrom} · {fmt.long(entry.reply.date)}
+                                </p>
+                                <p className="cm-letter">{tx(entry.reply.text)}</p>
+                                <p className="cm-sign">Alina</p>
+                              </div>
+                            ) : (
+                              <p className="cm-pending">
+                                <Icon name="clock" size={16} />
+                                {t.waitingClient}
+                              </p>
+                            )}
+                          </>
+                        )}
+                      </div>
+
+                      <Composer
+                        id="cm-compose"
+                        placeholder={t.writeHere}
+                        sendLabel={t.send}
+                        note={t.composeLabel}
+                        onSend={(text) => {
+                          const id = `n${me.entries.length + 1}`;
+                          patch(me.id, (c) => ({ ...c, entries: [{ id, date: DEMO_TODAY, text }, ...c.entries] }));
+                          setEntryId(id);
+                          setToast(t.sentToast);
+                        }}
+                      />
+                    </>
+                  )}
+
+                  {screen === "studio" && mode === "thread" && active && (
+                    <>
+                      <div className="cm-pane-head">
+                        <span className={`cm-tag${waiting(active) && active.status === "active" ? " is-wait" : active.status === "ended" ? " is-off" : " is-done"}`}>{statusOf(active)}</span>
+                        <span className="cm-pane-date">{active.email}</span>
+                      </div>
+                      <div className="cm-person">
+                        <span className="cm-initials is-large">{initials(active.name)}</span>
+                        <strong className="display-sm">{active.name}</strong>
+                        <span>{active.programme}</span>
+                      </div>
+                      <div className="cm-pills">
+                        <button type="button" className="cm-pill" onClick={() => patch(active.id, (c) => ({ ...c, end: addDays(c.end < DEMO_TODAY ? DEMO_TODAY : c.end, 30), status: c.status === "ended" ? "active" : c.status }))}>
+                          <Icon name="cal" size={15} />
+                          {t.extendShort}
+                        </button>
+                        {active.status !== "ended" && (
+                          <button type="button" className="cm-pill" onClick={() => patch(active.id, (c) => ({ ...c, status: c.status === "paused" ? "active" : "paused" }))}>
+                            <Icon name={active.status === "paused" ? "play" : "pause"} size={15} />
+                            {active.status === "paused" ? t.resume : t.pause}
+                          </button>
+                        )}
+                        {active.status !== "ended" && (
+                          <button type="button" className="cm-pill is-icon" title={t.endNow} aria-label={t.endNow} onClick={() => patch(active.id, (c) => ({ ...c, end: DEMO_TODAY, status: "ended" }))}>
+                            <Icon name="stop" size={15} />
+                          </button>
+                        )}
+                        <button type="button" className="cm-pill is-icon" title={t.exportClient} aria-label={t.exportClient} onClick={() => setToast(t.exportToast)}>
+                          <Icon name="download" size={15} />
+                        </button>
+                        <button type="button" className="cm-pill is-icon" title={t.remove} aria-label={t.remove} onClick={() => setAskDelete(true)}>
+                          <Icon name="trash" size={15} />
+                        </button>
+                      </div>
+                      {askDelete && (
+                        <div className="cm-confirm">
+                          <span>{t.removeAsk}</span>
+                          <button
+                            type="button"
+                            className="cm-primary is-burgundy"
+                            onClick={() => {
+                              const rest = clients.filter((c) => c.id !== active.id);
+                              setClients(rest);
+                              setClientId(rest[0]?.id ?? "");
+                              setAskDelete(false);
+                              setToast(t.removedToast);
+                            }}
+                          >
+                            {t.removeYes}
+                          </button>
+                          <button type="button" className="cm-pill" onClick={() => setAskDelete(false)}>
+                            {t.cancel}
+                          </button>
+                        </div>
+                      )}
+                      {active.status === "ended" && <p className="cm-notice">{t.endedNote}</p>}
+                      {active.status === "paused" && <p className="cm-notice">{t.pausedNote}</p>}
+
+                      <div className="cm-body">
+                        {active.entries.length === 0 && <p className="cm-empty">{t.noEntries}</p>}
+                        {active.entries.map((e: Entry) => (
+                          <article key={e.id} className="cm-entry">
+                            <p className="label">
+                              {fmt.long(e.date)}
+                              {!e.reply && <span className="cm-dot">{t.open}</span>}
+                            </p>
+                            <p className="cm-text">{tx(e.text)}</p>
+                            {e.reply && (
+                              <div className="cm-reply">
+                                <p className="label">
+                                  {t.replyLabel} · {fmt.long(e.reply.date)}
+                                </p>
+                                <p className="cm-letter">{tx(e.reply.text)}</p>
+                                <p className="cm-sign">Alina</p>
+                              </div>
+                            )}
+                          </article>
+                        ))}
+                      </div>
+
+                      {active.status !== "ended" &&
+                        (openEntry ? (
+                          <Composer
+                            id="cm-compose"
+                            placeholder={t.replyPlaceholder}
+                            sendLabel={t.sendReply}
+                            note={t.replyTo(fmt.mid(openEntry.date))}
+                            onSend={(text) => {
+                              patch(active.id, (c) => ({ ...c, entries: c.entries.map((e) => (e.id === openEntry.id ? { ...e, reply: { date: DEMO_TODAY, text } } : e)) }));
+                              setToast(t.replyToast);
+                            }}
+                          />
+                        ) : (
+                          active.entries.length > 0 && <p className="cm-allgood">{t.allAnsweredShort}</p>
+                        ))}
+                    </>
+                  )}
+
+                  {screen === "studio" && mode === "new" && (
+                    <div className="cm-formpane">
+                      <p className="label">Studio</p>
+                      <h2 className="display cm-pane-title">{t.newClient}</h2>
+                      <p className="cm-quiet">{t.newLead}</p>
+                      <form
+                        className="cm-form"
+                        noValidate
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          const f = new FormData(e.currentTarget);
+                          const name = String(f.get("name") ?? "").trim();
+                          const email = String(f.get("email") ?? "").trim();
+                          if (!name || !email.includes("@")) return setToast(t.needName);
+                          const id = `c${Date.now()}`;
+                          setClients((list) => [
+                            ...list,
+                            { id, name, email, programme: String(f.get("programme") ?? PROGRAMMES[0]), start: DEMO_TODAY, end: String(f.get("end") || addDays(DEMO_TODAY, 90)), status: "invited", entries: [] },
+                          ]);
+                          setClientId(id);
+                          setMode("thread");
+                          setToast(t.invitedToast);
+                        }}
+                      >
+                        <label className="cm-field">
+                          <span>{t.name}</span>
+                          <input name="name" type="text" autoComplete="off" />
+                        </label>
+                        <label className="cm-field">
+                          <span>{t.email}</span>
+                          <input name="email" type="email" autoComplete="off" />
+                        </label>
+                        <div className="cm-field-row">
+                          <label className="cm-field">
+                            <span>{t.programme}</span>
+                            <select name="programme" defaultValue={PROGRAMMES[1]}>
+                              {PROGRAMMES.map((p) => (
+                                <option key={p}>{p}</option>
+                              ))}
+                            </select>
+                          </label>
+                          <label className="cm-field">
+                            <span>
+                              {t.access}: {t.end}
+                            </span>
+                            <input name="end" type="date" defaultValue={addDays(DEMO_TODAY, 90)} min={DEMO_TODAY} />
+                          </label>
+                        </div>
+                        <p className="cm-quiet cm-lockline">
+                          <Icon name="lock" size={15} />
+                          {t.inviteNote}
+                        </p>
+                        <button type="submit" className="cm-primary">
+                          {t.invite}
+                          <Icon name="ne" size={16} />
+                        </button>
+                      </form>
+                    </div>
+                  )}
+
+                  {screen === "studio" && mode === "settings" && (
+                    <div className="cm-formpane">
+                      <p className="label">Studio</p>
+                      <h2 className="display cm-pane-title">{t.settings}</h2>
+                      <p className="cm-quiet">{t.settingsLead}</p>
+                      <form
+                        className="cm-form"
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          const f = new FormData(e.currentTarget);
+                          setWelcome(String(f.get("welcome") ?? ""));
+                          setGuidelines(
+                            String(f.get("guidelines") ?? "")
+                              .split("\n")
+                              .map((s) => s.trim())
+                              .filter(Boolean),
+                          );
+                          setDeleteAfter(Math.max(1, Number(f.get("days")) || DEFAULTS.deleteAfterDays));
+                          setToast(t.savedToast);
+                        }}
+                      >
+                        <label className="cm-field">
+                          <span>{t.setWelcome}</span>
+                          <textarea name="welcome" rows={5} defaultValue={tx(welcome)} key={`w-${lang}`} />
+                        </label>
+                        <label className="cm-field">
+                          <span>{t.setGuidelines}</span>
+                          <textarea name="guidelines" rows={7} defaultValue={guideList.join("\n")} key={`g-${lang}`} />
+                        </label>
+                        <div className="cm-field-row">
+                          <label className="cm-field">
+                            <span>
+                              {t.setDelete} ({t.days})
+                            </span>
+                            <input name="days" type="number" min={1} max={365} defaultValue={deleteAfter} />
+                          </label>
+                          <label className="cm-switchrow">
+                            <input type="checkbox" className="cm-switch" defaultChecked />
+                            <span>{t.setNotify}</span>
+                          </label>
+                        </div>
+                        <p className="cm-quiet">{t.setDeleteNote}</p>
+                        <button type="submit" className="cm-primary">
+                          {t.save}
+                          <Icon name="ne" size={16} />
+                        </button>
+                      </form>
+                    </div>
+                  )}
+                </section>
+
+                {/* ── Column 3: widgets ── */}
+                <aside className="cm-side">
+                  {screen === "space" ? (
+                    <>
+                      <section className="cm-widget">
+                        <h2 className="cm-widget-title">
+                          <Icon name="clock" />
+                          {t.yourAccess}
+                        </h2>
+                        <div className="cm-tiles">
+                          <div className="cm-tile">
+                            <span className="cm-tile-top">{t.until(fmt.short(me.end))}</span>
+                            <strong className="cm-num">{meLeft}</strong>
+                            <span>{t.daysRemaining}</span>
+                          </div>
+                          <div className="cm-tile">
+                            <span className="cm-tile-top">{t.since(fmt.short(me.start))}</span>
+                            <strong className="cm-num is-word">{me.programme}</strong>
+                            <span>{t.programme}</span>
+                          </div>
+                        </div>
+                        <span className="cm-stripe is-wide" aria-hidden="true">
+                          <span style={{ width: `${pct(me)}%` }} />
+                        </span>
+                      </section>
+
+                      <section className="cm-widget" id="cm-guide">
+                        <h2 className="cm-widget-title">
+                          <Icon name="book" />
+                          {t.guidelines}
+                        </h2>
+                        <ul className="cm-rows">
+                          {guideList.map((g) => (
+                            <li key={g}>{g}</li>
                           ))}
-                        </select>
-                      </span>
-                    </label>
-                    <label className="cm-ufield">
-                      <span className="label">
-                        {t.access}: {t.end}
-                      </span>
-                      <span className="field-wrap">
-                        <input className="field" name="end" type="date" defaultValue={addDays(DEMO_TODAY, 90)} min={DEMO_TODAY} />
-                      </span>
-                    </label>
-                  </div>
-                  <button type="submit" className="btn btn-burgundy">
-                    {t.invite}
-                    <Arrow />
-                  </button>
-                </form>
-              </div>
-            </main>
-          )}
+                        </ul>
+                      </section>
 
-          {screen === "settings" && (
-            <main key="settings" className={`cm-in cm-formpage ${WRAP}`}>
-              <div className="newsletter-band cm-formband">
-                <div>
-                  <p className="label cm-kicker">{t.studioKicker}</p>
-                  <h1 className="display cm-h2 is-italic">{t.settings}</h1>
-                  <div className="rule-accent" aria-hidden="true" />
-                  <p className="copy copy-soft cm-lead">{t.settingsLead}</p>
-                </div>
-                <form
-                  className="cm-uform"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    const f = new FormData(e.currentTarget);
-                    setWelcome(String(f.get("welcome") ?? ""));
-                    setGuidelines(
-                      String(f.get("guidelines") ?? "")
-                        .split("\n")
-                        .map((s) => s.trim())
-                        .filter(Boolean),
-                    );
-                    setDeleteAfter(Math.max(1, Number(f.get("days")) || DEFAULTS.deleteAfterDays));
-                    setToast(t.savedToast);
-                  }}
-                >
-                  <label className="cm-ufield">
-                    <span className="label">{t.setWelcome}</span>
-                    <textarea className="cm-area" name="welcome" rows={5} defaultValue={tx(welcome)} key={`w-${lang}`} />
-                  </label>
-                  <label className="cm-ufield">
-                    <span className="label">{t.setGuidelines}</span>
-                    <textarea className="cm-area" name="guidelines" rows={7} defaultValue={guideList.join("\n")} key={`g-${lang}`} />
-                  </label>
-                  <label className="cm-ufield">
-                    <span className="label">{t.setDelete}</span>
-                    <span className="cm-inline">
-                      <span className="field-wrap">
-                        <input className="field" name="days" type="number" min={1} max={365} defaultValue={deleteAfter} />
-                      </span>
-                      {t.days}
-                    </span>
-                    <span className="cm-quiet cm-faint">{t.setDeleteNote}</span>
-                  </label>
-                  <label className="cm-check">
-                    <input type="checkbox" className="consent-box" defaultChecked /> <span>{t.setNotify}</span>
-                  </label>
-                  <button type="submit" className="btn btn-burgundy">
-                    {t.save}
-                    <Arrow />
-                  </button>
-                </form>
-              </div>
-            </main>
-          )}
+                      <section className="cm-widget is-dark">
+                        <h2 className="cm-widget-title">
+                          <Icon name="download" />
+                          {t.ownTitle}
+                        </h2>
+                        <p>{t.ownLead}</p>
+                        <button type="button" className="cm-primary is-light" onClick={() => setToast(t.exportToast)}>
+                          {t.download}
+                          <Icon name="ne" size={16} />
+                        </button>
+                      </section>
+                    </>
+                  ) : (
+                    <>
+                      <section className="cm-widget">
+                        <h2 className="cm-widget-title">
+                          <Icon name="mirror" />
+                          {t.overview}
+                        </h2>
+                        <div className="cm-tiles">
+                          <div className="cm-tile">
+                            <span className="cm-tile-top">{t.today}</span>
+                            <strong className="cm-num">{waitingList.length}</strong>
+                            <span>{t.statWaiting}</span>
+                          </div>
+                          <div className="cm-tile">
+                            <span className="cm-tile-top">{fmt.short(DEMO_TODAY)}</span>
+                            <strong className="cm-num">{activeClients.length}</strong>
+                            <span>{t.statActive}</span>
+                          </div>
+                        </div>
+                      </section>
 
-          <footer className="cm-foot">
-            <Image src="/logo/monogram-original@2x.png" alt="" width={400} height={400} unoptimized />
-            <p className="label">{t.footer}</p>
-          </footer>
-        </>
-      )}
+                      {mode === "thread" && active && (
+                        <section className="cm-widget">
+                          <h2 className="cm-widget-title">
+                            <Icon name="cal" />
+                            {t.access}
+                            <span className="cm-widget-aside">{active.name.split(" ")[0]}</span>
+                          </h2>
+                          <dl className="cm-dl">
+                            <div>
+                              <dt>{t.start}</dt>
+                              <dd>{fmt.long(active.start)}</dd>
+                            </div>
+                            <div>
+                              <dt>{t.end}</dt>
+                              <dd>{fmt.long(active.end)}</dd>
+                            </div>
+                            <div>
+                              <dt>{active.status === "ended" ? t.plannedDeletion : t.colAccess}</dt>
+                              <dd>{active.status === "ended" ? fmt.long(addDays(active.end, deleteAfter)) : t.daysLeft(activeLeft)}</dd>
+                            </div>
+                          </dl>
+                          {active.status !== "ended" && (
+                            <>
+                              <span className="cm-stripe is-wide" aria-hidden="true">
+                                <span style={{ width: `${pct(active)}%` }} />
+                              </span>
+                              <label className="cm-switchrow">
+                                <input type="checkbox" className="cm-switch" checked={active.status === "paused"} onChange={() => patch(active.id, (c) => ({ ...c, status: c.status === "paused" ? "active" : "paused" }))} />
+                                <span>{t.paused}</span>
+                              </label>
+                            </>
+                          )}
+                        </section>
+                      )}
+
+                      <section className="cm-widget">
+                        <h2 className="cm-widget-title">
+                          <Icon name="clock" />
+                          {t.endingSoonTitle}
+                        </h2>
+                        <ul className="cm-rows is-split">
+                          {endingSoon.map((c) => (
+                            <li key={c.id}>
+                              <span>
+                                <b>{c.name}</b>
+                                {fmt.long(c.end)}
+                              </span>
+                              <span className="cm-tag is-wait">{t.daysLeft(Math.max(0, daysBetween(DEMO_TODAY, c.end)))}</span>
+                            </li>
+                          ))}
+                          {ended.map((c) => (
+                            <li key={c.id}>
+                              <span>
+                                <b>{c.name}</b>
+                                {t.deletionOn(fmt.short(addDays(c.end, deleteAfter)))}
+                              </span>
+                              <span className="cm-tag is-off">{t.stEnded}</span>
+                            </li>
+                          ))}
+                          {endingSoon.length + ended.length === 0 && <li className="is-plain">{t.nobody}</li>}
+                        </ul>
+                      </section>
+                    </>
+                  )}
+                </aside>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
 
       <div className="cm-toast" role="status" aria-live="polite">
         {toast && <span>{toast}</span>}
@@ -673,51 +841,20 @@ export default function ClarityDemo() {
   );
 }
 
-function Lock() {
+function RailBtn({ icon, label, current = false, onClick }: { icon: keyof typeof ICONS; label: string; current?: boolean; onClick: () => void }) {
   return (
-    <svg width="14" height="16" viewBox="0 0 14 16" fill="none" aria-hidden="true">
-      <rect x="1.5" y="7" width="11" height="8" stroke="currentColor" />
-      <path d="M4 7V4.5a3 3 0 0 1 6 0V7" stroke="currentColor" />
-    </svg>
+    <button type="button" className="cm-rail-btn" aria-label={label} title={label} aria-current={current ? "page" : undefined} onClick={onClick}>
+      <Icon name={icon} />
+    </button>
   );
 }
 
-function Access({ client, t, fmt }: { client: Client; t: T; fmt: Fmt }) {
-  const left = Math.max(0, daysBetween(DEMO_TODAY, client.end));
-  const total = Math.max(1, daysBetween(client.start, client.end));
-  return (
-    <div className="cm-access">
-      <div className="cm-access-row">
-        <span>{t.accessUntil(fmt.long(client.end))}</span>
-        <span className="label">{t.daysOf(left)}</span>
-      </div>
-      <span className="cm-meter" aria-hidden="true">
-        <span style={{ width: `${Math.min(100, Math.max(0, (1 - left / total) * 100))}%` }} />
-      </span>
-    </div>
-  );
-}
-
-function Composer({
-  label,
-  placeholder,
-  button,
-  rows,
-  dateLine,
-  onSend,
-}: {
-  label: string;
-  placeholder: string;
-  button: string;
-  rows: number;
-  dateLine?: string;
-  onSend: (text: string) => void;
-}) {
+function Composer({ id, placeholder, sendLabel, note, onSend }: { id: string; placeholder: string; sendLabel: string; note: string; onSend: (text: string) => void }) {
   const [text, setText] = useState("");
   const area = useRef<HTMLTextAreaElement>(null);
   return (
     <form
-      className="cm-sheet"
+      className="cm-compose"
       onSubmit={(e) => {
         e.preventDefault();
         const v = text.trim();
@@ -726,174 +863,13 @@ function Composer({
         setText("");
       }}
     >
-      <div className="cm-sheet-head">
-        <span className="label">{label}</span>
-        {dateLine && <span className="cm-sheet-date">{dateLine}</span>}
-      </div>
-      <textarea ref={area} className="cm-paper" rows={rows} value={text} placeholder={placeholder} aria-label={label} onChange={(e) => setText(e.target.value)} />
-      <div className="cm-sheet-foot">
-        <button type="submit" className="btn btn-burgundy">
-          {button}
-          <Arrow />
+      <textarea ref={area} id={id} rows={2} value={text} placeholder={placeholder} aria-label={note} onChange={(e) => setText(e.target.value)} />
+      <div className="cm-compose-foot">
+        <span className="cm-compose-note">{note}</span>
+        <button type="submit" className="cm-send" aria-label={sendLabel} title={sendLabel}>
+          <Icon name="up" />
         </button>
       </div>
     </form>
-  );
-}
-
-function Thread({
-  entries,
-  fmt,
-  t,
-  tx,
-  side,
-  canReply = false,
-  onReply,
-}: {
-  entries: Entry[];
-  fmt: Fmt;
-  t: T;
-  tx: (v: Bi) => string;
-  side: "client" | "alina";
-  canReply?: boolean;
-  onReply?: (entryId: string, text: string) => void;
-}) {
-  return (
-    <ol className="cm-thread">
-      {entries.map((e) => (
-        <li key={e.id} className="cm-entry">
-          <div className="cm-entry-date">
-            <span className="numeral">{fmt.day(e.date)}</span>
-            <span className="label">{fmt.month(e.date)}</span>
-          </div>
-          <div className="cm-entry-body">
-            <p className="label cm-entry-who">{side === "client" ? t.you : t.colClient}</p>
-            <p className="cm-text">{tx(e.text)}</p>
-            {e.reply ? (
-              <div className="cm-reply">
-                <div className="cm-reply-head">
-                  <span className="cm-avatar">
-                    <Image src={PHOTO.letter} alt="" width={160} height={200} unoptimized />
-                  </span>
-                  <span>
-                    <strong className="display-sm">Alina Rogall</strong>
-                    <span className="label">{fmt.long(e.reply.date)}</span>
-                  </span>
-                </div>
-                <p className="cm-letter">{tx(e.reply.text)}</p>
-                <p className="script cm-sign">Alina</p>
-              </div>
-            ) : side === "client" ? (
-              <p className="cm-pending">
-                <span aria-hidden="true" />
-                {t.waitingClient}
-              </p>
-            ) : canReply && onReply ? (
-              <div className="cm-reply is-open">
-                <Composer label={t.replyLabel} placeholder={t.replyPlaceholder} button={t.sendReply} rows={5} onSend={(text) => onReply(e.id, text)} />
-              </div>
-            ) : null}
-          </div>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-function ManagePanel({
-  client,
-  t,
-  fmt,
-  deleteAfter,
-  onExtend,
-  onPause,
-  onEnd,
-  onExport,
-  onRemove,
-}: {
-  client: Client;
-  t: T;
-  fmt: Fmt;
-  deleteAfter: number;
-  onExtend: () => void;
-  onPause: () => void;
-  onEnd: () => void;
-  onExport: () => void;
-  onRemove: () => void;
-}) {
-  const [ask, setAsk] = useState(false);
-  const left = Math.max(0, daysBetween(DEMO_TODAY, client.end));
-  const total = Math.max(1, daysBetween(client.start, client.end));
-  return (
-    <aside className="cm-panel" aria-label={t.access}>
-      <div className="rule-accent" aria-hidden="true" />
-      <h2 className="display-sm cm-panel-title">{t.access}</h2>
-      {client.status !== "ended" && (
-        <>
-          <p className="cm-panel-days">
-            <span className="numeral">{left}</span>
-            <span className="label">{t.days}</span>
-          </p>
-          <span className="cm-meter" aria-hidden="true">
-            <span style={{ width: `${Math.min(100, Math.max(0, (1 - left / total) * 100))}%` }} />
-          </span>
-        </>
-      )}
-      <dl className="cm-dl">
-        <div>
-          <dt>{t.start}</dt>
-          <dd>{fmt.long(client.start)}</dd>
-        </div>
-        <div>
-          <dt>{t.end}</dt>
-          <dd>{fmt.long(client.end)}</dd>
-        </div>
-        <div>
-          <dt>{t.colStatus}</dt>
-          <dd>{client.status === "ended" ? t.deletionOn(fmt.long(addDays(client.end, deleteAfter))) : client.status === "paused" ? t.stPaused : t.daysLeft(left)}</dd>
-        </div>
-      </dl>
-      <div className="cm-actions">
-        <button type="button" className="cm-act" onClick={onExtend}>
-          {t.extend}
-          <Arrow />
-        </button>
-        {client.status !== "ended" && (
-          <button type="button" className="cm-act" onClick={onPause}>
-            {client.status === "paused" ? t.resume : t.pause}
-            <Arrow />
-          </button>
-        )}
-        {client.status !== "ended" && (
-          <button type="button" className="cm-act" onClick={onEnd}>
-            {t.endNow}
-            <Arrow />
-          </button>
-        )}
-        <button type="button" className="cm-act" onClick={onExport}>
-          {t.exportClient}
-          <Arrow />
-        </button>
-      </div>
-      <div className="cm-danger">
-        {ask ? (
-          <>
-            <p>{t.removeAsk}</p>
-            <div className="cm-danger-row">
-              <button type="button" className="cm-x is-danger" onClick={onRemove}>
-                {t.removeYes}
-              </button>
-              <button type="button" className="cm-x" onClick={() => setAsk(false)}>
-                {t.cancel}
-              </button>
-            </div>
-          </>
-        ) : (
-          <button type="button" className="cm-x is-danger" onClick={() => setAsk(true)}>
-            {t.remove}
-          </button>
-        )}
-      </div>
-    </aside>
   );
 }
