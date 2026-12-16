@@ -180,7 +180,6 @@ export default function AboutEn() {
             {/* 2026 */}
             <section data-scene data-photo="2" data-year="2" className="ab2-part is-year">
               <p className="ab2-year">2026</p>
-              <StagePhoto i={2} />
               <div className="about-body">
               <p>
                 In January 2026 I lost my grandma. <B>My childhood and my past caught up with me.</B>
@@ -225,6 +224,8 @@ export default function AboutEn() {
               </div>
             </section>
             <section data-scene data-photo="2" data-year="2" className="ab2-part">
+              {/* Phones and tablets: the 2026 photo sits right above this paragraph (client, 16 Dec) */}
+              <StagePhoto i={2} />
               <div className="about-body">
               <p>
                 In July of that same year, when I was building my business, I also <B>lost</B> my <B>father.</B>
