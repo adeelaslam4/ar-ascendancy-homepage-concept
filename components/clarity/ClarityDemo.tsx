@@ -11,7 +11,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { DEFAULTS, DEMO_TODAY, PROGRAMMES, SEED, STR, type Bi, type Client, type Entry, type Lang } from "@/lib/clarity-demo";
+import { DEFAULTS, DEMO_TODAY, PROGRAMMES, SEED, STR, isOpen, lastDate, type Bi, type Client, type Entry, type Lang } from "@/lib/clarity-demo";
 
 type Screen = "login" | "space" | "studio";
 type StudioMode = "thread" | "new" | "settings";
@@ -41,7 +41,9 @@ const pct = (c: Client) => {
   const total = Math.max(1, daysBetween(c.start, c.end));
   return Math.min(100, Math.max(0, (1 - left / total) * 100));
 };
-const waiting = (c: Client) => c.status !== "ended" && c.entries.some((e) => !e.reply);
+const waiting = (c: Client) => c.status !== "ended" && c.entries.some(isOpen);
+/* The thread that moved last: shown on the client's card in Alina's view */
+const latest = (c: Client): Entry | undefined => [...c.entries].sort((x, y) => lastDate(y).localeCompare(lastDate(x)))[0];
 
 function makeFmt(lang: Lang) {
   const loc = lang === "de" ? "de-DE" : "en-GB";
@@ -129,7 +131,7 @@ export default function ClarityDemo() {
   const [lang, setLang] = useState<Lang>("de");
   const [screen, setScreen] = useState<Screen>("login");
   const [clients, setClients] = useState<Client[]>(SEED);
-  const [entryId, setEntryId] = useState<string>("h3");
+  const [entryId, setEntryId] = useState<string>("h8");
   const [clientId, setClientId] = useState("helena");
   const [mode, setMode] = useState<StudioMode>("thread");
   const [query, setQuery] = useState("");
@@ -167,6 +169,17 @@ export default function ClarityDemo() {
   };
   const patch = (id: string, fn: (c: Client) => Client) => setClients((list) => list.map((c) => (c.id === id ? fn(c) : c)));
   const focusCompose = () => document.getElementById("cm-compose")?.focus();
+  /* After sending, bring the new lines into view (the pane scrolls on desktop, the page on phones) */
+  const reveal = (sel: string) =>
+    window.setTimeout(() => {
+      const el = pane.current?.querySelector(sel);
+      el?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 120);
+  const startNew = () => {
+    setEntryId("new");
+    showPane();
+    window.setTimeout(focusCompose, 60);
+  };
   const toWidget = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
   const activeClients = clients.filter((c) => c.status === "active" || c.status === "paused");
@@ -175,15 +188,16 @@ export default function ClarityDemo() {
   const ended = clients.filter((c) => c.status === "ended");
 
   /* ── Client view ─────────────────────────────────────────────────────────── */
-  const myEntries = me ? me.entries.filter((e) => !q || tx(e.text).toLowerCase().includes(q) || (e.reply && tx(e.reply.text).toLowerCase().includes(q))) : [];
+  const myEntries = me ? me.entries.filter((e) => !q || e.msgs.some((m) => tx(m.text).toLowerCase().includes(q))) : [];
   const entry = me?.entries.find((e) => e.id === entryId);
+  const special = entryId === "welcome" || entryId === "new" || !entry;
   const meLeft = me ? Math.max(0, daysBetween(DEMO_TODAY, me.end)) : 0;
 
   /* ── Alina's view ────────────────────────────────────────────────────────── */
   const shownClients = [...clients]
     .filter((c) => !q || c.name.toLowerCase().includes(q) || c.programme.toLowerCase().includes(q))
     .sort((a, b) => Number(waiting(b)) - Number(waiting(a)) || Number(a.status === "ended") - Number(b.status === "ended"));
-  const openEntry = active ? [...active.entries].reverse().find((e) => !e.reply) : undefined;
+  const openEntry = active ? [...active.entries].reverse().find(isOpen) : undefined;
   const activeLeft = active ? Math.max(0, daysBetween(DEMO_TODAY, active.end)) : 0;
   const statusOf = (c: Client) =>
     c.status === "ended" ? t.stEnded : c.status === "paused" ? t.stPaused : c.status === "invited" ? t.stInvited : !c.entries.length ? t.stEmpty : waiting(c) ? t.stWaiting : t.stAnswered;
@@ -308,7 +322,7 @@ export default function ClarityDemo() {
                     <span className="label">{screen === "space" ? me.programme : "Studio"}</span>
                   </p>
                   {screen === "space" ? (
-                    <button type="button" className="cm-primary" onClick={focusCompose}>
+                    <button type="button" className="cm-primary" onClick={startNew}>
                       <Icon name="plus" size={16} />
                       {t.newReflection}
                     </button>
@@ -351,8 +365,11 @@ export default function ClarityDemo() {
                               <Icon name="ne" size={15} />
                             </span>
                           </span>
-                          <strong className="display-sm cm-card-title is-excerpt">{tx(e.text)}</strong>
-                          <span className={`cm-tag${e.reply ? " is-done" : " is-wait"}`}>{e.reply ? t.repliedShort : t.pendingShort}</span>
+                          <strong className="display-sm cm-card-title is-excerpt">{tx(e.msgs[0].text)}</strong>
+                          <span className="cm-card-foot">
+                            <span className={`cm-tag${isOpen(e) ? " is-wait" : " is-done"}`}>{isOpen(e) ? t.pendingShort : t.repliedShort}</span>
+                            <span className="cm-count">{t.msgCount(e.msgs.length)}</span>
+                          </span>
                         </button>
                       ))}
                       {myEntries.length === 0 && <p className="cm-empty">{t.noResults}</p>}
@@ -360,7 +377,8 @@ export default function ClarityDemo() {
                   ) : (
                     <>
                       {shownClients.map((c) => {
-                        const last = c.entries[0];
+                        const last = latest(c);
+                        const lastOwn = last ? [...last.msgs].reverse().find((m) => m.from === "c") : undefined;
                         return (
                           <button
                             key={c.id}
@@ -384,7 +402,7 @@ export default function ClarityDemo() {
                             </span>
                             <strong className="display-sm cm-card-title">{c.name}</strong>
                             <span className="cm-card-time">{last ? t.reflectionOf(fmt.mid(last.date)) : t.stEmpty}</span>
-                            {last && <span className="cm-card-text">{tx(last.text)}</span>}
+                            {lastOwn && <span className="cm-card-text">{tx(lastOwn.text)}</span>}
                             <span className="cm-card-foot">
                               <span className={`cm-tag${waiting(c) && c.status === "active" ? " is-wait" : c.status === "ended" ? " is-off" : " is-done"}`}>{statusOf(c)}</span>
                               {c.status !== "ended" && (
@@ -406,12 +424,12 @@ export default function ClarityDemo() {
                   {screen === "space" && (
                     <>
                       <div className="cm-pane-head">
-                        {entryId === "welcome" || !entry ? (
-                          <span className="cm-tag is-off">{t.fromAlina}</span>
+                        {special ? (
+                          <span className="cm-tag is-off">{entryId === "new" ? t.newReflection : t.fromAlina}</span>
                         ) : (
-                          <span className={`cm-tag${entry.reply ? " is-done" : " is-wait"}`}>{entry.reply ? t.repliedShort : t.pendingShort}</span>
+                          <span className={`cm-tag${isOpen(entry) ? " is-wait" : " is-done"}`}>{isOpen(entry) ? t.pendingShort : t.repliedShort}</span>
                         )}
-                        <span className="cm-pane-date">{entryId === "welcome" || !entry ? fmt.long(me.start) : fmt.long(entry.date)}</span>
+                        <span className="cm-pane-date">{entryId === "new" ? fmt.long(DEMO_TODAY) : special ? fmt.long(me.start) : fmt.long(entry.date)}</span>
                       </div>
                       <div className="cm-person is-ruled">
                         <span className="cm-portrait">
@@ -421,8 +439,13 @@ export default function ClarityDemo() {
                         <span>{t.role}</span>
                       </div>
 
-                      <div className="cm-body">
-                        {entryId === "welcome" || !entry ? (
+                      <div className="cm-body" key={entryId}>
+                        {entryId === "new" ? (
+                          <div className="cm-blank">
+                            <p className="display cm-blank-title">{t.writeTitle}</p>
+                            <p className="cm-quiet">{t.writeLead}</p>
+                          </div>
+                        ) : special ? (
                           <div className="cm-reply">
                             <p className="label">{t.welcomeLabel}</p>
                             <p className="cm-letter">{tx(welcome)}</p>
@@ -430,17 +453,23 @@ export default function ClarityDemo() {
                           </div>
                         ) : (
                           <>
-                            <p className="label">{t.you}</p>
-                            <p className="cm-text">{tx(entry.text)}</p>
-                            {entry.reply ? (
-                              <div className="cm-reply">
-                                <p className="label">
-                                  {t.replyFrom} · {fmt.long(entry.reply.date)}
-                                </p>
-                                <p className="cm-letter">{tx(entry.reply.text)}</p>
-                                <p className="cm-sign">Alina</p>
-                              </div>
-                            ) : (
+                            {entry.msgs.map((m, i) =>
+                              m.from === "c" ? (
+                                <div key={i} className="cm-own">
+                                  <p className="label">{i === 0 ? t.you : `${t.youShort} · ${fmt.long(m.date)}`}</p>
+                                  <p className="cm-text">{tx(m.text)}</p>
+                                </div>
+                              ) : (
+                                <div key={i} className="cm-reply">
+                                  <p className="label">
+                                    {t.replyFrom} · {fmt.long(m.date)}
+                                  </p>
+                                  <p className="cm-letter">{tx(m.text)}</p>
+                                  <p className="cm-sign">Alina</p>
+                                </div>
+                              ),
+                            )}
+                            {isOpen(entry) && (
                               <p className="cm-pending">
                                 <Icon name="clock" size={16} />
                                 {t.waitingClient}
@@ -452,13 +481,18 @@ export default function ClarityDemo() {
 
                       <Composer
                         id="cm-compose"
-                        placeholder={t.writeHere}
+                        placeholder={entryId === "new" ? t.writeShort : special ? t.writeHere : t.continueHere}
                         sendLabel={t.send}
-                        note={`${t.today} · ${fmt.long(DEMO_TODAY)}`}
+                        note={special ? `${t.today} · ${fmt.long(DEMO_TODAY)}` : t.continueOn(fmt.mid(entry.date))}
                         onSend={(text) => {
-                          const id = `n${me.entries.length + 1}`;
-                          patch(me.id, (c) => ({ ...c, entries: [{ id, date: DEMO_TODAY, text }, ...c.entries] }));
-                          setEntryId(id);
+                          if (special) {
+                            const id = `n${me.entries.length + 1}`;
+                            patch(me.id, (c) => ({ ...c, entries: [{ id, date: DEMO_TODAY, msgs: [{ from: "c", date: DEMO_TODAY, text }] }, ...c.entries] }));
+                            setEntryId(id);
+                          } else {
+                            patch(me.id, (c) => ({ ...c, entries: c.entries.map((e) => (e.id === entry.id ? { ...e, msgs: [...e.msgs, { from: "c" as const, date: DEMO_TODAY, text }] } : e)) }));
+                          }
+                          reveal(".cm-body > :last-child");
                           setToast(t.sentToast);
                         }}
                       />
@@ -529,20 +563,30 @@ export default function ClarityDemo() {
                       <div className="cm-body">
                         {active.entries.length === 0 && <p className="cm-empty">{t.noEntries}</p>}
                         {active.entries.map((e: Entry) => (
-                          <article key={e.id} className="cm-entry">
+                          <article key={e.id} className="cm-entry" data-entry={e.id}>
                             <p className="label">
                               {fmt.long(e.date)}
-                              {!e.reply && <span className="cm-dot">{t.open}</span>}
+                              {isOpen(e) && <span className="cm-dot">{t.open}</span>}
                             </p>
-                            <p className="cm-text">{tx(e.text)}</p>
-                            {e.reply && (
-                              <div className="cm-reply">
-                                <p className="label">
-                                  {t.replyLabel} · {fmt.long(e.reply.date)}
-                                </p>
-                                <p className="cm-letter">{tx(e.reply.text)}</p>
-                                <p className="cm-sign">Alina</p>
-                              </div>
+                            {e.msgs.map((m, i) =>
+                              m.from === "c" ? (
+                                <div key={i} className="cm-own">
+                                  {i > 0 && (
+                                    <p className="label">
+                                      {active.name.split(" ")[0]} · {fmt.long(m.date)}
+                                    </p>
+                                  )}
+                                  <p className="cm-text">{tx(m.text)}</p>
+                                </div>
+                              ) : (
+                                <div key={i} className="cm-reply">
+                                  <p className="label">
+                                    {t.replyLabel} · {fmt.long(m.date)}
+                                  </p>
+                                  <p className="cm-letter">{tx(m.text)}</p>
+                                  <p className="cm-sign">Alina</p>
+                                </div>
+                              ),
                             )}
                           </article>
                         ))}
@@ -556,7 +600,8 @@ export default function ClarityDemo() {
                             sendLabel={t.sendReply}
                             note={t.replyTo(fmt.mid(openEntry.date))}
                             onSend={(text) => {
-                              patch(active.id, (c) => ({ ...c, entries: c.entries.map((e) => (e.id === openEntry.id ? { ...e, reply: { date: DEMO_TODAY, text } } : e)) }));
+                              patch(active.id, (c) => ({ ...c, entries: c.entries.map((e) => (e.id === openEntry.id ? { ...e, msgs: [...e.msgs, { from: "a" as const, date: DEMO_TODAY, text }] } : e)) }));
+                              reveal(`[data-entry="${openEntry.id}"] > :last-child`);
                               setToast(t.replyToast);
                             }}
                           />
