@@ -6,17 +6,21 @@ import type { LegalSection, LegalRow } from "@/components/LegalPage";
    Sections 1 to 5: the client's own text from the eRecht24 generator (her PDF of December 2026), unchanged
    except for one thing she asked for: the contact section names email only.
    Sections 6 to 9 (marked `added`): written by PENAXIS for the services her free generator does not cover
-   (Mailchimp, Calendly, Google Calendar, Zoom / Google Meet, Telegram, the LinkedIn link, fonts, analytics).
+   (Mailchimp, Calendly, Google Calendar, Zoom, Telegram, the LinkedIn link, fonts, Google Analytics 4).
+   Her feedback of 16 Dec is applied to sections 1 to 9 (see the patch block in the build script).
    They are not eRecht24 text and not legal advice; she reviews them before launch.
    The English page is a translation; the German version is the binding one.
 
    Before launch these statements must be true of the WordPress site, otherwise change the text:
      - Calendly and LinkedIn are plain links, nothing is embedded
      - fonts are served from the site's own server (no Google Fonts request)
-     - no analytics or advertising tools are installed
-   IONOS: once her data processing agreement with IONOS is confirmed, set IONOS_AVV_CONFIRMED to true. */
+     - Google Analytics 4 runs only after consent in a cookie banner, with data kept for 14 months
+     - the Clarity Mirror (if built) is not tracked
+   IONOS: the data processing agreement is part of the IONOS terms for contracts concluded since 19 July 2022
+   (IONOS help article "Vereinbarung zur Auftragsverarbeitung (AVV) mit IONOS abschließen"); her hosting contract is
+   from December 2026, so the paragraph is switched on. */
 
-export const IONOS_AVV_CONFIRMED = false;
+export const IONOS_AVV_CONFIRMED = true;
 const IONOS_AVV_DE: LegalRow[] = [
   {
     "h4": "Auftragsverarbeitung"
@@ -48,12 +52,12 @@ export const DE: LegalSection[] = [
       {
         "h4": "Wie erfassen wir Ihre Daten?"
       },
-      "Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen. Hierbei kann es sich z. B. um Daten handeln, die Sie in ein Kontaktformular eingeben.",
+      "Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen. Hierbei handelt es sich z. B. um Daten, die Sie bei der Anmeldung zu unserem Newsletter, bei einer Terminbuchung über Calendly oder in einer E-Mail an uns angeben.",
       "Andere Daten werden automatisch oder nach Ihrer Einwilligung beim Besuch der Website durch unsere IT-Systeme erfasst. Das sind vor allem technische Daten (z. B. Internetbrowser, Betriebssystem oder Uhrzeit des Seitenaufrufs). Die Erfassung dieser Daten erfolgt automatisch, sobald Sie diese Website betreten.",
       {
         "h4": "Wofür nutzen wir Ihre Daten?"
       },
-      "Ein Teil der Daten wird erhoben, um eine fehlerfreie Bereitstellung der Website zu gewährleisten. Andere Daten können zur Analyse Ihres Nutzerverhaltens verwendet werden. Sofern über die Website Verträge geschlossen oder angebahnt werden können, werden die übermittelten Daten auch für Vertragsangebote, Bestellungen oder sonstige Auftragsanfragen verarbeitet.",
+      "Ein Teil der Daten wird erhoben, um eine fehlerfreie Bereitstellung der Website zu gewährleisten. Andere Daten können zur Analyse Ihres Nutzerverhaltens verwendet werden.",
       {
         "h4": "Welche Rechte haben Sie bezüglich Ihrer Daten?"
       },
@@ -124,8 +128,12 @@ export const DE: LegalSection[] = [
       {
         "h3": "Widerspruchsrecht gegen die Datenerhebung in besonderen Fällen sowie gegen Direktwerbung (Art. 21 DSGVO)"
       },
-      "WENN DIE DATENVERARBEITUNG AUF GRUNDLAGE VON ART. 6 ABS. 1 LIT. E ODER F DSGVO ERFOLGT, HABEN SIE JEDERZEIT DAS RECHT, AUS GRÜNDEN, DIE SICH AUS IHRER BESONDEREN SITUATION ERGEBEN, GEGEN DIE VERARBEITUNG IHRER PERSONENBEZOGENEN DATEN WIDERSPRUCH EINZULEGEN; DIES GILT AUCH FÜR EIN AUF DIESE BESTIMMUNGEN GESTÜTZTES PROFILING. DIE JEWEILIGE RECHTSGRUNDLAGE, AUF DENEN EINE VERARBEITUNG BERUHT, ENTNEHMEN SIE DIESER DATENSCHUTZERKLÄRUNG. WENN SIE WIDERSPRUCH EINLEGEN, WERDEN WIR IHRE BETROFFENEN PERSONENBEZOGENEN DATEN NICHT MEHR VERARBEITEN, ES SEI DENN, WIR KÖNNEN ZWINGENDE SCHUTZWÜRDIGE GRÜNDE FÜR DIE VERARBEITUNG NACHWEISEN, DIE IHRE INTERESSEN, RECHTE UND FREIHEITEN ÜBERWIEGEN ODER DIE VERARBEITUNG DIENT DER GELTENDMACHUNG, AUSÜBUNG ODER VERTEIDIGUNG VON RECHTSANSPRÜCHEN (WIDERSPRUCH NACH ART. 21 ABS. 1 DSGVO).",
-      "WERDEN IHRE PERSONENBEZOGENEN DATEN VERARBEITET, UM DIREKTWERBUNG ZU BETREIBEN, SO HABEN SIE DAS RECHT, JEDERZEIT WIDERSPRUCH GEGEN DIE VERARBEITUNG SIE BETREFFENDER PERSONENBEZOGENER DATEN ZUM ZWECKE DERARTIGER WERBUNG EINZULEGEN; DIES GILT AUCH FÜR DAS PROFILING, SOWEIT ES MIT SOLCHER DIREKTWERBUNG IN VERBINDUNG STEHT. WENN SIE WIDERSPRECHEN, WERDEN IHRE PERSONENBEZOGENEN DATEN ANSCHLIESSEND NICHT MEHR ZUM ZWECKE DER DIREKTWERBUNG VERWENDET (WIDERSPRUCH NACH ART. 21 ABS. 2 DSGVO).",
+      {
+        "box": "Wenn die Datenverarbeitung auf Grundlage von Art. 6 Abs. 1 lit. e oder f DSGVO erfolgt, haben Sie jederzeit das Recht, aus Gründen, die sich aus Ihrer besonderen Situation ergeben, gegen die Verarbeitung Ihrer personenbezogenen Daten Widerspruch einzulegen; dies gilt auch für ein auf diese Bestimmungen gestütztes Profiling. Die jeweilige Rechtsgrundlage, auf denen eine Verarbeitung beruht, entnehmen Sie dieser Datenschutzerklärung. Wenn Sie Widerspruch einlegen, werden wir Ihre betroffenen personenbezogenen Daten nicht mehr verarbeiten, es sei denn, wir können zwingende schutzwürdige Gründe für die Verarbeitung nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen (Widerspruch nach Art. 21 Abs. 1 DSGVO)."
+      },
+      {
+        "box": "Werden Ihre personenbezogenen Daten verarbeitet, um Direktwerbung zu betreiben, so haben Sie das Recht, jederzeit Widerspruch gegen die Verarbeitung Sie betreffender personenbezogener Daten zum Zwecke derartiger Werbung einzulegen; dies gilt auch für das Profiling, soweit es mit solcher Direktwerbung in Verbindung steht. Wenn Sie widersprechen, werden Ihre personenbezogenen Daten anschließend nicht mehr zum Zwecke der Direktwerbung verwendet (Widerspruch nach Art. 21 Abs. 2 DSGVO)."
+      },
       {
         "h3": "Beschwerderecht bei der zuständigen Aufsichtsbehörde"
       },
@@ -218,7 +226,7 @@ export const DE: LegalSection[] = [
       "Für den Versand unseres Newsletters nutzen wir den Dienst Mailchimp. Anbieter ist The Rocket Science Group LLC d/b/a Mailchimp, ein Unternehmen der Intuit-Gruppe mit Sitz in den USA (nachfolgend „Mailchimp“).",
       "Die Daten, die Sie bei der Anmeldung zum Newsletter eingeben (Vorname und E-Mail-Adresse), werden an Mailchimp übermittelt und auf dessen Servern in den USA gespeichert. Die Anmeldung erfolgt im Double-Opt-in-Verfahren: Nach der Anmeldung erhalten Sie eine E-Mail, in der Sie Ihre Anmeldung bestätigen. Anmeldung und Bestätigung werden mit Zeitpunkt und IP-Adresse protokolliert, damit wir Ihre Einwilligung nachweisen können.",
       "Mit Hilfe von Mailchimp können wir auswerten, ob ein Newsletter geöffnet wurde und welche Links angeklickt wurden. Dazu enthalten die E-Mails Zählpixel und Links, die über Server von Mailchimp geführt werden. Wir nutzen diese Auswertung ausschließlich, um unseren Newsletter zu verbessern.",
-      "Die Verarbeitung erfolgt auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie den Abmeldelink in einem Newsletter nutzen oder uns eine E-Mail senden.",
+      "Die Verarbeitung erfolgt auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie den Abmeldelink in einem Newsletter nutzen.",
       "Mailchimp ist nach dem EU-US Data Privacy Framework zertifiziert. Für Unternehmen mit dieser Zertifizierung hat die Europäische Kommission ein angemessenes Datenschutzniveau festgestellt (Art. 45 DSGVO). Mailchimp verarbeitet die Daten in unserem Auftrag auf Grundlage einer Vereinbarung zur Auftragsverarbeitung (Data Processing Addendum), die ersatzweise die Standardvertragsklauseln der Europäischen Kommission vorsieht. Weitere Informationen finden Sie in der Datenschutzerklärung von Mailchimp: https://www.intuit.com/privacy/statement/"
     ],
     "added": true
@@ -239,21 +247,22 @@ export const DE: LegalSection[] = [
       "Vereinbarte Termine verwalten wir in Google Calendar. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei werden die zum Termin gehörenden Daten verarbeitet (z. B. Name, E-Mail-Adresse, Zeitpunkt und Thema des Termins). Diese Website selbst bindet Google Calendar nicht ein.",
       "Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, soweit der Termin der Anbahnung oder Durchführung eines Vertrags dient, im Übrigen auf Grundlage unseres berechtigten Interesses an einer geordneten Terminverwaltung (Art. 6 Abs. 1 lit. f DSGVO). Eine Übermittlung von Daten an die Google LLC in den USA ist möglich; die Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert. Weitere Informationen: https://policies.google.com/privacy",
       {
-        "h3": "Online-Gespräche über Zoom und Google Meet"
+        "h3": "Online-Gespräche über Zoom"
       },
-      "Erstgespräche und Sitzungen können als Online-Gespräch stattfinden. Dafür nutzen wir Zoom (Anbieter: Zoom Communications, Inc., USA) oder Google Meet (Anbieter: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Den Zugangslink erhalten Sie von uns mit der Terminbestätigung.",
+      "Erstgespräche und Sitzungen können als Online-Gespräch stattfinden. Dafür nutzen wir Zoom (Anbieter: Zoom Communications, Inc., USA). Den Zugangslink erhalten Sie von uns mit der Terminbestätigung oder zu Beginn der Zusammenarbeit.",
       "Wenn Sie an einem Online-Gespräch teilnehmen, werden folgende Daten verarbeitet: Angaben zu Ihrer Person (z. B. Anzeigename und E-Mail-Adresse), technische Daten und Verbindungsdaten (z. B. Datum, Uhrzeit und Dauer des Gesprächs, IP-Adresse, Geräte- und Browserinformationen) sowie Ton- und Bilddaten und gegebenenfalls Chatnachrichten während des Gesprächs. Kamera und Mikrofon können Sie jederzeit selbst ausschalten. Aufzeichnungen erfolgen nur, wenn Sie vorher ausdrücklich eingewilligt haben.",
       "Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, soweit das Gespräch der Anbahnung oder Durchführung eines Vertrags dient, im Übrigen auf Grundlage unseres berechtigten Interesses an einer ortsunabhängigen Kommunikation (Art. 6 Abs. 1 lit. f DSGVO). Aufzeichnungen beruhen ausschließlich auf Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie jederzeit widerrufen können.",
-      "Zoom und die Google LLC verarbeiten Daten auch in den USA und sind nach dem EU-US Data Privacy Framework zertifiziert. Zoom verarbeitet die Daten in unserem Auftrag auf Grundlage einer Vereinbarung zur Auftragsverarbeitung. Weitere Informationen: https://www.zoom.com/de/trust/privacy/privacy-statement/ und https://policies.google.com/privacy"
+      "Zoom verarbeitet Daten auch in den USA und ist nach dem EU-US Data Privacy Framework zertifiziert. Zoom verarbeitet die Daten in unserem Auftrag auf Grundlage einer Vereinbarung zur Auftragsverarbeitung. Weitere Informationen: https://www.zoom.com/de/trust/privacy/privacy-statement/"
     ],
     "added": true
   },
   {
     "h2": "8. Kommunikation über Telegram",
     "rows": [
-      "Im Rahmen einer Zusammenarbeit können Sie auf Wunsch über den Messenger-Dienst Telegram mit uns kommunizieren. Angaben zum Anbieter und zu dessen Datenverarbeitung finden Sie in der Datenschutzerklärung von Telegram: https://telegram.org/privacy",
-      "Bei der Kommunikation über Telegram werden insbesondere Ihr Nutzername oder Ihre Telefonnummer, Ihr Profilname, die Inhalte Ihrer Nachrichten sowie Verbindungsdaten (z. B. Zeitpunkt der Nachricht) verarbeitet. Telegram speichert Daten auf eigenen Servern, auch außerhalb der Europäischen Union. Für die betreffenden Länder besteht nicht in jedem Fall ein Angemessenheitsbeschluss der Europäischen Kommission, sodass ein mit der DSGVO vergleichbares Datenschutzniveau dort nicht garantiert ist.",
-      "Die Nutzung von Telegram ist freiwillig. Die Verarbeitung erfolgt auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und, soweit Daten in Länder ohne Angemessenheitsbeschluss übermittelt werden, Art. 49 Abs. 1 lit. a DSGVO), die Sie erteilen, indem Sie uns über Telegram kontaktieren oder Telegram als Kommunikationsweg wählen. Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen; die Kommunikation erfolgt dann per E-Mail. Bitte teilen Sie über Telegram keine Informationen, die Sie als besonders vertraulich ansehen.",
+      "Während einer Zusammenarbeit kommunizieren wir für den Support zwischen den Sitzungen über den Messenger-Dienst Telegram (Telegram Business). Angaben zum Anbieter und zu dessen Datenverarbeitung finden Sie in der Datenschutzerklärung von Telegram: https://telegram.org/privacy",
+      "Bei der Kommunikation über Telegram werden insbesondere Ihr Nutzername oder Ihre Telefonnummer, Ihr Profilname, die Inhalte Ihrer Nachrichten sowie Verbindungsdaten (z. B. Zeitpunkt der Nachricht) verarbeitet.",
+      "Die Verarbeitung erfolgt zur Durchführung unserer Zusammenarbeit auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO. Soweit Sie uns Informationen über Ihre Gesundheit mitteilen, verarbeiten wir diese auf Grundlage Ihrer ausdrücklichen Einwilligung (Art. 9 Abs. 2 lit. a DSGVO).",
+      "Telegram hat seinen Sitz außerhalb der Europäischen Union und hat gemäß Art. 27 DSGVO einen Vertreter in der EU benannt. Nach eigenen Angaben speichert Telegram die Daten von Nutzerinnen und Nutzern, die sich in der EU registriert haben, in Rechenzentren in den Niederlanden. Eine Verarbeitung außerhalb der EU kann jedoch nicht ausgeschlossen werden.",
       "Die Nachrichten werden gelöscht, sobald sie für die Zusammenarbeit nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungsfristen entgegenstehen."
     ],
     "added": true
@@ -268,11 +277,18 @@ export const DE: LegalSection[] = [
       {
         "h3": "Schriftarten"
       },
-      "Für eine einheitliche Darstellung nutzt diese Website Schriftarten, die auf unserem eigenen Server gespeichert sind. Beim Aufruf der Website wird dafür keine Verbindung zu Servern von Google oder anderen Schriftanbietern hergestellt.",
+      "Für eine einheitliche Darstellung nutzt diese Website Schriftarten, die zusammen mit der Website auf dem Server unseres Hosting-Anbieters IONOS gespeichert sind (siehe Abschnitt 2). Beim Aufruf der Website wird dafür keine Verbindung zu Servern von Google oder anderen Schriftanbietern hergestellt.",
       {
-        "h3": "Analyse- und Werbe-Tools"
+        "h3": "Google Analytics"
       },
-      "Auf dieser Website setzen wir derzeit keine Analyse- oder Werbe-Tools ein. Es werden keine Nutzungsprofile erstellt. Sollten wir künftig solche Dienste einsetzen, informieren wir Sie darüber in dieser Datenschutzerklärung und holen, soweit erforderlich, vorher Ihre Einwilligung ein.",
+      "Diese Website nutzt Funktionen des Webanalysedienstes Google Analytics 4, jedoch nur, wenn Sie dem über unser Cookie-Banner zugestimmt haben. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.",
+      "Google Analytics ermöglicht es uns, das Verhalten der Websitebesucher zu analysieren, z. B. welche Seiten aufgerufen werden, wie lange Sie auf einer Seite bleiben und über welche Kanäle (z. B. Suchmaschine, LinkedIn, Newsletter oder Blog) Sie auf unsere Website gelangen. Dazu werden Cookies auf Ihrem Endgerät gespeichert und Informationen wie Seitenaufrufe, Gerät, Browser, ungefährer Standort (Land und Stadt) sowie die Herkunft Ihres Besuchs verarbeitet. IP-Adressen werden von Google Analytics 4 nicht gespeichert.",
+      "Die Nutzung erfolgt ausschließlich auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft über den Link „Cookie-Einstellungen“ am Ende jeder Seite widerrufen.",
+      "Wir haben mit Google einen Vertrag über Auftragsverarbeitung geschlossen. Eine Übermittlung von Daten an die Google LLC in den USA ist möglich; die Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert. Die Daten werden nach 14 Monaten automatisch gelöscht. Weitere Informationen: https://policies.google.com/privacy",
+      {
+        "h3": "Google Search Console"
+      },
+      "Wir nutzen die Google Search Console, um zu sehen, wie unsere Website in der Google-Suche erscheint. Dabei erhalten wir ausschließlich zusammengefasste Daten von Google (z. B. Suchbegriffe, Anzahl der Klicks und Impressionen). Auf dieser Website selbst werden dafür keine Daten über Sie erhoben und keine Cookies gesetzt.",
       {
         "h3": "Stand"
       },
@@ -300,12 +316,12 @@ export const EN: LegalSection[] = [
       {
         "h4": "How do we collect your data?"
       },
-      "On the one hand, your data is collected when you provide it to us. This may, for example, be data that you enter in a contact form.",
+      "On the one hand, your data is collected when you provide it to us. This is, for example, data that you enter when subscribing to our newsletter, when booking an appointment via Calendly or in an email to us.",
       "Other data is collected automatically or with your consent by our IT systems when you visit the website. This is mainly technical data (e.g. internet browser, operating system or time of the page view). This data is collected automatically as soon as you enter this website.",
       {
         "h4": "What do we use your data for?"
       },
-      "Part of the data is collected to ensure that the website is provided without errors. Other data may be used to analyse your user behaviour. If contracts can be concluded or initiated via the website, the data transmitted is also processed for contract offers, orders or other enquiries.",
+      "Part of the data is collected to ensure that the website is provided without errors. Other data may be used to analyse your user behaviour.",
       {
         "h4": "What rights do you have regarding your data?"
       },
@@ -377,8 +393,12 @@ export const EN: LegalSection[] = [
       {
         "h3": "Right to object to data collection in special cases and to direct marketing (Art. 21 GDPR)"
       },
-      "IF DATA PROCESSING IS BASED ON ART. 6(1)(E) OR (F) GDPR, YOU HAVE THE RIGHT AT ANY TIME TO OBJECT TO THE PROCESSING OF YOUR PERSONAL DATA ON GROUNDS ARISING FROM YOUR PARTICULAR SITUATION; THIS ALSO APPLIES TO PROFILING BASED ON THESE PROVISIONS. THE RESPECTIVE LEGAL BASIS ON WHICH PROCESSING IS BASED CAN BE FOUND IN THIS PRIVACY POLICY. IF YOU OBJECT, WE WILL NO LONGER PROCESS YOUR PERSONAL DATA CONCERNED UNLESS WE CAN DEMONSTRATE COMPELLING LEGITIMATE GROUNDS FOR THE PROCESSING WHICH OVERRIDE YOUR INTERESTS, RIGHTS AND FREEDOMS, OR THE PROCESSING SERVES THE ESTABLISHMENT, EXERCISE OR DEFENCE OF LEGAL CLAIMS (OBJECTION UNDER ART. 21(1) GDPR).",
-      "IF YOUR PERSONAL DATA IS PROCESSED FOR THE PURPOSE OF DIRECT MARKETING, YOU HAVE THE RIGHT TO OBJECT AT ANY TIME TO THE PROCESSING OF PERSONAL DATA CONCERNING YOU FOR THE PURPOSE OF SUCH MARKETING; THIS ALSO APPLIES TO PROFILING INSOFAR AS IT IS RELATED TO SUCH DIRECT MARKETING. IF YOU OBJECT, YOUR PERSONAL DATA WILL SUBSEQUENTLY NO LONGER BE USED FOR THE PURPOSE OF DIRECT MARKETING (OBJECTION UNDER ART. 21(2) GDPR).",
+      {
+        "box": "If data processing is based on Art. 6(1)(e) or (f) GDPR, you have the right at any time to object to the processing of your personal data on grounds arising from your particular situation; this also applies to profiling based on these provisions. The respective legal basis on which processing is based can be found in this privacy policy. If you object, we will no longer process your personal data concerned unless we can demonstrate compelling legitimate grounds for the processing which override your interests, rights and freedoms, or the processing serves the establishment, exercise or defence of legal claims (objection under Art. 21(1) GDPR)."
+      },
+      {
+        "box": "If your personal data is processed for the purpose of direct marketing, you have the right to object at any time to the processing of personal data concerning you for the purpose of such marketing; this also applies to profiling insofar as it is related to such direct marketing. If you object, your personal data will subsequently no longer be used for the purpose of direct marketing (objection under Art. 21(2) GDPR)."
+      },
       {
         "h3": "Right to lodge a complaint with the competent supervisory authority"
       },
@@ -471,7 +491,7 @@ export const EN: LegalSection[] = [
       "We use the service Mailchimp to send our newsletter. The provider is The Rocket Science Group LLC d/b/a Mailchimp, a company of the Intuit group based in the USA (hereinafter “Mailchimp”).",
       "The data you enter when registering for the newsletter (first name and email address) is transmitted to Mailchimp and stored on its servers in the USA. Registration uses the double opt-in procedure: after registering, you receive an email in which you confirm your registration. Registration and confirmation are logged with the time and IP address so that we can prove your consent.",
       "With the help of Mailchimp we can evaluate whether a newsletter was opened and which links were clicked. For this purpose the emails contain tracking pixels and links that are routed via Mailchimp servers. We use this evaluation solely to improve our newsletter.",
-      "Processing is based on your consent (Art. 6(1)(a) GDPR). You can withdraw your consent at any time with effect for the future by using the unsubscribe link in a newsletter or by sending us an email.",
+      "Processing is based on your consent (Art. 6(1)(a) GDPR). You can withdraw your consent at any time with effect for the future by using the unsubscribe link in a newsletter.",
       "Mailchimp is certified under the EU-US Data Privacy Framework. For companies with this certification, the European Commission has determined an adequate level of data protection (Art. 45 GDPR). Mailchimp processes the data on our behalf on the basis of a data processing agreement (Data Processing Addendum), which provides for the European Commission’s Standard Contractual Clauses as a fallback. You can find further information in Mailchimp’s privacy statement: https://www.intuit.com/privacy/statement/"
     ],
     "added": true
@@ -492,21 +512,22 @@ export const EN: LegalSection[] = [
       "We manage agreed appointments in Google Calendar. The provider is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. In doing so, the data belonging to the appointment is processed (e.g. name, email address, time and subject of the appointment). This website itself does not embed Google Calendar.",
       "Processing is based on Art. 6(1)(b) GDPR insofar as the appointment serves to initiate or perform a contract, and otherwise on our legitimate interest in orderly appointment management (Art. 6(1)(f) GDPR). Data may be transferred to Google LLC in the USA; Google LLC is certified under the EU-US Data Privacy Framework. Further information: https://policies.google.com/privacy",
       {
-        "h3": "Online meetings via Zoom and Google Meet"
+        "h3": "Online meetings via Zoom"
       },
-      "Initial consultations and sessions can take place as online meetings. For this we use Zoom (provider: Zoom Communications, Inc., USA) or Google Meet (provider: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland). You receive the access link from us with the appointment confirmation.",
+      "Initial consultations and sessions may take place as online meetings. For this we use Zoom (provider: Zoom Communications, Inc., USA). You receive the access link from us with the appointment confirmation or at the start of our work together.",
       "If you take part in an online meeting, the following data is processed: information about you (e.g. display name and email address), technical and connection data (e.g. date, time and duration of the meeting, IP address, device and browser information) as well as audio and video data and, where applicable, chat messages during the meeting. You can switch off your camera and microphone yourself at any time. Recordings are only made if you have given your express consent beforehand.",
       "Processing is based on Art. 6(1)(b) GDPR insofar as the meeting serves to initiate or perform a contract, and otherwise on our legitimate interest in communication that does not depend on location (Art. 6(1)(f) GDPR). Recordings are based exclusively on your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time.",
-      "Zoom and Google LLC also process data in the USA and are certified under the EU-US Data Privacy Framework. Zoom processes the data on our behalf on the basis of a data processing agreement. Further information: https://www.zoom.com/en/trust/privacy/privacy-statement/ and https://policies.google.com/privacy"
+      "Zoom also processes data in the USA and is certified under the EU-US Data Privacy Framework. Zoom processes the data on our behalf on the basis of a data processing agreement. Further information: https://www.zoom.com/en/trust/privacy/privacy-statement/"
     ],
     "added": true
   },
   {
     "h2": "8. Communication via Telegram",
     "rows": [
-      "As part of our work together, you can communicate with us via the messenger service Telegram if you wish. Information on the provider and its data processing can be found in Telegram’s privacy policy: https://telegram.org/privacy",
-      "When communicating via Telegram, the data processed includes in particular your username or phone number, your profile name, the content of your messages and connection data (e.g. the time of a message). Telegram stores data on its own servers, including outside the European Union. An adequacy decision of the European Commission does not exist for every country concerned, so a level of data protection comparable to the GDPR is not guaranteed there.",
-      "The use of Telegram is voluntary. Processing is based on your consent (Art. 6(1)(a) GDPR and, insofar as data is transferred to countries without an adequacy decision, Art. 49(1)(a) GDPR), which you give by contacting us via Telegram or choosing Telegram as the channel of communication. You can withdraw your consent at any time with effect for the future; communication then takes place by email. Please do not share information via Telegram that you regard as particularly confidential.",
+      "During our work together, we use the messenger service Telegram (Telegram Business) for support between sessions. Information on the provider and its data processing can be found in Telegram’s privacy policy: https://telegram.org/privacy",
+      "When communicating via Telegram, the data processed includes in particular your username or phone number, your profile name, the content of your messages and connection data (e.g. the time of a message).",
+      "Processing takes place in order to carry out our work together on the basis of Art. 6(1)(b) GDPR. Insofar as you share information about your health with us, we process it on the basis of your explicit consent (Art. 9(2)(a) GDPR).",
+      "Telegram is based outside the European Union and has appointed a representative in the EU under Art. 27 GDPR. According to its own information, Telegram stores the data of users who registered in the EU in data centres in the Netherlands. Processing outside the EU cannot be ruled out, however.",
       "The messages are deleted as soon as they are no longer required for our work together and no statutory retention periods prevent this."
     ],
     "added": true
@@ -521,11 +542,18 @@ export const EN: LegalSection[] = [
       {
         "h3": "Fonts"
       },
-      "For a uniform appearance, this website uses fonts that are stored on our own server. When the website is called up, no connection is established to servers of Google or other font providers for this purpose.",
+      "For a uniform appearance, this website uses fonts that are stored together with the website on the server of our hosting provider IONOS (see section 2). When the website is called up, no connection is established to servers of Google or other font providers for this purpose.",
       {
-        "h3": "Analysis and advertising tools"
+        "h3": "Google Analytics"
       },
-      "We currently do not use any analysis or advertising tools on this website. No usage profiles are created. Should we use such services in the future, we will inform you in this privacy policy and, where required, obtain your consent beforehand.",
+      "This website uses functions of the web analytics service Google Analytics 4, but only if you have agreed to this in our cookie banner. The provider is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland.",
+      "Google Analytics enables us to analyse the behaviour of website visitors, e.g. which pages are viewed, how long you stay on a page and through which channels (e.g. search engine, LinkedIn, newsletter or blog) you reach our website. For this purpose, cookies are stored on your device and information such as page views, device, browser, approximate location (country and city) and the source of your visit is processed. Google Analytics 4 does not store IP addresses.",
+      "It is used exclusively on the basis of your consent (Art. 6(1)(a) GDPR and Section 25(1) TDDDG). You can withdraw your consent at any time with effect for the future via the “Cookie settings” link at the end of every page.",
+      "We have concluded a data processing agreement with Google. Data may be transferred to Google LLC in the USA; Google LLC is certified under the EU-US Data Privacy Framework. The data is deleted automatically after 14 months. Further information: https://policies.google.com/privacy",
+      {
+        "h3": "Google Search Console"
+      },
+      "We use Google Search Console to see how our website appears in Google search. In doing so, we only receive aggregated data from Google (e.g. search terms, number of clicks and impressions). No data about you is collected on this website for this purpose and no cookies are set.",
       {
         "h3": "Last updated"
       },

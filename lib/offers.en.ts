@@ -19,7 +19,7 @@ export const I18N_EN = {
   importantPrefix: "Important:",
 };
 
-const WEEKLY_PLAN = "Creation of an individual weekly plan for your personal & professional life to integrate regulation into your business";
+const WEEKLY_PLAN = "Creating a personalized weekly plan for your personal & professional life to integrate nervous system regulation into your daily business";
 
 export const PLANS_EN: Plan[] = [
   {

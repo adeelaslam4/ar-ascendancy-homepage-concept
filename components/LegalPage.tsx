@@ -10,7 +10,9 @@ export type LegalRow =
   | { h3: string }
   | { h4: string }
   | { ul: string[] }
-  | { lines: string[] };
+  | { lines: string[] }
+  /** a paragraph the law wants to stand out (Art. 21 objection right): normal case, set apart in a framed block */
+  | { box: string };
 /** `added`: the section was written by PENAXIS, not taken from the client's own legal text (shown with a mark for her review). */
 export type LegalSection = { h2?: string; rows: LegalRow[]; added?: boolean };
 
@@ -102,6 +104,10 @@ export default function LegalPage({
                     {r.lines.map((line, k) => (
                       <span key={k}>{line}</span>
                     ))}
+                  </p>
+                ) : "box" in r ? (
+                  <p key={i} className="legal-box">
+                    <Linked text={r.box} />
                   </p>
                 ) : "link" in r ? (
                   <p key={i}>

@@ -5,7 +5,8 @@ import Reveal, { Line } from "@/components/Reveal";
 import Arrow from "@/components/Arrow";
 import HeaderHeightVar from "@/components/HeaderHeightVar";
 import { CALENDLY } from "@/lib/links";
-import { PHOTOS } from "@/lib/images";
+import Stagger from "@/components/Stagger";
+import { PHOTOS, OFFER_PHOTOS } from "@/lib/images";
 
 /* ─── Review page, round 4 (client, 14 Dec) ───────────────────────────────────────────────────────────
    A review page for Alina, not part of the website and not linked in the menu.
@@ -16,10 +17,17 @@ import { PHOTOS } from "@/lib/images";
      S3  claim and signature centred across the whole header, above the button
    The header is a 1:1 copy of the live one (app/page.tsx). The versions differ from 1024px only;
    on phones and tablets all three look like the website.
-   Once she has chosen: apply it in app/page.tsx and app/en/page.tsx and delete this page,
+   Round 5 (client email, 16 Dec): the quote photo on the offers page. She does not like that she looks to the
+   left while the quote is on the right, and named two originals from her iCloud folder:
+     Q1  "beleuchtungnichtgutaberguteshochformat.heic": faces the camera; dim light lifted, cropped to 3:4
+     Q2  "für die OffersPage?.heic": with the bag; note that she also looks to the left here
+   Q0 is the photo on the website now. The section is a 1:1 copy of the one in app/angebot/page.tsx.
+   Once she has chosen: copy the file over public/media/offer-quote.jpg, raise V in lib/images.ts,
+   delete public/media/quote-opt-*.jpg and the Q block below.
+   Once she has chosen the header: apply it in app/page.tsx and app/en/page.tsx and delete this page,
    components/HeaderHeightVar.tsx, the "Photo options" CSS block and the public/media/opt-*.jpg files. */
 
-export const metadata: Metadata = { title: "Header options (review) | A.R. ASCENDANCY", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Review: quote photo and header | A.R. ASCENDANCY", robots: { index: false, follow: false } };
 
 const HERO = PHOTOS.hero;
 const WRAP = "mx-auto max-w-[1400px] px-6 md:px-10 lg:px-14";
@@ -95,6 +103,49 @@ function HomeHero({ sign }: { sign: Sign }) {
   );
 }
 
+const QV = 1;
+const QUOTE_OPTIONS = [
+  { code: "Q0", src: OFFER_PHOTOS.quote, what: "The photo on the website now", note: "looks to the left" },
+  { code: "Q1", src: `/media/quote-opt-a.jpg?v=${QV}`, what: "“beleuchtungnichtgutaberguteshochformat”: facing the camera, light corrected" },
+  { code: "Q2", src: `/media/quote-opt-b.jpg?v=${QV}`, what: "“für die OffersPage?”: with the bag", note: "also looks to the left" },
+];
+
+function QuoteBlock({ src }: { src: string }) {
+  return (
+        <section className="bg-cream-soft">
+          <div className={`${WRAP} py-24 md:py-32`}>
+            <div className="grid items-center gap-14 md:grid-cols-12 md:gap-10 lg:gap-20">
+              <Reveal variant="image" className="mat is-left mx-auto w-full max-w-[300px] md:col-span-4 md:max-w-none">
+                <figure className="frame drift ratio" style={{ ["--ratio" as string]: "133.333%" }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src} alt="Alina Rogall im Porträt" loading="lazy" className="h-full w-full object-cover" />
+                </figure>
+              </Reveal>
+              <Stagger className="md:col-span-8">
+                <figure>
+                  <blockquote data-s className="quote-script" lang="en">
+                    „Ascendancy is what happens when clarity becomes a decision, a decision becomes embodied change,
+                    and that change becomes your new reality.“
+                  </blockquote>
+                  <div data-s className="rule-accent mt-9" />
+                  <figcaption data-s className="byline mt-6">
+                    Alina Rogall <span className="mx-1 text-gold-line">•</span> Founder &amp; CEO, A.R. ASCENDANCY{" "}
+                    <span className="mx-1 text-gold-line">•</span> Berlin
+                  </figcaption>
+                </figure>
+                <div data-s className="mt-10">
+                  <a href={CALENDLY} className="btn btn-solid" title="Link zu Calendly">
+                    Sichere dir dein kostenfreies Erstgespräch
+                    <Arrow />
+                  </a>
+                </div>
+              </Stagger>
+            </div>
+          </div>
+        </section>
+  );
+}
+
 const OPTIONS: { code: string; sign: Sign; what: string; note?: string }[] = [
   { code: "S1", sign: "under", what: "Centred under the line “Think consciously. Change everything.”", note: "on the website now" },
   { code: "S2", sign: "column", what: "Both lines centred in the text column" },
@@ -110,15 +161,27 @@ export default function HeaderOptions() {
       <main className="opts">
         <section className={`${WRAP} pb-16 pt-10 md:pb-20 md:pt-16`}>
           <p className="label text-burgundy">Review page · not part of the website</p>
-          <h1 className="display mt-6 text-[2.6rem] leading-[1.05] text-brown sm:text-[3.4rem] lg:text-[4.4rem]">Header options</h1>
+          <h1 className="display mt-6 text-[2.6rem] leading-[1.05] text-brown sm:text-[3.4rem] lg:text-[4.4rem]">Two open choices</h1>
           <div className="rule mt-8 w-20" />
           <p className="copy measure mt-8">
-            You asked to see an alternative for “Her Ascendancy” in the homepage header on desktop. Here are three
-            versions of the header, one below the other. Please open this page on a desktop screen and tell us the
-            code you prefer.
+            Q: the photo next to the quote on the offers page. You named two photos from your folder; both are shown
+            here exactly as they would look on the page, together with the current one.
           </p>
-          <p className="copy measure mt-4">On phones all three look the same as the website, so nothing changes there.</p>
+          <p className="copy measure mt-4">
+            S: where “Her Ascendancy” sits in the homepage header on desktop. Please open this page on a desktop
+            screen for S; on phones all three look the same as the website.
+          </p>
+          <p className="copy measure mt-4">Please tell us one Q code and one S code.</p>
           <ul className="opts-index mt-10">
+            {QUOTE_OPTIONS.map((o) => (
+              <li key={o.code}>
+                <a href={`#${o.code}`}>
+                  <span className="opts-code">{o.code}</span>
+                  <span>{o.what}</span>
+                  {o.note ? <span className="opts-count">{o.note}</span> : null}
+                </a>
+              </li>
+            ))}
             {OPTIONS.map((o) => (
               <li key={o.code}>
                 <a href={`#${o.code}`}>
@@ -130,6 +193,31 @@ export default function HeaderOptions() {
             ))}
           </ul>
         </section>
+
+        <div className="opts-group">
+          <div className="opts-head">
+            <div className={WRAP}>
+              <span className="opts-code is-large">Q</span>
+              <h2 className="display text-[1.7rem] leading-[1.15] md:text-[2.3rem]">Offers page: photo next to the quote</h2>
+              <p>3 photos, one below the other</p>
+            </div>
+          </div>
+          {QUOTE_OPTIONS.map((o) => (
+            <div key={o.code} id={o.code} className="opt">
+              <div className="opt-bar">
+                <div className={`${WRAP} opt-bar-in`}>
+                  <span className="opts-code">{o.code}</span>
+                  <span className="opt-what">
+                    <strong>Photo {o.code}</strong>
+                    {o.note ? ` · ${o.note}` : ""}
+                  </span>
+                  <span className="opt-file">{o.what}</span>
+                </div>
+              </div>
+              <QuoteBlock src={o.src} />
+            </div>
+          ))}
+        </div>
 
         <div className="opts-group">
           <div className="opts-head">

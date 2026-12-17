@@ -12,7 +12,15 @@ export const metadata: Metadata = {
     nocache: true,
     googleBot: { index: false, follow: false },
   },
-  icons: { icon: "/logo/monogram.svg" },
+  // Favicon: the flat web version of her mark in logo gold #D6C1A3 (her decision on the typography page),
+  // on a brown tile so it reads on light and dark browser tabs. PNG files for Safari and home screens.
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export const viewport: Viewport = {

@@ -2599,3 +2599,6 @@ main[lang="de"] .legal h3, main[lang="de"] .legal h4 { hyphens: auto; }
   .cm-tip, .cm-pill-label { transition: opacity 0.2s ease; }
   .cm-card, .cm-rail-btn, .cm-send, .cm-switch::after { transition: none; }
 }
+
+/* Privacy policy: Art. 21 objection right set apart in normal case (client, 16 Dec: no capitals) */
+.legal .legal-box { border-left: 2px solid var(--color-gold-line, #C9AD8C); background: #F4EDE7; padding: 1rem 1.25rem; color: #4A3434; font-weight: 500; }

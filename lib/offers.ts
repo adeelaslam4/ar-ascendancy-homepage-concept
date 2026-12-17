@@ -83,7 +83,7 @@ export const PLANS: Plan[] = [
       { text: "Embodiment" },
       { text: "Beyond the Mental Work: individuelle Impulse aus dem Resilienz Coaching" },
       {
-        text: "Erstellung eines individuellen weekly private & business plan, um die Regulation in dein Business zu integrieren",
+        text: "Erstellung eines individuellen weekly private & business plan, um die Nervensystem-Regulation in dein Business zu integrieren",
       },
       { text: "dein persönlicher Women’s Add-on" },
     ],
@@ -126,7 +126,7 @@ export const PLANS: Plan[] = [
       { text: "Im Kontext: intensives Reconditioning" },
       { text: "Beyond the Mental Work: individuelle Impulse aus dem Resilienz Coaching" },
       {
-        text: "Erstellung eines individuellen weekly private & business plan, um die Regulation in dein Business zu integrieren",
+        text: "Erstellung eines individuellen weekly private & business plan, um die Nervensystem-Regulation in dein Business zu integrieren",
       },
       { text: "dein persönlicher Women’s Add-on" },
       { text: "Secret Space Access nach deiner individuellen Einstiegsphase" },
