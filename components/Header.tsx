@@ -60,10 +60,15 @@ export default function Header({ nav, current, lang = "de" }: { nav?: NavItem[];
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-500 ${
-        scrolled
-          ? "bg-cream/85 backdrop-blur-md shadow-[0_1px_0_0_rgba(201,173,140,0.45)]"
-          : "bg-transparent"
+      /* While the phone menu is open the header has no blur: a backdrop-filter makes the header the frame for
+         the fixed full-screen menu, which then only covered the header and let the page show through
+         (client screenshot, 17 Dec). */
+      className={`sticky top-0 z-40 ${
+        open
+          ? "bg-cream"
+          : `transition-[background-color,box-shadow,backdrop-filter] duration-500 ${
+              scrolled ? "bg-cream/85 backdrop-blur-md shadow-[0_1px_0_0_rgba(201,173,140,0.45)]" : "bg-transparent"
+            }`
       }`}
     >
       <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-3 md:px-10 md:py-4 lg:px-14">

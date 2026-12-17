@@ -33,6 +33,7 @@ const HERO = PHOTOS.hero;
 const WRAP = "mx-auto max-w-[1400px] px-6 md:px-10 lg:px-14";
 type Sign = "under" | "column" | "page";
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function HomeHero({ sign }: { sign: Sign }) {
   return (
         <section className="mx-auto max-w-[1400px] px-6 pb-24 pt-8 md:px-10 md:pb-32 md:pt-12 lg:px-14 lg:pt-16">
@@ -146,6 +147,8 @@ function QuoteBlock({ src }: { src: string }) {
   );
 }
 
+// S1 chosen by the client on 16 Dec (WhatsApp); the S versions are no longer shown.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const OPTIONS: { code: string; sign: Sign; what: string; note?: string }[] = [
   { code: "S1", sign: "under", what: "Centred under the line “Think consciously. Change everything.”", note: "on the website now" },
   { code: "S2", sign: "column", what: "Both lines centred in the text column" },
@@ -161,17 +164,13 @@ export default function HeaderOptions() {
       <main className="opts">
         <section className={`${WRAP} pb-16 pt-10 md:pb-20 md:pt-16`}>
           <p className="label text-burgundy">Review page · not part of the website</p>
-          <h1 className="display mt-6 text-[2.6rem] leading-[1.05] text-brown sm:text-[3.4rem] lg:text-[4.4rem]">Two open choices</h1>
+          <h1 className="display mt-6 text-[2.6rem] leading-[1.05] text-brown sm:text-[3.4rem] lg:text-[4.4rem]">Quote photo</h1>
           <div className="rule mt-8 w-20" />
           <p className="copy measure mt-8">
             Q: the photo next to the quote on the offers page. You named two photos from your folder; both are shown
             here exactly as they would look on the page, together with the current one.
           </p>
-          <p className="copy measure mt-4">
-            S: where “Her Ascendancy” sits in the homepage header on desktop. Please open this page on a desktop
-            screen for S; on phones all three look the same as the website.
-          </p>
-          <p className="copy measure mt-4">Please tell us one Q code and one S code.</p>
+          <p className="copy measure mt-4">Please tell us which one you prefer: Q0, Q1 or Q2. (Header: you chose S1, thank you. It stays as it is.)</p>
           <ul className="opts-index mt-10">
             {QUOTE_OPTIONS.map((o) => (
               <li key={o.code}>
@@ -182,16 +181,7 @@ export default function HeaderOptions() {
                 </a>
               </li>
             ))}
-            {OPTIONS.map((o) => (
-              <li key={o.code}>
-                <a href={`#${o.code}`}>
-                  <span className="opts-code">{o.code}</span>
-                  <span>{o.what}</span>
-                  {o.note ? <span className="opts-count">{o.note}</span> : null}
-                </a>
-              </li>
-            ))}
-          </ul>
+</ul>
         </section>
 
         <div className="opts-group">
@@ -219,30 +209,6 @@ export default function HeaderOptions() {
           ))}
         </div>
 
-        <div className="opts-group">
-          <div className="opts-head">
-            <div className={WRAP}>
-              <span className="opts-code is-large">S</span>
-              <h2 className="display text-[1.7rem] leading-[1.15] md:text-[2.3rem]">Homepage: “Her Ascendancy” in the header</h2>
-              <p>3 versions, one below the other</p>
-            </div>
-          </div>
-          {OPTIONS.map((o) => (
-            <div key={o.code} id={o.code} className="opt">
-              <div className="opt-bar">
-                <div className={`${WRAP} opt-bar-in`}>
-                  <span className="opts-code">{o.code}</span>
-                  <span className="opt-what">
-                    <strong>Version {o.code}</strong>
-                    {o.note ? ` · ${o.note}` : ""}
-                  </span>
-                  <span className="opt-file">{o.what}</span>
-                </div>
-              </div>
-              <HomeHero sign={o.sign} />
-            </div>
-          ))}
-        </div>
       </main>
 
       <Footer />
