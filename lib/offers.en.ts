@@ -31,7 +31,7 @@ export const PLANS_EN: Plan[] = [
     tagline: "You & me. One focused shift. For the decision that can’t wait.",
     included: [
       { text: "3 private 1:1 sessions, each online for 60 minutes" },
-      { text: "3 Telegram support slots" },
+      { text: "3 Priority Support Slots" },
       { text: "Mindset & Clarity" },
       { text: "individual analysis of your current situation" },
       { text: "shifts in perspective and uncovering mental limitations" },
@@ -61,7 +61,7 @@ export const PLANS_EN: Plan[] = [
     tagline: "You & me. Deep transformation. Move what you already know needs to change.",
     included: [
       { text: "6 private 1:1 sessions, each online for 75 minutes" },
-      { text: "6 Telegram support slots" },
+      { text: "6 Priority Support Slots" },
       { text: "Clarity Mirror access over the entire 12 weeks" },
       { text: "Mindset & Clarity" },
       { text: "Decision Making" },
@@ -105,7 +105,7 @@ export const PLANS_EN: Plan[] = [
         text: "Your first 5 sessions belong exclusively to you and your individual development. From the third month, the Secret Space opens in addition. Your private 1:1 guidance naturally continues.",
         note: true,
       },
-      { text: "9 Telegram support slots" },
+      { text: "9 Priority Support Slots" },
       { text: "Clarity Mirror access over the entire 6 months" },
       { text: "in-depth mindset and clarity work" },
       { text: "Decision Making for personal and professional decisions" },

@@ -104,7 +104,7 @@ const OUTCOMES = [
 const FAQ: FaqEntry[] = [
   {
     q: "How exactly does Executive Coaching at A.R. ASCENDANCY work?",
-    a: "Depending on the offer you choose, my Executive Coaching runs over **6 weeks, 12 weeks or 6 months**. In regular 1:1 sessions we work on clarity, decision-making, self-leadership and lasting change. **CLARITY INTENSIVE** focuses on one specific decision and initial insights from Mental Reconditioning. In **ASCENT** we go through the Mental Reconditioning process in much greater depth and accompany the implementation over 12 weeks. **ASCENDANCY** additionally combines the intensive 1:1 guidance over six months with the Secret Space and a long-term embodiment of your personal and professional change. Depending on the offer, the Clarity Mirror and personal Telegram support slots also accompany you between sessions.",
+    a: "Depending on the offer you choose, my Executive Coaching runs over **6 weeks, 12 weeks or 6 months**. In regular 1:1 sessions we work on clarity, decision-making, self-leadership and lasting change. **CLARITY INTENSIVE** focuses on one specific decision and initial insights from Mental Reconditioning. In **ASCENT** we go through the Mental Reconditioning process in much greater depth and accompany the implementation over 12 weeks. **ASCENDANCY** additionally combines the intensive 1:1 guidance over six months with the Secret Space and a long-term embodiment of your personal and professional change. Depending on the offer, the Clarity Mirror and personal Priority Support Slots also accompany you between sessions.",
   },
   {
     q: "Who is this executive coaching suitable for?",
@@ -186,6 +186,12 @@ export default function OffersEn() {
 
         {/* ───────── 2 · Muster — auf leisem Foto-Grund ───────── */}
         <section className="haltung relative overflow-hidden bg-cream-soft">
+          {/* phones: the golden canvas fills the whole section behind the text, the photo sits on top and fades
+              into it, so no part of the text stands on plain cream (client, 18 Dec) */}
+          <div className="haltung-bg phone-fill" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={OFFER_PHOTOS.ground} alt="" loading="lazy" />
+          </div>
           <div className="haltung-bg phone-top" aria-hidden="true">
             <picture>
               <source media="(max-width: 639.98px)" srcSet={OFFER_PHOTOS.painPhone} />
@@ -490,42 +496,54 @@ export default function OffersEn() {
               binding={
                 <BindingBox title="The following points are binding for all offers:">
                   <div className="grid gap-y-7">
+                    {/* Her texts of 18 Dec, translated (switch from Telegram to WhatsApp Business) */}
                     <div>
                       <div className="flex flex-wrap items-center gap-3">
-                        <p className="plan-h">Clarity Mirror</p>
+                        <p className="plan-h is-caviar">Clarity Mirror</p>
                         <span className="pill-note">48 h response time</span>
                       </div>
                       <p className="plan-small mt-3">
-                        Clarity Mirror means: even between our calls, you do not have to carry on alone for two weeks
-                        with a question, an uncertainty or a specific situation. You can share it with me and receive my
-                        perspective outside our sessions too. Here you are supported in recognizing recurring patterns
-                        &amp; gaining clarity for your next steps.
+                        The Clarity Mirror gives you a protected space for structured, long-term self-reflection. It
+                        supports you between our calls, so that you do not have to carry a question or uncertainty on your
+                        own for two weeks. Here you receive my situational support and a mirror for your recurring
+                        patterns, so you gain clarity for your next steps.
+                      </p>
+                      <p className="plan-small mt-4">
+                        With this tool, I would like to hand you your structured reflections at the end of our work
+                        together. That way you can trace your development later, deepen the insights you have gained and
+                        consciously carry them forward.
                       </p>
                     </div>
-                    <div className="@container">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <p className="plan-h">Telegram Support-Slot</p>
-                        <span className="pill-note is-two">
-                          <span>24 h response time</span>{" "}
-                          <span>Monday-Friday</span>
-                        </span>
-                      </div>
+                    <div>
+                      <p className="plan-h is-caviar">Priority Support Slot</p>
                       <p className="plan-small mt-3">
-                        a specific topic including my personal reply and a short follow-up.
+                        The Priority Support Slot covers one specific topic, including my personal reply and a short
+                        follow-up.
+                      </p>
+                      <p className="plan-small mt-4">
+                        It is meant for something you want to give priority between two meetings and whose occasion you do
+                        not want to reflect on long-term in the Clarity Mirror.
+                      </p>
+                      <p className="plan-small mt-4">
+                        You are welcome to send me your message at any time. My personal reply follows within 24 hours,
+                        Monday to Friday, during the stated business hours.
+                      </p>
+                      <p className="plan-small mt-4">
+                        Weekends and public holidays are not counted when calculating the response time. Communication
+                        takes place via WhatsApp Business.
                       </p>
                     </div>
                     <div>
                       <p className="plan-h">Investment</p>
                       <p className="plan-small mt-3">
-                        After the contract is concluded, you receive your invoice. For a one-time payment, the total
-                        amount is due within seven calendar days of the invoice date.
+                        After the contract is concluded, you receive your invoice. Contract matters are handled via my
+                        business email. For a one-time payment, the total amount is due within seven calendar days of the
+                        invoice date.
                       </p>
-                    </div>
-                    <div>
-                      <p className="plan-small">
+                      <p className="plan-small mt-4">
                         Once payment has been received, I will get in touch personally using the contact details you
-                        provided. We then connect via Telegram and arrange your first session and the further dates
-                        together.
+                        provided. We then connect via WhatsApp Business and arrange your first session and the further
+                        dates together.
                       </p>
                       <p className="plan-small mt-4">
                         Through our personal 1:1 chat you receive the agreed guidance between sessions. There I also

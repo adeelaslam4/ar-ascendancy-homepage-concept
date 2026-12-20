@@ -122,7 +122,7 @@ const OUTCOMES = [
 const FAQ: FaqEntry[] = [
   {
     q: "Wie läuft das Coaching von Führungskräften bei A.R. ASCENDANCY konkret ab?",
-    a: "Mein Coaching von Führungskräften findet je nach gewähltem Angebot über **6 Wochen, 12 Wochen oder 6 Monate** statt. In regelmäßigen 1:1 Sessions arbeiten wir an Klarheit, Entscheidungsfindung, Self-Leadership und nachhaltiger Veränderung. **CLARITY INTENSIVE** konzentriert sich auf eine konkrete Entscheidung und erste Impulse aus dem Mental Reconditioning. In **ASCENT** durchlaufen wir den Mental-Reconditioning-Prozess deutlich tiefer und begleiten die Umsetzung über 12 Wochen. **ASCENDANCY** verbindet die intensive 1:1 Begleitung über sechs Monate zusätzlich mit dem Secret Space und einer langfristigen Verkörperung deiner persönlichen und beruflichen Veränderung. Je nach Angebot begleiten dich außerdem der Clarity Mirror und persönliche Telegram Support-Slots zwischen den Sessions.",
+    a: "Mein Coaching von Führungskräften findet je nach gewähltem Angebot über **6 Wochen, 12 Wochen oder 6 Monate** statt. In regelmäßigen 1:1 Sessions arbeiten wir an Klarheit, Entscheidungsfindung, Self-Leadership und nachhaltiger Veränderung. **CLARITY INTENSIVE** konzentriert sich auf eine konkrete Entscheidung und erste Impulse aus dem Mental Reconditioning. In **ASCENT** durchlaufen wir den Mental-Reconditioning-Prozess deutlich tiefer und begleiten die Umsetzung über 12 Wochen. **ASCENDANCY** verbindet die intensive 1:1 Begleitung über sechs Monate zusätzlich mit dem Secret Space und einer langfristigen Verkörperung deiner persönlichen und beruflichen Veränderung. Je nach Angebot begleiten dich außerdem der Clarity Mirror und persönliche Priority Support Slots zwischen den Sessions.",
   },
   {
     q: "Für wen eignet sich Coaching von Führungskräften?",
@@ -204,6 +204,12 @@ export default function Angebot() {
 
         {/* ───────── 2 · Muster — auf leisem Foto-Grund ───────── */}
         <section className="haltung relative overflow-hidden bg-cream-soft">
+          {/* phones: the golden canvas fills the whole section behind the text, the photo sits on top and fades
+              into it, so no part of the text stands on plain cream (client, 18 Dec) */}
+          <div className="haltung-bg phone-fill" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={OFFER_PHOTOS.ground} alt="" loading="lazy" />
+          </div>
           <div className="haltung-bg phone-top" aria-hidden="true">
             <picture>
               <source media="(max-width: 639.98px)" srcSet={OFFER_PHOTOS.painPhone} />
@@ -512,43 +518,55 @@ export default function Angebot() {
               binding={
                 <BindingBox title="Die folgenden Punkte sind für alle Angebote verbindlich:">
                   <div className="grid gap-y-7">
+                    {/* Her texts of 18 Dec (switch from Telegram to WhatsApp Business). Names in Caviar Dreams;
+                        the gold box only for the Clarity Mirror, the support hours written out below instead. */}
                     <div>
                       <div className="flex flex-wrap items-center gap-3">
-                        <p className="plan-h">Clarity Mirror</p>
+                        <p className="plan-h is-caviar">Clarity Mirror</p>
                         <span className="pill-note">48 Std. Antwortzeit</span>
                       </div>
                       <p className="plan-small mt-3">
-                        Clarity Mirror bedeutet hier: Auch zwischen unseren Calls musst du mit einer Frage, Unsicherheit
-                        oder konkreten Situation nicht zwei Wochen alleine weiterlaufen. Du kannst sie mit mir teilen und
-                        erhältst meine Perspektive auch außerhalb unserer Sessions. Du wirst hier unterstützt,
-                        wiederkehrende Muster zu erkennen &amp; Klarheit für deine nächsten Schritte zu gewinnen.
+                        Der Clarity Mirror ermöglicht dir einen geschützten Raum für strukturierte, langfristige
+                        Selbstreflexion. Er dient dir zwischen unseren Calls, damit du mit einer Frage oder Unsicherheit
+                        nicht zwei Wochen alleine weiterlaufen musst. Du erhältst hier meine situative Unterstützung und
+                        einen Spiegel für deine wiederkehrenden Muster, um Klarheit für deine nächsten Schritte zu gewinnen.
+                      </p>
+                      <p className="plan-small mt-4">
+                        Bei diesem Tool möchte ich dir nach Ablauf unserer Zusammenarbeit deine strukturierten Reflexionen
+                        mitgeben. So kannst du deine Entwicklung auch später nachvollziehen, gewonnene Erkenntnisse vertiefen
+                        und bewusst weiterführen.
                       </p>
                     </div>
-                    <div className="@container">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <p className="plan-h">Telegram Support-Slot</p>
-                        {/* "Montag-Freitag" added at the client's request (4 Dec) */}
-                        <span className="pill-note is-two">
-                          <span>24 Std. Antwortzeit</span>{" "}
-                          <span>Montag-Freitag</span>
-                        </span>
-                      </div>
+                    <div>
+                      <p className="plan-h is-caviar">Priority Support Slot</p>
                       <p className="plan-small mt-3">
-                        konkretes Thema inklusive meiner persönlichen Antwort und eines kurzen Follow-ups.
+                        Der Priority Support Slot umfasst ein konkretes Thema inklusive meiner persönlichen Antwort und eines
+                        kurzen Follow-ups.
+                      </p>
+                      <p className="plan-small mt-4">
+                        Im Kontext etwas, dem du Priorität zwischen zwei Meetings verleihst und dessen Anlass du nicht
+                        langfristig im Clarity Mirror reflektieren möchtest.
+                      </p>
+                      <p className="plan-small mt-4">
+                        Du darfst mir deine Nachricht gerne jederzeit zukommen lassen. Meine persönliche Rückmeldung erfolgt
+                        innerhalb von 24 Std., von Montag-Freitag zu den angegebenen Geschäftszeiten.
+                      </p>
+                      <p className="plan-small mt-4">
+                        Wochenenden und gesetzliche Feiertage werden bei der Berechnung der Antwortfrist nicht
+                        berücksichtigt. Die Kommunikation erfolgt über WhatsApp Business.
                       </p>
                     </div>
                     <div>
                       <p className="plan-h">Investition</p>
                       <p className="plan-small mt-3">
-                        Nach Vertragsabschluss erhältst du deine Rechnung. Bei Einmalzahlung ist der Gesamtbetrag innerhalb
-                        von sieben Kalendertagen nach Rechnungsstellung fällig.
+                        Nach Vertragsabschluss erhältst du deine Rechnung. Vertragsangelegenheiten laufen über meine
+                        geschäftliche E-Mail. Bei Einmalzahlung ist der Gesamtbetrag innerhalb von sieben Kalendertagen nach
+                        Rechnungsstellung fällig.
                       </p>
-                    </div>
-                    <div>
-                      <p className="plan-small">
+                      <p className="plan-small mt-4">
                         Nach Zahlungseingang melde ich mich persönlich über die von dir angegebenen Kontaktdaten.
-                        Anschließend verbinden wir uns über Telegram und stimmen deine erste Session sowie die weiteren
-                        Termine gemeinsam ab.
+                        Anschließend verbinden wir uns über WhatsApp Business und stimmen deine erste Session sowie die
+                        weiteren Termine gemeinsam ab.
                       </p>
                       <p className="plan-small mt-4">
                         Über unseren persönlichen 1:1 Chat erhältst du die vereinbarte Begleitung zwischen den Sessions.

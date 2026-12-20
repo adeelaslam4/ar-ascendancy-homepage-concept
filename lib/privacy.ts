@@ -6,7 +6,7 @@ import type { LegalSection, LegalRow } from "@/components/LegalPage";
    Sections 1 to 5: the client's own text from the eRecht24 generator (her PDF of December 2026), unchanged
    except for one thing she asked for: the contact section names email only.
    Sections 6 to 9 (marked `added`): written by PENAXIS for the services her free generator does not cover
-   (Mailchimp, Calendly, Google Calendar, Zoom, Telegram, the LinkedIn link, fonts, Google Analytics 4).
+   (Mailchimp, Calendly, Google Calendar, phone calls, Zoom, WhatsApp Business, the LinkedIn link, fonts, Google Analytics 4).
    Her feedback of 16 Dec is applied to sections 1 to 9 (see the patch block in the build script).
    They are not eRecht24 text and not legal advice; she reviews them before launch.
    The English page is a translation; the German version is the binding one.
@@ -232,7 +232,7 @@ export const DE: LegalSection[] = [
     "added": true
   },
   {
-    "h2": "7. Terminbuchung und Online-Gespräche",
+    "h2": "7. Terminbuchung, telefonische und Online-Gespräche",
     "rows": [
       {
         "h3": "Terminbuchung über Calendly"
@@ -247,6 +247,11 @@ export const DE: LegalSection[] = [
       "Vereinbarte Termine verwalten wir in Google Calendar. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei werden die zum Termin gehörenden Daten verarbeitet (z. B. Name, E-Mail-Adresse, Zeitpunkt und Thema des Termins). Diese Website selbst bindet Google Calendar nicht ein.",
       "Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, soweit der Termin der Anbahnung oder Durchführung eines Vertrags dient, im Übrigen auf Grundlage unseres berechtigten Interesses an einer geordneten Terminverwaltung (Art. 6 Abs. 1 lit. f DSGVO). Eine Übermittlung von Daten an die Google LLC in den USA ist möglich; die Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert. Weitere Informationen: https://policies.google.com/privacy",
       {
+        "h3": "Erstgespräche per Telefon"
+      },
+      "Erstgespräche können telefonisch stattfinden. Dabei verarbeiten wir Ihre Telefonnummer, die Inhalte des Gesprächs sowie Notizen, die wir während des Gesprächs anfertigen.",
+      "Die Verarbeitung erfolgt zur Anbahnung unserer Zusammenarbeit auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO. Die Notizen werden gelöscht, sobald sie für diesen Zweck nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungsfristen entgegenstehen.",
+      {
         "h3": "Online-Gespräche über Zoom"
       },
       "Erstgespräche und Sitzungen können als Online-Gespräch stattfinden. Dafür nutzen wir Zoom (Anbieter: Zoom Communications, Inc., USA). Den Zugangslink erhalten Sie von uns mit der Terminbestätigung oder zu Beginn der Zusammenarbeit.",
@@ -257,13 +262,12 @@ export const DE: LegalSection[] = [
     "added": true
   },
   {
-    "h2": "8. Kommunikation über Telegram",
+    "h2": "8. Kommunikation über WhatsApp Business",
     "rows": [
-      "Während einer Zusammenarbeit kommunizieren wir für den Support zwischen den Sitzungen über den Messenger-Dienst Telegram (Telegram Business). Angaben zum Anbieter und zu dessen Datenverarbeitung finden Sie in der Datenschutzerklärung von Telegram: https://telegram.org/privacy",
-      "Bei der Kommunikation über Telegram werden insbesondere Ihr Nutzername oder Ihre Telefonnummer, Ihr Profilname, die Inhalte Ihrer Nachrichten sowie Verbindungsdaten (z. B. Zeitpunkt der Nachricht) verarbeitet.",
+      "Während einer Zusammenarbeit kommunizieren wir für den Support zwischen den Sitzungen über WhatsApp Business. Anbieter ist die WhatsApp Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irland.",
+      "Dabei werden insbesondere Ihre Telefonnummer, Ihr Profilname, die Inhalte Ihrer Nachrichten sowie Verbindungs- und Metadaten (z. B. der Zeitpunkt einer Nachricht) verarbeitet. Die Inhalte der Nachrichten sind Ende-zu-Ende-verschlüsselt und für WhatsApp nicht lesbar. Metadaten werden von WhatsApp verarbeitet und können an die Meta Platforms, Inc. in den USA übermittelt werden. Die Meta Platforms, Inc. ist nach dem EU-US Data Privacy Framework zertifiziert.",
       "Die Verarbeitung erfolgt zur Durchführung unserer Zusammenarbeit auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO. Soweit Sie uns Informationen über Ihre Gesundheit mitteilen, verarbeiten wir diese auf Grundlage Ihrer ausdrücklichen Einwilligung (Art. 9 Abs. 2 lit. a DSGVO).",
-      "Telegram hat seinen Sitz außerhalb der Europäischen Union und hat gemäß Art. 27 DSGVO einen Vertreter in der EU benannt. Nach eigenen Angaben speichert Telegram die Daten von Nutzerinnen und Nutzern, die sich in der EU registriert haben, in Rechenzentren in den Niederlanden. Eine Verarbeitung außerhalb der EU kann jedoch nicht ausgeschlossen werden.",
-      "Die Nachrichten werden gelöscht, sobald sie für die Zusammenarbeit nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungsfristen entgegenstehen."
+      "Die Nachrichten werden gelöscht, sobald sie für die Zusammenarbeit nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungsfristen entgegenstehen. Weitere Informationen finden Sie in der Datenschutzerklärung von WhatsApp: https://www.whatsapp.com/legal/privacy-policy-eea"
     ],
     "added": true
   },
@@ -497,7 +501,7 @@ export const EN: LegalSection[] = [
     "added": true
   },
   {
-    "h2": "7. Booking appointments and online meetings",
+    "h2": "7. Booking appointments, phone calls and online meetings",
     "rows": [
       {
         "h3": "Booking appointments via Calendly"
@@ -512,6 +516,11 @@ export const EN: LegalSection[] = [
       "We manage agreed appointments in Google Calendar. The provider is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. In doing so, the data belonging to the appointment is processed (e.g. name, email address, time and subject of the appointment). This website itself does not embed Google Calendar.",
       "Processing is based on Art. 6(1)(b) GDPR insofar as the appointment serves to initiate or perform a contract, and otherwise on our legitimate interest in orderly appointment management (Art. 6(1)(f) GDPR). Data may be transferred to Google LLC in the USA; Google LLC is certified under the EU-US Data Privacy Framework. Further information: https://policies.google.com/privacy",
       {
+        "h3": "Initial calls by phone"
+      },
+      "Initial calls may take place by phone. In this case we process your phone number, the content of the call and notes we take during the call.",
+      "Processing takes place in order to prepare our work together on the basis of Art. 6(1)(b) GDPR. The notes are deleted as soon as they are no longer required for this purpose and no statutory retention periods prevent this.",
+      {
         "h3": "Online meetings via Zoom"
       },
       "Initial consultations and sessions may take place as online meetings. For this we use Zoom (provider: Zoom Communications, Inc., USA). You receive the access link from us with the appointment confirmation or at the start of our work together.",
@@ -522,13 +531,12 @@ export const EN: LegalSection[] = [
     "added": true
   },
   {
-    "h2": "8. Communication via Telegram",
+    "h2": "8. Communication via WhatsApp Business",
     "rows": [
-      "During our work together, we use the messenger service Telegram (Telegram Business) for support between sessions. Information on the provider and its data processing can be found in Telegram’s privacy policy: https://telegram.org/privacy",
-      "When communicating via Telegram, the data processed includes in particular your username or phone number, your profile name, the content of your messages and connection data (e.g. the time of a message).",
+      "During our work together, we use WhatsApp Business for support between sessions. The provider is WhatsApp Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Ireland.",
+      "The data processed includes in particular your phone number, your profile name, the content of your messages and connection and metadata (e.g. the time of a message). The content of the messages is end-to-end encrypted and cannot be read by WhatsApp. Metadata is processed by WhatsApp and may be transferred to Meta Platforms, Inc. in the USA. Meta Platforms, Inc. is certified under the EU-US Data Privacy Framework.",
       "Processing takes place in order to carry out our work together on the basis of Art. 6(1)(b) GDPR. Insofar as you share information about your health with us, we process it on the basis of your explicit consent (Art. 9(2)(a) GDPR).",
-      "Telegram is based outside the European Union and has appointed a representative in the EU under Art. 27 GDPR. According to its own information, Telegram stores the data of users who registered in the EU in data centres in the Netherlands. Processing outside the EU cannot be ruled out, however.",
-      "The messages are deleted as soon as they are no longer required for our work together and no statutory retention periods prevent this."
+      "The messages are deleted as soon as they are no longer required for our work together and no statutory retention periods prevent this. Further information can be found in WhatsApp’s privacy policy: https://www.whatsapp.com/legal/privacy-policy-eea"
     ],
     "added": true
   },

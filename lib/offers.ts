@@ -39,7 +39,7 @@ export const PLANS: Plan[] = [
     tagline: "You & me. One focused shift. For the decision that can’t wait.",
     included: [
       { text: "3 private 1:1 Sessions, jeweils online für 60 Minuten" },
-      { text: "3 Telegram Support-Slots" },
+      { text: "3 Priority Support Slots" },
       { text: "Mindset & Clarity" },
       { text: "individuelle Analyse der aktuellen Situation" },
       { text: "Perspektivenwechsel und Aufdecken mentaler Begrenzungen" },
@@ -69,7 +69,7 @@ export const PLANS: Plan[] = [
     tagline: "You & me. Deep transformation. Move what you already know needs to change.",
     included: [
       { text: "6 Private 1:1 Sessions, jeweils online für 75 Minuten" },
-      { text: "6 Telegram Support-Slots" },
+      { text: "6 Priority Support Slots" },
       { text: "Clarity Mirror Access über die gesamten 12 Wochen" },
       { text: "Mindset & Clarity" },
       { text: "Decision Making" },
@@ -115,7 +115,7 @@ export const PLANS: Plan[] = [
         text: "Deine ersten 5 Sessions gehören ausschließlich dir und deiner individuellen Entwicklung. Ab dem dritten Monat öffnet sich zusätzlich der Secret Space. Deine private 1:1 Begleitung läuft dabei selbstverständlich weiter.",
         note: true,
       },
-      { text: "9 Telegram Support-Slots" },
+      { text: "9 Priority Support Slots" },
       { text: "Clarity Mirror Access über die gesamten 6 Monate" },
       { text: "tiefgehende Mindset- und Clarity Arbeit" },
       { text: "Decision Making bei persönlichen und beruflichen Entscheidungen" },
