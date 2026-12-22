@@ -95,7 +95,8 @@ export default function Home() {
                   <p className="text-[1.1rem] font-semibold tracking-[0.01em] text-brown">
                     Think consciously. Change everything.
                   </p>
-                  <p className="script mt-3 text-[2rem] text-burgundy md:text-[2.2rem]" aria-label="Her Ascendancy">
+                  {/* phones: the signature stays under the claim; desktop: it has its own centred line below (22 Dec) */}
+                  <p className="script mt-3 text-[2rem] text-burgundy md:hidden" aria-label="Her Ascendancy">
                     Her Ascendancy
                   </p>
                 </div>
@@ -105,7 +106,14 @@ export default function Home() {
           </div>
 
           {/* CTA centred beneath the self-presentation (client wish 30 Oct), label bold for emphasis */}
-          <Reveal delay={200} className="mt-16 flex flex-col items-center gap-5 text-center md:mt-20">
+          {/* Desktop and tablet (client, 22 Dec): "Her Ascendancy" centred on its own across the whole header,
+              the claim above stays left in its column; directly above "Ready to meet the standard?" */}
+          <Reveal delay={160} className="mt-16 hidden text-center md:mt-20 md:block">
+            <p className="script text-[2.4rem] leading-none text-burgundy lg:text-[2.6rem]" aria-label="Her Ascendancy">
+              Her Ascendancy
+            </p>
+          </Reveal>
+          <Reveal delay={200} className="mt-16 flex flex-col items-center gap-5 text-center md:mt-10">
             <span className="label-strong text-brown">Ready to meet the standard?</span>
             <a href={CALENDLY} className="btn btn-solid" title="Kostenfreies Erstgespräch – Calendly">
               Kostenfreies Erstgespräch vereinbaren
