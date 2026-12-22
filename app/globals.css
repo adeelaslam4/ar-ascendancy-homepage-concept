@@ -2603,15 +2603,30 @@ main[lang="de"] .legal h3, main[lang="de"] .legal h4 { hyphens: auto; }
 /* Privacy policy: Art. 21 objection right set apart in normal case (client, 16 Dec: no capitals) */
 .legal .legal-box { border-left: 2px solid var(--color-gold-line, #C9AD8C); background: #F4EDE7; padding: 1rem 1.25rem; color: #4A3434; font-weight: 500; }
 
-/* Offer boxes: tool names in Caviar Dreams (client, 18 Dec) */
-.plan-h.is-caviar { font-family: var(--font-caviar); font-weight: 700; font-size: 1.02rem; letter-spacing: 0.06em; }
+/* Offer boxes: bold words in the Priority Support Slot (client, 22 Dec); tool names in the same type as "Investition" */
+.plan-small strong { font-weight: 600; color: var(--color-brown); }
 
-/* 1:1 page, pain points on phones (client, 18 Dec): the golden canvas fills the whole section like behind the
-   gain points; the upright photo stays at the top and fades into it */
+/* 1:1 page, pain points on phones (client, 22 Dec): only her photo, filling the whole section, faint like the
+   gain points; no stacked canvas. object-position keeps her hand and sleeve in view instead of only hair. */
 .haltung-bg.phone-fill { display: none; }
 @media (max-width: 639.98px) {
-  .haltung-bg.phone-fill { display: block; }
-  .haltung-bg.phone-fill img { object-position: center top; }
-  .haltung-bg.phone-fill::after { background: none; }
-  .haltung-bg.phone-top::after { background: none; }
+  .haltung-bg.phone-top picture { height: 100%; }
+  .haltung-bg.phone-top img {
+    height: 100%; aspect-ratio: auto; object-position: 28% 40%;
+    -webkit-mask-image: none; mask-image: none;
+  }
+  .haltung-bg.phone-top::after {
+    background: linear-gradient(to bottom, var(--color-cream-soft) 0%, transparent 8%, transparent 92%, var(--color-cream-soft) 100%);
+  }
+}
+
+/* Homepage "Ready for your new reality?" on phones (client, 22 Dec): her face free at the top of the card,
+   the heading starts below her chin. 100vw - 2rem = card width on phones (wrapper px-4). */
+@media (max-width: 639.98px) {
+  .haltung-bg.on-band img { object-position: center top; }
+  .cta-card > .haltung-bg.on-band + div {
+    padding-top: calc((100vw - 2rem) * 0.8);
+    padding-bottom: 2.5rem;
+    gap: 1.5rem;
+  }
 }

@@ -168,7 +168,7 @@ export default function OffersEn() {
                 </a>
               </Reveal>
             </div>
-            <Reveal variant="image" delay={150} className="mx-auto w-full max-w-[420px] pr-4 pt-4 md:col-span-5 md:max-w-none md:pl-4 lg:pl-10">
+            <Reveal variant="image" delay={150} className="mx-auto w-full max-w-[420px] pr-4 pt-4 max-md:order-first md:col-span-5 md:max-w-none md:pl-4 lg:pl-10">
               <div className="arch-wrap">
               <figure className="frame drift ratio">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -499,7 +499,7 @@ export default function OffersEn() {
                     {/* Her texts of 18 Dec, translated (switch from Telegram to WhatsApp Business) */}
                     <div>
                       <div className="flex flex-wrap items-center gap-3">
-                        <p className="plan-h is-caviar">Clarity Mirror</p>
+                        <p className="plan-h">Clarity Mirror</p>
                         <span className="pill-note">48 h response time</span>
                       </div>
                       <p className="plan-small mt-3">
@@ -509,27 +509,28 @@ export default function OffersEn() {
                         patterns, so you gain clarity for your next steps.
                       </p>
                       <p className="plan-small mt-4">
-                        With this tool, I would like to hand you your structured reflections at the end of our work
-                        together. That way you can trace your development later, deepen the insights you have gained and
-                        consciously carry them forward.
+                        With this tool, I’d like to provide you with your structured reflections at the end of our work
+                        together. This allows you to revisit your development later, deepen the insights you have gained
+                        and consciously carry them forward.
                       </p>
                     </div>
                     <div>
-                      <p className="plan-h is-caviar">Priority Support Slot</p>
+                      <p className="plan-h">Priority Support Slot</p>
                       <p className="plan-small mt-3">
                         The Priority Support Slot covers one specific topic, including my personal reply and a short
                         follow-up.
                       </p>
                       <p className="plan-small mt-4">
-                        It is meant for something you want to give priority between two meetings and whose occasion you do
-                        not want to reflect on long-term in the Clarity Mirror.
+                        It is intended for a matter you want to prioritize between two meetings, where you do not wish to
+                        reflect on the underlying situation over the long term in the Clarity Mirror.
                       </p>
                       <p className="plan-small mt-4">
-                        You are welcome to send me your message at any time. My personal reply follows within 24 hours,
-                        Monday to Friday, during the stated business hours.
+                        You are welcome to send me your message at any time. I respond personally within{" "}
+                        <strong>24 hours</strong>, <strong>Monday to Friday</strong>, during the{" "}
+                        <strong>stated business hours</strong>.
                       </p>
                       <p className="plan-small mt-4">
-                        Weekends and public holidays are not counted when calculating the response time. Communication
+                        Weekends and public holidays are excluded when calculating the response time. Communication
                         takes place via WhatsApp Business.
                       </p>
                     </div>

@@ -186,7 +186,7 @@ export default function Angebot() {
                 </a>
               </Reveal>
             </div>
-            <Reveal variant="image" delay={150} className="mx-auto w-full max-w-[420px] pr-4 pt-4 md:col-span-5 md:max-w-none md:pl-4 lg:pl-10">
+            <Reveal variant="image" delay={150} className="mx-auto w-full max-w-[420px] pr-4 pt-4 max-md:order-first md:col-span-5 md:max-w-none md:pl-4 lg:pl-10">
               <div className="arch-wrap">
               <figure className="frame drift ratio">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -522,23 +522,23 @@ export default function Angebot() {
                         the gold box only for the Clarity Mirror, the support hours written out below instead. */}
                     <div>
                       <div className="flex flex-wrap items-center gap-3">
-                        <p className="plan-h is-caviar">Clarity Mirror</p>
+                        <p className="plan-h">Clarity Mirror</p>
                         <span className="pill-note">48 Std. Antwortzeit</span>
                       </div>
                       <p className="plan-small mt-3">
                         Der Clarity Mirror ermöglicht dir einen geschützten Raum für strukturierte, langfristige
                         Selbstreflexion. Er dient dir zwischen unseren Calls, damit du mit einer Frage oder Unsicherheit
-                        nicht zwei Wochen alleine weiterlaufen musst. Du erhältst hier meine situative Unterstützung und
+                        nicht zwei Wochen alleine weiterlaufen musst.<br className="sm:hidden" /> Du erhältst hier meine situative Unterstützung und
                         einen Spiegel für deine wiederkehrenden Muster, um Klarheit für deine nächsten Schritte zu gewinnen.
                       </p>
                       <p className="plan-small mt-4">
                         Bei diesem Tool möchte ich dir nach Ablauf unserer Zusammenarbeit deine strukturierten Reflexionen
-                        mitgeben. So kannst du deine Entwicklung auch später nachvollziehen, gewonnene Erkenntnisse vertiefen
+                        mitgeben.<br className="sm:hidden" /> So kannst du deine Entwicklung auch später nachvollziehen, gewonnene Erkenntnisse vertiefen
                         und bewusst weiterführen.
                       </p>
                     </div>
                     <div>
-                      <p className="plan-h is-caviar">Priority Support Slot</p>
+                      <p className="plan-h">Priority Support Slot</p>
                       <p className="plan-small mt-3">
                         Der Priority Support Slot umfasst ein konkretes Thema inklusive meiner persönlichen Antwort und eines
                         kurzen Follow-ups.
@@ -549,7 +549,7 @@ export default function Angebot() {
                       </p>
                       <p className="plan-small mt-4">
                         Du darfst mir deine Nachricht gerne jederzeit zukommen lassen. Meine persönliche Rückmeldung erfolgt
-                        innerhalb von 24 Std., von Montag-Freitag zu den angegebenen Geschäftszeiten.
+                        innerhalb von <strong>24 Std.</strong>, von <strong>Montag-Freitag</strong> zu den <strong>angegebenen Geschäftszeiten</strong>.
                       </p>
                       <p className="plan-small mt-4">
                         Wochenenden und gesetzliche Feiertage werden bei der Berechnung der Antwortfrist nicht
