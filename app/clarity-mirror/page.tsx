@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import ClarityDemo from "@/components/clarity/ClarityDemo";
+import ClarityMirror from "@/components/clarity/ClarityMirror";
 
-/* ─── Clarity Mirror: design preview (16 Dec 2026) ─────────────────────────────────────────────
-   A clickable preview of the private client area Alina asked for on 14 and 15 Dec. It is not part
-   of the website and not linked in the menu. Everything on it is sample data held in memory:
-   no login, no database, no email. The real version would be a WordPress build on her hosting.
-   Files: this page, components/clarity/ClarityDemo.tsx, lib/clarity-demo.ts and the
-   "Clarity Mirror preview" block at the end of app/globals.css. */
+/* ─── Clarity Mirror demo, version 1 (27 Dec 2026) ──────────────────────────────────────────────
+   Clickable demo of the private client area for the call on 28 Dec. Not linked in the menu,
+   noindex, sample data only. Version 2 is at /clarity-mirror/v2.
+   Files: components/clarity/ClarityMirror.tsx, lib/clarity-ui.ts (texts), lib/clarity-demo.ts
+   (sample data), app/clarity-mirror/clarity.css. */
 
-export const metadata: Metadata = { title: "Clarity Mirror (design preview) | A.R. ASCENDANCY", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Clarity Mirror (Demo, Version 1) | A.R. ASCENDANCY", robots: { index: false, follow: false } };
 
 export default function Page() {
-  return <ClarityDemo />;
+  return <ClarityMirror version={1} />;
 }
