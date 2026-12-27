@@ -2630,3 +2630,34 @@ main[lang="de"] .legal h3, main[lang="de"] .legal h4 { hyphens: auto; }
     gap: 1.5rem;
   }
 }
+
+/* ── Clarity Mirror demo, 27 Dec: consent step, password help, security panel, PDF export ── */
+.cm-linkbtn { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(74, 52, 46, 0.3); }
+.cm-linkbtn:hover { color: var(--color-burgundy); }
+.cm-consent { display: flex; gap: 0.8rem; align-items: flex-start; font-size: 0.92rem; line-height: 1.55; padding: 1rem 1.1rem; border: 1px solid rgba(74, 52, 46, 0.16); border-radius: 1rem; background: rgba(255, 253, 249, 0.7); cursor: pointer; }
+.cm-consent input { width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; flex: none; accent-color: #4a342e; }
+.cm-consent-err { color: var(--color-burgundy); font-size: 0.86rem; margin: 0; }
+.cm-sec { margin-top: 2.2rem; padding-top: 1.8rem; border-top: 1px solid rgba(74, 52, 46, 0.12); display: grid; gap: 0.7rem; }
+.cm-sec .cm-rows li { font-size: 0.9rem; }
+.cm-sec-later { margin-top: 0.6rem; }
+.cm-rows.is-later li { opacity: 0.72; }
+.cm-print { display: none; }
+@media print {
+  @page { size: A4; margin: 18mm 16mm; }
+  body * { visibility: hidden !important; }
+  .cm-print, .cm-print * { visibility: visible !important; }
+  .cm-print { display: block; position: absolute; inset: 0 auto auto 0; width: 100%; color: #2b1f1b; font-size: 10.5pt; line-height: 1.55; background: #fff; }
+  .cm-print-head { display: flex; gap: 8mm; align-items: center; padding-bottom: 6mm; margin-bottom: 6mm; border-bottom: 0.6pt solid #c9b28d; }
+  .cm-print-logo { width: 26mm; height: auto; }
+  .cm-print-kicker { font-size: 8pt; letter-spacing: 0.18em; text-transform: uppercase; color: #8a6d43; margin: 0 0 1mm; }
+  .cm-print h1 { font-family: var(--font-display, serif); font-size: 22pt; margin: 0 0 1mm; font-weight: 400; }
+  .cm-print-head p { margin: 0; }
+  .cm-print-made { font-size: 8.5pt; color: #7a6a62; margin-top: 1mm !important; }
+  .cm-print-entry { break-inside: avoid; margin-bottom: 6mm; }
+  .cm-print-entry h2 { font-family: var(--font-display, serif); font-size: 13pt; font-weight: 400; margin: 0 0 2mm; color: #4a342e; }
+  .cm-print-msg { padding: 2mm 0 2mm 4mm; border-left: 1.2pt solid #e4d6c1; margin-bottom: 2mm; }
+  .cm-print-msg.is-alina { border-left-color: #8a1c2b; }
+  .cm-print-msg p { margin: 0; }
+  .cm-print-who { font-size: 8pt; letter-spacing: 0.06em; color: #8a6d43; margin-bottom: 0.8mm !important; }
+  .cm-print-foot { margin-top: 8mm; padding-top: 3mm; border-top: 0.6pt solid #c9b28d; font-size: 8pt; color: #7a6a62; }
+}

@@ -13,7 +13,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { DEFAULTS, DEMO_TODAY, PROGRAMMES, SEED, STR, isOpen, lastDate, type Bi, type Client, type Entry, type Lang } from "@/lib/clarity-demo";
 
-type Screen = "login" | "space" | "studio";
+type Screen = "login" | "consent" | "space" | "studio";
 type StudioMode = "thread" | "new" | "settings";
 type T = (typeof STR)["de"];
 type Fmt = ReturnType<typeof makeFmt>;
@@ -140,6 +140,9 @@ export default function ClarityDemo() {
   const [guidelines, setGuidelines] = useState<string[] | null>(null);
   const [deleteAfter, setDeleteAfter] = useState(DEFAULTS.deleteAfterDays);
   const [askDelete, setAskDelete] = useState(false);
+  const [consented, setConsented] = useState(false);
+  const [consentErr, setConsentErr] = useState(false);
+  const [printId, setPrintId] = useState<string | null>(null);
   const top = useRef<HTMLDivElement>(null);
   const pane = useRef<HTMLElement>(null);
 
@@ -157,6 +160,13 @@ export default function ClarityDemo() {
     return () => window.clearTimeout(id);
   }, [toast]);
 
+  /* PDF export: the history is laid out in a print-only block and the browser makes the PDF.
+     Nothing is sent to a server, as promised to Alina on 21 Dec. */
+  const printHistory = (id: string) => {
+    setPrintId(id);
+    setToast(STR[lang].printToast);
+    window.setTimeout(() => window.print(), 250);
+  };
   const go = (s: Screen) => {
     setScreen(s);
     setQuery("");
@@ -245,7 +255,7 @@ export default function ClarityDemo() {
                 className="cm-form"
                 onSubmit={(e) => {
                   e.preventDefault();
-                  go("space");
+                  go(consented ? "space" : "consent");
                 }}
               >
                 <label className="cm-field">
@@ -261,7 +271,9 @@ export default function ClarityDemo() {
                     {t.signIn}
                     <Icon name="ne" size={16} />
                   </button>
-                  <span className="cm-quiet">{t.forgot}</span>
+                  <button type="button" className="cm-quiet cm-linkbtn" onClick={() => setToast(t.forgotToast)}>
+                    {t.forgot}
+                  </button>
                 </div>
               </form>
               <p className="cm-quiet cm-lockline">
@@ -275,7 +287,59 @@ export default function ClarityDemo() {
           </main>
         )}
 
-        {screen !== "login" && (
+        {screen === "consent" && (
+          <main key="consent" className="cm-shell cm-login cm-in">
+            <figure className="cm-login-photo">
+              <Image src={PHOTO.login} alt="Alina Rogall" width={1600} height={2000} unoptimized />
+              <figcaption>
+                <span>{t.claim}</span>
+                <span className="cm-script">Her Ascendancy</span>
+              </figcaption>
+            </figure>
+            <div className="cm-login-side">
+              <p className="label cm-login-tag">{t.consentKicker}</p>
+              <h1 className="display cm-login-title">{t.consentTitle}</h1>
+              <p className="cm-login-lead">{t.consentLead}</p>
+              <form
+                className="cm-form"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!consented) return setConsentErr(true);
+                  go("space");
+                }}
+              >
+                <label className="cm-consent">
+                  <input
+                    type="checkbox"
+                    checked={consented}
+                    onChange={(e) => {
+                      setConsented(e.target.checked);
+                      setConsentErr(false);
+                    }}
+                  />
+                  <span>{t.consentBox}</span>
+                </label>
+                {consentErr && (
+                  <p className="cm-consent-err" role="alert">
+                    {t.consentNeed}
+                  </p>
+                )}
+                <div className="cm-login-actions">
+                  <button type="submit" className="cm-primary">
+                    {t.consentGo}
+                    <Icon name="ne" size={16} />
+                  </button>
+                  <a className="cm-quiet" href={lang === "de" ? "/datenschutz" : "/en/privacy"} target="_blank" rel="noreferrer">
+                    {t.consentLink}
+                  </a>
+                </div>
+              </form>
+              <p className="cm-quiet cm-faint">{t.consentNote}</p>
+            </div>
+          </main>
+        )}
+
+        {screen !== "login" && screen !== "consent" && (
           <div key={screen} className="cm-shell cm-app cm-in">
             {/* Rail */}
             <aside className="cm-rail">
@@ -527,7 +591,7 @@ export default function ClarityDemo() {
                             <span className="cm-pill-label">{t.endNow}</span>
                           </button>
                         )}
-                        <button type="button" className="cm-pill is-icon" aria-label={t.exportClient} onClick={() => setToast(t.exportToast)}>
+                        <button type="button" className="cm-pill is-icon" aria-label={t.exportClient} onClick={() => printHistory(active.id)}>
                           <Icon name="download" size={15} />
                           <span className="cm-pill-label">{t.exportClient}</span>
                         </button>
@@ -718,6 +782,24 @@ export default function ClarityDemo() {
                           <Icon name="ne" size={16} />
                         </button>
                       </form>
+                      <section className="cm-sec" aria-labelledby="cm-sec-title">
+                        <h3 id="cm-sec-title" className="cm-widget-title">
+                          <Icon name="lock" />
+                          {t.secTitle}
+                        </h3>
+                        <p className="cm-quiet">{t.secLead}</p>
+                        <ul className="cm-rows">
+                          {t.secNow.map((x) => (
+                            <li key={x}>{x}</li>
+                          ))}
+                        </ul>
+                        <p className="label cm-sec-later">{t.secLaterTitle}</p>
+                        <ul className="cm-rows is-later">
+                          {t.secLater.map((x) => (
+                            <li key={x}>{x}</li>
+                          ))}
+                        </ul>
+                      </section>
                     </div>
                   )}
                 </section>
@@ -766,7 +848,7 @@ export default function ClarityDemo() {
                           {t.ownTitle}
                         </h2>
                         <p>{t.ownLead}</p>
-                        <button type="button" className="cm-primary is-light" onClick={() => setToast(t.exportToast)}>
+                        <button type="button" className="cm-primary is-light" onClick={() => printHistory(me.id)}>
                           {t.download}
                           <Icon name="ne" size={16} />
                         </button>
@@ -859,6 +941,43 @@ export default function ClarityDemo() {
           </div>
         )}
       </div>
+
+      {/* Print-only layout for the PDF export (hidden on screen) */}
+      {(() => {
+        const pc = printId ? clients.find((c) => c.id === printId) : undefined;
+        if (!pc) return null;
+        return (
+          <div className="cm-print" aria-hidden="true">
+            <header className="cm-print-head">
+              <Image src="/logo/lockup-original@2x.png" alt="" width={1000} height={1000} unoptimized className="cm-print-logo" />
+              <div>
+                <p className="cm-print-kicker">{t.printTitle}</p>
+                <h1>{pc.name}</h1>
+                <p>
+                  {t.programme}: {pc.programme} · {fmt.long(pc.start)} – {fmt.long(pc.end)}
+                </p>
+                <p className="cm-print-made">{t.printMade(fmt.long(DEMO_TODAY))}</p>
+              </div>
+            </header>
+            {[...pc.entries]
+              .sort((x, y) => x.date.localeCompare(y.date))
+              .map((e) => (
+                <section key={e.id} className="cm-print-entry">
+                  <h2>{t.reflectionOf(fmt.long(e.date))}</h2>
+                  {e.msgs.map((m, i) => (
+                    <div key={i} className={m.from === "a" ? "cm-print-msg is-alina" : "cm-print-msg"}>
+                      <p className="cm-print-who">
+                        {m.from === "a" ? t.replyFrom : t.you} · {fmt.long(m.date)}
+                      </p>
+                      <p>{tx(m.text)}</p>
+                    </div>
+                  ))}
+                </section>
+              ))}
+            <footer className="cm-print-foot">{t.footer}</footer>
+          </div>
+        );
+      })()}
 
       <div className="cm-toast" role="status" aria-live="polite">
         {toast && <span>{toast}</span>}
