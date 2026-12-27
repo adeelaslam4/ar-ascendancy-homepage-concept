@@ -369,6 +369,12 @@ details.cmx-entry > .cmx-thread { padding: 0.2rem 1rem 1rem; }
 @keyframes cmx-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cmx-toast span { animation: none; } }
 
+/* Right column stays in view while the left one scrolls (desktop only; one column below 1181px) */
+@media (min-width: 1180.02px) {
+  .cmx-cols:not(.is-even) > :last-child { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; scrollbar-width: none; }
+  .cmx-cols:not(.is-even) > :last-child::-webkit-scrollbar { display: none; }
+}
+
 /* ── medium screens ── */
 @media (max-width: 1180px) {
   .cmx-frame { grid-template-columns: 13.5rem minmax(0, 1fr); }
