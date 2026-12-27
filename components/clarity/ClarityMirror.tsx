@@ -1496,7 +1496,7 @@ export default function ClarityMirror({ version }: { version: Version }) {
 
   /* ════ render ════ */
   return (
-    <div className={`cmx v${version}`} lang={lang}>
+    <div className={`cmx v${version} notranslate`} lang={lang} translate="no">
       <div className="cmx-demo" role="note">
         <span>{t.demoNote}</span>
         <div className="cmx-demo-tools">
