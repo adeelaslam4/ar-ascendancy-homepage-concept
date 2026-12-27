@@ -25,7 +25,7 @@ type Version = 1 | 2;
 
 const V = 9;
 const PHOTO = {
-  login: `/media/home-hero.jpg?v=${V}`,
+  login: `/media/clarity-mirror.jpg?v=${V}`, // her picture for the tool (ClarityMirrorPicture.jpg, 23 Dec)
   alina: `/media/offer-story.jpg?v=${V}`,
   studio: `/media/about-heute.jpg?v=${V}`,
 };
@@ -1537,7 +1537,7 @@ export default function ClarityMirror({ version }: { version: Version }) {
       {stage !== "app" && (
         <main className="cmx-login">
           <figure className="cmx-login-photo">
-            <Image src={role === "alina" ? PHOTO.studio : stage === "welcome" ? PHOTO.alina : PHOTO.login} alt="Alina Rogall" width={1600} height={2000} unoptimized priority />
+            <Image src={stage === "welcome" ? PHOTO.alina : PHOTO.login} alt={stage === "welcome" ? "Alina Rogall" : ""} width={1600} height={2000} unoptimized priority className={stage === "welcome" ? undefined : "is-mirror"} />
           </figure>
           <div className="cmx-login-side">
             <Image src="/logo/lockup-original@2x.png" alt="A.R. ASCENDANCY" width={1000} height={1000} unoptimized className="cmx-login-logo" />

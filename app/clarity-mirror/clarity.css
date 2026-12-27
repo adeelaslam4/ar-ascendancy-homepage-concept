@@ -94,6 +94,7 @@
 .cmx-login { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr); gap: 0; width: min(72rem, calc(100% - 3rem)); margin: 2.5rem auto; background: var(--paper); border-radius: var(--r-xl); box-shadow: var(--shadow); padding: 1rem; }
 .cmx-login-photo { margin: 0; border-radius: 1.5rem; overflow: hidden; min-height: 36rem; }
 .cmx-login-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.cmx-login-photo img.is-mirror { object-position: 50% 40%; }
 .cmx-login-side { display: flex; flex-direction: column; justify-content: center; gap: 1.1rem; padding: 2.5rem clamp(1.5rem, 4vw, 3.5rem); }
 .cmx-login-logo { width: 6.2rem; height: auto; margin-bottom: 0.4rem; }
 .cmx-login-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.4rem; }
@@ -388,6 +389,7 @@ details.cmx-entry > .cmx-thread { padding: 0.2rem 1rem 1rem; }
   .cmx-demo { padding: 0.6rem 1rem; }
   .cmx-login { grid-template-columns: minmax(0, 1fr); width: calc(100% - 1.5rem); margin: 0.75rem auto 1.5rem; padding: 0.6rem; border-radius: 1.6rem; }
   .cmx-login-photo { min-height: 0; aspect-ratio: 4 / 3.4; border-radius: 1.2rem; }
+  .cmx-login-photo img.is-mirror { object-position: 50% 24%; }
   .cmx-login-side { padding: 1.6rem 1rem 1.2rem; }
   .cmx-login-logo { width: 5rem; }
 
