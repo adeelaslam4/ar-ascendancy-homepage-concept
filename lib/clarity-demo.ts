@@ -233,26 +233,28 @@ export const SEED: Client[] = [
 ];
 
 export const DEFAULTS = {
+  /* Her own welcome text of 14 Dec (English, word for word); German: our suggestion for her approval */
   welcome: {
-    de: "Willkommen in deinem Clarity Mirror. Dieser Raum gehört nur dir und mir. Schreib hier auf, was dich zwischen unseren Calls bewegt: unfertig, ehrlich, in deinem Tempo. Ich lese jede Reflexion selbst und antworte dir persönlich.",
-    en: "Welcome to your Clarity Mirror. This space belongs only to you and me. Write down what moves you between our calls: unfinished, honest, at your own pace. I read every reflection myself and reply to you personally.",
+    de: "Willkommen in deinem Clarity Mirror.\nDies ist dein persönlicher Raum für bewusste Reflexion zwischen unseren Sessions.\nWann immer ein Gedanke, eine emotionale Reaktion, ein wiederkehrendes Muster oder eine Entscheidung auftaucht, darfst du sie hier festhalten.\nDu musst nicht alles durchdacht haben, bevor du es teilst.\nIch reflektiere deine Gedanken persönlich, hinterfrage Perspektiven, wo es nötig ist, und unterstütze dich dabei, mehr Klarheit und Selbstwahrnehmung zu entwickeln.\nThink consciously. Change everything.",
+    en: "Welcome to your Clarity Mirror.\nThis is your personal space for conscious reflection between our sessions.\nWhenever a thought, an emotional response, a recurring pattern or a decision arises, you are welcome to capture it here.\nYou don't need to have everything figured out before sharing it.\nI will personally reflect on your thoughts, challenge perspectives where needed and support you in developing greater clarity and self-awareness.\nThink consciously. Change everything.",
   },
+  /* Draft from her points of 14 Dec and her offer texts; she sets the final wording */
   guidelines: {
     de: [
       "Dieser Raum ist für deine Reflexionen zwischen unseren Calls. Für Termine und Organisatorisches schreib mir bitte per E-Mail.",
+      "Ich lese jede Reflexion selbst und antworte dir persönlich, innerhalb von 48 Std., Montag bis Freitag. Wochenenden und Feiertage zählen nicht.",
       "Für ein Thema, das Priorität hat, nutze deinen Priority Support Slot über WhatsApp Business.",
-      "Ich lese jede Reflexion selbst und antworte dir persönlich, innerhalb von 48 Std.",
+      "Der Austausch ist schriftlich. Es gibt keine Erreichbarkeit rund um die Uhr.",
       "Der Clarity Mirror ersetzt keine Therapie und ist kein Kanal für Notfälle.",
-      "Dein Zugang endet mit deinem Programm. Vorher kannst du alle Reflexionen und Antworten herunterladen.",
-      "Nur du und ich können diesen Raum sehen.",
+      "Dein Zugang gilt für die Dauer unserer Zusammenarbeit. Vorher kannst du alle Reflexionen und Antworten herunterladen.",
     ],
     en: [
       "This space is for your reflections between our calls. For appointments and organisation, please write to me by email.",
+      "I read every reflection myself and reply to you personally within 48 hours, Monday to Friday. Weekends and public holidays do not count.",
       "For a matter you want to prioritize, use your Priority Support Slot via WhatsApp Business.",
-      "I read every reflection myself and reply to you personally, within 48 hours.",
+      "The exchange is in writing. There is no round-the-clock availability.",
       "The Clarity Mirror does not replace therapy and is not a channel for emergencies.",
-      "Your access ends with your programme. Before that you can download all reflections and replies.",
-      "Only you and I can see this space.",
+      "Your access lasts for the duration of our work together. Before it ends, you can download all reflections and replies.",
     ],
   },
   deleteAfterDays: 30,
