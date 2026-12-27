@@ -17,7 +17,7 @@ import Image from "next/image";
 import { DEFAULTS, DEMO_TODAY, PROGRAMMES, SEED, isOpen, lastDate, type Bi, type Client, type Entry, type Lang, type Msg } from "@/lib/clarity-demo";
 import { UI, type UIStrings } from "@/lib/clarity-ui";
 
-type Stage = "login" | "consent" | "app";
+type Stage = "login" | "consent" | "welcome" | "two" | "app";
 type Role = "client" | "alina";
 type CView = "home" | "reflections" | "guide";
 type AView = "home" | "clients" | "new" | "settings";
@@ -30,6 +30,18 @@ const PHOTO = {
   studio: `/media/about-heute.jpg?v=${V}`,
 };
 const ME = "helena";
+const DEMO_PW = "clarity-demo";
+const DEMO_CODE = "482913";
+const MAX_FAILS = 5;
+/* New reflections per week, per programme (her request of 14 Dec: scope depending on the package).
+   A suggestion until she sets the numbers; 0 = no limit. Continuing a reflection does not count. */
+const QUOTA: Record<string, number> = { "Clarity Intensive": 2, Ascent: 3, Ascendancy: 4 };
+/* Monday of the week of a date */
+const weekStart = (iso: string) => {
+  const d = new Date(`${iso}T00:00:00Z`);
+  const wd = (d.getUTCDay() + 6) % 7;
+  return new Date(d.getTime() - wd * 86400000).toISOString().slice(0, 10);
+};
 
 /* ── dates ── */
 const DAY = 86400000;
@@ -194,12 +206,26 @@ export default function ClarityMirror({ version }: { version: Version }) {
   const [welcome, setWelcome] = useState<Bi>(DEFAULTS.welcome);
   const [guides, setGuides] = useState<string[] | null>(null);
   const [deleteAfter, setDeleteAfter] = useState(DEFAULTS.deleteAfterDays);
+  const [seenWelcome, setSeenWelcome] = useState(false);
+  const [aliAuthed, setAliAuthed] = useState(false);
+  const [pw, setPw] = useState(DEMO_PW);
+  const [fails, setFails] = useState(0);
+  const [code, setCode] = useState(DEMO_CODE);
+  const [codeErr, setCodeErr] = useState(false);
+  const [simEnd, setSimEnd] = useState(false);
+  const [quota, setQuota] = useState<Record<string, number>>(QUOTA);
+  const [client2fa, setClient2fa] = useState<"optional" | "required">("optional");
 
   const t = UI[lang];
   const fmt = useMemo(() => makeFmt(lang), [lang]);
   const tx = (v: Bi) => (typeof v === "string" ? v : v[lang]);
   const me = clients.find((c) => c.id === ME) ?? clients[0];
   const guideList = guides ?? DEFAULTS.guidelines[lang];
+
+  /* ?lang=en from the "Client Login" link on the English pages */
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("lang") === "en") setLang("en");
+  }, []);
 
   useEffect(() => {
     if (!toast) return;
@@ -223,9 +249,19 @@ export default function ClarityMirror({ version }: { version: Version }) {
     if (entry) setOpen(true);
     top();
   };
-  const goA = (v: AView, client: string | null = null) => {
+  const goA = (v: AView, client: string | null = null, authed = aliAuthed) => {
     reset();
     setRole("alina");
+    setAView(v);
+    setClientId(client);
+    if (!authed) {
+      setFails(0);
+      setPw(DEMO_PW);
+      setCode(DEMO_CODE);
+      setStage("login");
+      top();
+      return;
+    }
     setStage("app");
     setAView(v);
     setClientId(client);
@@ -247,7 +283,13 @@ export default function ClarityMirror({ version }: { version: Version }) {
   /* ── derived ── */
   const myEntries = [...me.entries].sort(byNewest);
   const unreadReply = myEntries.find((e) => e.msgs[e.msgs.length - 1].from === "a");
-  const meLeft = Math.max(0, daysBetween(DEMO_TODAY, me.end));
+  /* The demo switch "5 days before end" shows what a client sees in her last days */
+  const meLeft = simEnd ? 5 : Math.max(0, daysBetween(DEMO_TODAY, me.end));
+  const meEnd = simEnd ? addDays(DEMO_TODAY, 5) : me.end;
+  const usedThisWeek = (c: Client) => c.entries.filter((e) => e.date >= weekStart(DEMO_TODAY)).length;
+  const limitOf = (c: Client) => quota[c.programme] ?? 0;
+  const quotaFull = (c: Client) => limitOf(c) > 0 && usedThisWeek(c) >= limitOf(c);
+  const quotaText = (c: Client) => (limitOf(c) > 0 ? t.quotaOf(usedThisWeek(c), limitOf(c)) : t.quotaFree);
   const active = clients.filter((c) => c.status === "active" || c.status === "paused");
   const waitingList = clients.filter(waiting).sort((a, b) => lastDate(latest(a)!).localeCompare(lastDate(latest(b)!)));
   const endingSoon = active.filter((c) => daysBetween(DEMO_TODAY, c.end) <= 30);
@@ -368,13 +410,17 @@ export default function ClarityMirror({ version }: { version: Version }) {
         <p>
           {t.daysWord(meLeft)} {t.remaining}
           <br />
-          <span className="cmx-quiet">{t.until(fmt.long(me.end))}</span>
+          <span className="cmx-quiet">{t.until(fmt.long(meEnd))}</span>
         </p>
       </div>
       <span className="cmx-bar is-wide" aria-hidden="true">
-        <span style={{ width: `${progress(me)}%` }} />
+        <span style={{ width: `${simEnd ? 96 : progress(me)}%` }} />
       </span>
       <dl className="cmx-facts">
+        <div>
+          <dt>{t.quotaTitle}</dt>
+          <dd>{quotaText(me)}</dd>
+        </div>
         <div>
           <dt>{t.programme}</dt>
           <dd>{me.programme}</dd>
@@ -576,6 +622,63 @@ export default function ClarityMirror({ version }: { version: Version }) {
     );
   };
 
+  /* Emails to one client: what is sent when, and exactly what it says (never the reflection text) */
+  const Mails = ({ c }: { c: Client }) => {
+    const first = firstName(c.name);
+    const del = addDays(c.end, deleteAfter);
+    const rem = addDays(c.end, -5);
+    const when = (d: string) => (d <= DEMO_TODAY ? t.mailSent(fmt.mid(d)) : t.mailPlanned(fmt.mid(d)));
+    const items: [string, string, string, string][] = [
+      [t.mailInvite, when(c.start), t.mInviteS, t.mInviteB],
+      [t.mailReply, t.mailEach, t.mReplyS, t.mReplyB],
+      [t.mailReminder, when(rem), t.mRemS, t.mRemB(fmt.long(c.end))],
+      [t.mailEnded, when(c.end), t.mEndS, t.mEndB(fmt.long(del))],
+    ];
+    return (
+      <section className="cmx-mails">
+        <h3 className="cmx-h3">
+          <Icon name="mail" />
+          {t.mailsTitle}
+        </h3>
+        <p className="cmx-quiet">{t.mailsLead}</p>
+        {items.map(([name, status, subj, body]) => (
+          <details key={name} className="cmx-entry">
+            <summary>
+              <span className="cmx-date">{name}</span>
+              <span className="cmx-quiet">{status}</span>
+              <Icon name="next" size={15} />
+            </summary>
+            <div className="cmx-mail">
+              <p className="cmx-mail-subj">
+                <span>{t.mailSubject}:</span> {subj}
+              </p>
+              <p>{t.hi(first)}</p>
+              <p>{body}</p>
+              <p className="cmx-sign script">{t.signature}</p>
+              <p className="cmx-quiet">A.R. ASCENDANCY · office@ar-ascendancy.com</p>
+            </div>
+          </details>
+        ))}
+      </section>
+    );
+  };
+
+  /* Shown to the client in her last 5 days (her request: download before access ends) */
+  const EndBanner = () =>
+    role === "client" && meLeft <= 5 ? (
+      <section className="cmx-banner" role="status">
+        <Icon name="clock" size={20} />
+        <div>
+          <p className="cmx-h3">{t.endSoon(meLeft)}</p>
+          <p>{t.endSoonLead}</p>
+        </div>
+        <button type="button" className="cmx-btn is-light" onClick={() => printHistory(me.id)}>
+          {t.download}
+          <Icon name="download" size={15} />
+        </button>
+      </section>
+    ) : null;
+
   /* ════ screens: client ════ */
 
   const ClientHome = () => {
@@ -757,24 +860,30 @@ export default function ClarityMirror({ version }: { version: Version }) {
               <p className="cmx-kicker">{t.navNew}</p>
               <h2 className="cmx-h1 is-pane">{t.composeNewTitle}</h2>
               <p className="cmx-quiet">{t.composeNewLead}</p>
-              <Composer
-                hint={t.hintClient}
-                id="cmx-new"
-                placeholder={t.composeNew}
-                label={t.send}
-                onSend={(s) => {
-                  add(me.id, null, { from: "c", date: DEMO_TODAY, text: s });
-                  setEntryId(null);
-                  setToast(t.sentToast);
-                }}
-              />
-              <div className="cmx-welcome">
-                <Avatar />
-                <div>
-                  <p className="cmx-msg-meta">{t.alina}</p>
-                  <p className="cmx-msg-text is-serif">{tx(welcome)}</p>
-                </div>
-              </div>
+              <p className="cmx-quota">
+                <Icon name="cal" size={15} />
+                <span>
+                  <strong>{t.quotaTitle}:</strong> {quotaText(me)}. {limitOf(me) > 0 && t.quotaNote}
+                </span>
+              </p>
+              {quotaFull(me) ? (
+                <p className="cmx-note is-strong">
+                  <Icon name="clock" size={16} />
+                  {t.quotaReached}
+                </p>
+              ) : (
+                <Composer
+                  hint={t.hintClient}
+                  id="cmx-new"
+                  placeholder={t.composeNew}
+                  label={t.send}
+                  onSend={(s) => {
+                    add(me.id, null, { from: "c", date: DEMO_TODAY, text: s });
+                    setEntryId(null);
+                    setToast(t.sentToast);
+                  }}
+                />
+              )}
             </div>
           ) : (
             <div className="cmx-read">
@@ -1095,6 +1204,10 @@ export default function ClarityMirror({ version }: { version: Version }) {
                     <dt>{t.access}</dt>
                     <dd>{c.status === "ended" ? t.deletionOn(fmt.mid(addDays(c.end, deleteAfter))) : t.daysLeft(left)}</dd>
                   </div>
+                  <div>
+                    <dt>{t.quotaTitle}</dt>
+                    <dd>{quotaText(c)}</dd>
+                  </div>
                 </dl>
                 <div className="cmx-actions">
                   {c.status !== "ended" && (
@@ -1186,6 +1299,7 @@ export default function ClarityMirror({ version }: { version: Version }) {
                 </details>
               ))}
               {c.entries.length === 0 && <p className="cmx-note">{t.noEntries}</p>}
+              {Mails({ c })}
             </div>
           )}
         </section>
@@ -1270,6 +1384,8 @@ export default function ClarityMirror({ version }: { version: Version }) {
                 .filter(Boolean),
             );
             setDeleteAfter(Math.max(1, Number(f.get("days")) || DEFAULTS.deleteAfterDays));
+            setQuota(Object.fromEntries(PROGRAMMES.map((pr) => [pr, Math.max(0, Number(f.get(`q-${pr}`)) || 0)])));
+            setClient2fa(f.get("twofa") === "required" ? "required" : "optional");
             setToast(t.savedToast);
           }}
         >
@@ -1292,6 +1408,25 @@ export default function ClarityMirror({ version }: { version: Version }) {
             </label>
           </div>
           <p className="cmx-quiet">{t.setDeleteNote}</p>
+          <fieldset className="cmx-fieldset">
+            <legend>{t.setQuota}</legend>
+            <div className="cmx-field-row is-three">
+              {PROGRAMMES.map((pr) => (
+                <label key={pr} className="cmx-field">
+                  <span>{pr}</span>
+                  <input name={`q-${pr}`} type="number" min={0} max={30} defaultValue={quota[pr] ?? 0} />
+                </label>
+              ))}
+            </div>
+            <p className="cmx-quiet">{t.setQuotaNote}</p>
+          </fieldset>
+          <label className="cmx-field">
+            <span>{t.set2fa}</span>
+            <select name="twofa" defaultValue={client2fa}>
+              <option value="optional">{t.twoOptional}</option>
+              <option value="required">{t.twoRequired}</option>
+            </select>
+          </label>
           <button type="submit" className="cmx-btn">
             {t.save}
           </button>
@@ -1334,6 +1469,10 @@ export default function ClarityMirror({ version }: { version: Version }) {
           { key: "settings", icon: "gear", label: t.navSettings, current: aView === "settings", go: () => goA("settings") },
         ];
   const signOut = () => {
+    if (role === "alina") setAliAuthed(false);
+    setFails(0);
+    setPw(DEMO_PW);
+    setCode(DEMO_CODE);
     reset();
     setStage("login");
     top();
@@ -1370,13 +1509,20 @@ export default function ClarityMirror({ version }: { version: Version }) {
             </a>
           </div>
           <div className="cmx-seg" role="group" aria-label="View">
-            <button type="button" aria-pressed={stage !== "app" || role === "client"} onClick={() => goC(cView)}>
+            <button type="button" aria-pressed={role === "client"} onClick={() => goC(cView)}>
               {t.viewClient}
             </button>
-            <button type="button" aria-pressed={stage === "app" && role === "alina"} onClick={() => goA(aView)}>
+            <button type="button" aria-pressed={role === "alina"} onClick={() => goA(aView)}>
               {t.viewAlina}
             </button>
           </div>
+          {role === "client" && (
+            <div className="cmx-seg" role="group" aria-label={t.simEnd}>
+              <button type="button" aria-pressed={simEnd} onClick={() => setSimEnd((v) => !v)}>
+                {t.simEnd}
+              </button>
+            </div>
+          )}
           <div className="cmx-seg" role="group" aria-label="Language">
             <button type="button" aria-pressed={lang === "de"} onClick={() => setLang("de")}>
               DE
@@ -1391,11 +1537,13 @@ export default function ClarityMirror({ version }: { version: Version }) {
       {stage !== "app" && (
         <main className="cmx-login">
           <figure className="cmx-login-photo">
-            <Image src={PHOTO.login} alt="Alina Rogall" width={1600} height={2000} unoptimized priority />
+            <Image src={role === "alina" ? PHOTO.studio : stage === "welcome" ? PHOTO.alina : PHOTO.login} alt="Alina Rogall" width={1600} height={2000} unoptimized priority />
           </figure>
           <div className="cmx-login-side">
             <Image src="/logo/lockup-original@2x.png" alt="A.R. ASCENDANCY" width={1000} height={1000} unoptimized className="cmx-login-logo" />
-            {stage === "login" ? (
+
+            {/* Client sign-in, with the lock after 5 failed attempts */}
+            {stage === "login" && role === "client" && (
               <>
                 <p className="cmx-tag">{t.claimTag}</p>
                 <h1 className="cmx-h1 is-login">{t.loginTitle}</h1>
@@ -1404,8 +1552,11 @@ export default function ClarityMirror({ version }: { version: Version }) {
                   className="cmx-form"
                   onSubmit={(e) => {
                     e.preventDefault();
-                    if (consented) goC("home");
-                    else setStage("consent");
+                    if (fails >= MAX_FAILS) return;
+                    if (pw !== DEMO_PW) return setFails((n) => n + 1);
+                    setFails(0);
+                    if (!consented) setStage("consent");
+                    else goC("home");
                   }}
                 >
                   <label className="cmx-field">
@@ -1414,10 +1565,15 @@ export default function ClarityMirror({ version }: { version: Version }) {
                   </label>
                   <label className="cmx-field">
                     <span>{t.password}</span>
-                    <input type="password" value="clarity-demo" readOnly />
+                    <input type="password" value={pw} onChange={(e) => setPw(e.target.value)} disabled={fails >= MAX_FAILS} aria-invalid={fails > 0} autoComplete="off" />
                   </label>
+                  {fails > 0 && (
+                    <p className="cmx-err" role="alert">
+                      {fails >= MAX_FAILS ? t.locked : t.pwWrong(MAX_FAILS - fails)}
+                    </p>
+                  )}
                   <div className="cmx-login-actions">
-                    <button type="submit" className="cmx-btn">
+                    <button type="submit" className="cmx-btn" disabled={fails >= MAX_FAILS}>
                       {t.signIn}
                       <Icon name="ne" size={15} />
                     </button>
@@ -1428,11 +1584,139 @@ export default function ClarityMirror({ version }: { version: Version }) {
                 </form>
                 <p className="cmx-lock">
                   <Icon name="lock" size={15} />
-                  {t.inviteOnly}
+                  {t.inviteOnly} {t.lockNote}
                 </p>
-                <p className="cmx-quiet cmx-faint">{t.loginDemo}</p>
+                <p className="cmx-quiet cmx-faint">
+                  {fails >= MAX_FAILS ? (
+                    <button
+                      type="button"
+                      className="cmx-link"
+                      onClick={() => {
+                        setFails(0);
+                        setPw(DEMO_PW);
+                      }}
+                    >
+                      {t.unlock}
+                    </button>
+                  ) : (
+                    t.loginDemo2
+                  )}
+                </p>
               </>
-            ) : (
+            )}
+
+            {/* Alina's sign-in: password, then the two-step code */}
+            {stage === "login" && role === "alina" && (
+              <>
+                <p className="cmx-tag">{t.claimTag}</p>
+                <h1 className="cmx-h1 is-login">{t.aLoginTitle}</h1>
+                <p className="cmx-lead">{t.aLoginLead}</p>
+                <form
+                  className="cmx-form"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (fails >= MAX_FAILS) return;
+                    if (pw !== DEMO_PW) return setFails((n) => n + 1);
+                    setFails(0);
+                    setCodeErr(false);
+                    setStage("two");
+                  }}
+                >
+                  <label className="cmx-field">
+                    <span>{t.email}</span>
+                    <input type="email" value="office@ar-ascendancy.com" readOnly />
+                  </label>
+                  <label className="cmx-field">
+                    <span>{t.password}</span>
+                    <input type="password" value={pw} onChange={(e) => setPw(e.target.value)} disabled={fails >= MAX_FAILS} aria-invalid={fails > 0} autoComplete="off" />
+                  </label>
+                  {fails > 0 && (
+                    <p className="cmx-err" role="alert">
+                      {fails >= MAX_FAILS ? t.locked : t.pwWrong(MAX_FAILS - fails)}
+                    </p>
+                  )}
+                  <div className="cmx-login-actions">
+                    <button type="submit" className="cmx-btn" disabled={fails >= MAX_FAILS}>
+                      {t.signIn}
+                      <Icon name="ne" size={15} />
+                    </button>
+                    <button type="button" className="cmx-link" onClick={() => setToast(t.forgotToast)}>
+                      {t.forgot}
+                    </button>
+                  </div>
+                </form>
+                <p className="cmx-lock">
+                  <Icon name="lock" size={15} />
+                  {t.lockNote}
+                </p>
+                <p className="cmx-quiet cmx-faint">
+                  {fails >= MAX_FAILS ? (
+                    <button
+                      type="button"
+                      className="cmx-link"
+                      onClick={() => {
+                        setFails(0);
+                        setPw(DEMO_PW);
+                      }}
+                    >
+                      {t.unlock}
+                    </button>
+                  ) : (
+                    t.loginDemo2
+                  )}
+                </p>
+              </>
+            )}
+
+            {stage === "two" && (
+              <>
+                <p className="cmx-tag">{t.aLoginTitle}</p>
+                <h1 className="cmx-h1 is-login">{t.twoTitle}</h1>
+                <p className="cmx-lead">{t.twoLead}</p>
+                <form
+                  className="cmx-form"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (code.replace(/\s/g, "") !== DEMO_CODE) return setCodeErr(true);
+                    setAliAuthed(true);
+                    goA(aView, clientId, true);
+                  }}
+                >
+                  <label className="cmx-field">
+                    <span>{t.code}</span>
+                    <input
+                      className="cmx-code"
+                      inputMode="numeric"
+                      autoComplete="one-time-code"
+                      maxLength={7}
+                      value={code}
+                      onChange={(e) => {
+                        setCode(e.target.value);
+                        setCodeErr(false);
+                      }}
+                      aria-invalid={codeErr}
+                    />
+                  </label>
+                  {codeErr && (
+                    <p className="cmx-err" role="alert">
+                      {t.codeWrong}
+                    </p>
+                  )}
+                  <div className="cmx-login-actions">
+                    <button type="submit" className="cmx-btn">
+                      {t.confirm}
+                      <Icon name="ne" size={15} />
+                    </button>
+                    <button type="button" className="cmx-link" onClick={() => setStage("login")}>
+                      {t.back}
+                    </button>
+                  </div>
+                </form>
+                <p className="cmx-quiet cmx-faint">{t.twoDemo}</p>
+              </>
+            )}
+
+            {stage === "consent" && (
               <>
                 <p className="cmx-tag">{t.consentKicker}</p>
                 <h1 className="cmx-h1 is-login">{t.consentTitle}</h1>
@@ -1442,7 +1726,8 @@ export default function ClarityMirror({ version }: { version: Version }) {
                   onSubmit={(e) => {
                     e.preventDefault();
                     if (!consented) return setConsentErr(true);
-                    goC("home");
+                    if (!seenWelcome) setStage("welcome");
+                    else goC("home");
                   }}
                 >
                   <label className="cmx-consent">
@@ -1474,10 +1759,74 @@ export default function ClarityMirror({ version }: { version: Version }) {
                 <p className="cmx-quiet cmx-faint">{t.consentNote}</p>
               </>
             )}
-            <p className="cmx-login-claim">
-              <span>{t.claim}</span>
-              <span className="script">Her Ascendancy</span>
-            </p>
+
+            {/* Her welcome message, once, on the first visit (her onboarding, 14 Dec) */}
+            {stage === "welcome" && (
+              <>
+                <p className="cmx-tag">{t.welcomeKicker}</p>
+                <div className="cmx-welcome-letter">
+                  {tx(welcome)
+                    .split("\n")
+                    .map((line, i) =>
+                      i === 0 ? (
+                        <h1 key={i} className="cmx-h1 is-login">
+                          {line}
+                        </h1>
+                      ) : (
+                        <p key={i} className={line.startsWith("Think consciously") ? "is-claim" : undefined}>
+                          {line}
+                        </p>
+                      ),
+                    )}
+                  <p className="cmx-sign script">Alina</p>
+                  <p className="cmx-quiet">A.R. ASCENDANCY</p>
+                </div>
+                <details className="cmx-entry">
+                  <summary>
+                    <span className="cmx-date">
+                      <Icon name="book" size={14} />
+                      {t.welcomeGuide}
+                    </span>
+                    <Icon name="next" size={15} />
+                  </summary>
+                  <ul className="cmx-list" style={{ padding: "0 1rem 1rem" }}>
+                    {guideList.map((g) => (
+                      <li key={g}>{g}</li>
+                    ))}
+                  </ul>
+                </details>
+                <div className="cmx-login-actions">
+                  <button
+                    type="button"
+                    className="cmx-btn"
+                    onClick={() => {
+                      setSeenWelcome(true);
+                      goC("reflections", "new");
+                    }}
+                  >
+                    {t.welcomeGo}
+                    <Icon name="pen" size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    className="cmx-link"
+                    onClick={() => {
+                      setSeenWelcome(true);
+                      goC("home");
+                    }}
+                  >
+                    {t.welcomeLater}
+                  </button>
+                </div>
+              </>
+            )}
+
+            {stage !== "welcome" && (
+              <p className="cmx-login-claim">
+                <span>{t.claim}</span>
+                <span className="script">Her Ascendancy</span>
+              </p>
+            )}
           </div>
         </main>
       )}
@@ -1564,7 +1913,10 @@ export default function ClarityMirror({ version }: { version: Version }) {
                 </button>
               </div>
             </header>
-            <div className="cmx-content">{content}</div>
+            <div className="cmx-content">
+              {EndBanner()}
+              {content}
+            </div>
             <footer className="cmx-foot">
               <span>{t.footer}</span>
               <span className="script">Her Ascendancy</span>

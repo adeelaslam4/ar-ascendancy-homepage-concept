@@ -8,8 +8,8 @@ import { CALENDLY } from "@/lib/links";
 import { NAV, NAV_EN, otherLanguagePath, type NavItem } from "@/lib/nav";
 
 const T = {
-  de: { home: "A.R. ASCENDANCY – Startseite", main: "Hauptnavigation", lang: "Sprache", cta: "Kostenfreies Erstgespräch", ctaTitle: "Link zu Calendly", close: "Menü schließen", open: "Menü öffnen", mobile: "Mobile Navigation", toDe: "Deutsche Version", toEn: "English version" },
-  en: { home: "A.R. ASCENDANCY – Home", main: "Main navigation", lang: "Language", cta: "Free initial consultation", ctaTitle: "Link to Calendly", close: "Close menu", open: "Open menu", mobile: "Mobile navigation", toDe: "Deutsche Version", toEn: "English version" },
+  de: { home: "A.R. ASCENDANCY – Startseite", main: "Hauptnavigation", lang: "Sprache", cta: "Kostenfreies Erstgespräch", ctaTitle: "Link zu Calendly", close: "Menü schließen", open: "Menü öffnen", mobile: "Mobile Navigation", toDe: "Deutsche Version", toEn: "English version", client: "Kunden-Login", clientHref: "/clarity-mirror" },
+  en: { home: "A.R. ASCENDANCY – Home", main: "Main navigation", lang: "Language", cta: "Free initial consultation", ctaTitle: "Link to Calendly", close: "Close menu", open: "Open menu", mobile: "Mobile navigation", toDe: "Deutsche Version", toEn: "English version", client: "Client Login", clientHref: "/clarity-mirror?lang=en" },
 };
 
 /** DE | EN. The current language is plain text, the other one links to the same page in that language. */
@@ -30,6 +30,33 @@ function LangSwitch({ lang, className }: { lang: "de" | "en"; className: string 
         <Link href={otherLanguagePath(pathname, "en")} hrefLang="en" title={t.toEn} className="transition-colors duration-300 hover:text-burgundy">EN</Link>
       )}
     </span>
+  );
+}
+
+/** Discreet "Client Login" for the Clarity Mirror (client, 14 Dec): a small lock, the word only on wide screens */
+function ClientLogin({ lang, mobile = false }: { lang: "de" | "en"; mobile?: boolean }) {
+  const t = T[lang];
+  const lock = (
+    <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+      <rect x="4.5" y="9" width="11" height="7.5" rx="1.5" />
+      <path d="M7 9V6.5a3 3 0 0 1 6 0V9" />
+    </svg>
+  );
+  return mobile ? (
+    <a href={t.clientHref} className="flex items-center gap-2 text-[0.75rem] tracking-[0.18em] uppercase text-brown-soft transition-colors duration-300 hover:text-burgundy">
+      {lock}
+      {t.client}
+    </a>
+  ) : (
+    <a
+      href={t.clientHref}
+      title={t.client}
+      aria-label={t.client}
+      className="ml-1 flex items-center gap-1.5 whitespace-nowrap text-[0.72rem] tracking-[0.14em] uppercase text-brown-soft transition-colors duration-300 hover:text-burgundy"
+    >
+      {lock}
+      <span className="hidden min-[1400px]:inline">{t.client}</span>
+    </a>
   );
 }
 
@@ -113,6 +140,7 @@ export default function Header({ nav, current, lang = "de" }: { nav?: NavItem[];
             </a>
           ))}
           <LangSwitch lang={lang} className="ml-2 flex items-center gap-2 text-[0.74rem] tracking-[0.16em] text-brown-soft" />
+          <ClientLogin lang={lang} />
           <a href={CALENDLY} className="btn-pill ml-1 hidden whitespace-nowrap xl:inline-flex min-[1400px]:ml-4" title={t.ctaTitle}>
             {t.cta}
           </a>
@@ -166,7 +194,10 @@ export default function Header({ nav, current, lang = "de" }: { nav?: NavItem[];
             </a>
           ))}
         </nav>
-        <LangSwitch lang={lang} className="mt-auto flex items-center gap-3 text-[0.75rem] tracking-[0.18em] text-brown-soft" />
+        <div className="mt-auto flex items-center justify-between gap-4">
+          <LangSwitch lang={lang} className="flex items-center gap-3 text-[0.75rem] tracking-[0.18em] text-brown-soft" />
+          <ClientLogin lang={lang} mobile />
+        </div>
       </div>
     </header>
   );
