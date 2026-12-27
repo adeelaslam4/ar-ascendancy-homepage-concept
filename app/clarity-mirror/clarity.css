@@ -308,7 +308,7 @@ details.cmx-entry > .cmx-thread { padding: 0.2rem 1rem 1rem; }
 .v2 .cmx-row[aria-current="true"] .cmx-pill.is-gold { background: var(--color-logo); border-color: var(--color-logo); color: var(--color-brown); }
 .v2 .cmx-row[aria-current="true"] .cmx-pill.is-dark { background: var(--color-logo); color: var(--color-brown); }
 .v2 .cmx-row[aria-current="true"] .cmx-bar { background: rgba(246, 239, 233, 0.18); }
-.v2 .cmx-card { background: var(--paper); box-shadow: none; }
+.v2 .cmx-card:not(.is-dark) { background: var(--paper); box-shadow: none; }
 .v2 .cmx-hello { padding-top: 0.4rem; }
 
 /* rhythm grid */
