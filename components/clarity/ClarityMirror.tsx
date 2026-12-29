@@ -26,8 +26,9 @@ type Version = 1 | 2;
 const V = 9;
 const PHOTO = {
   login: `/media/clarity-mirror.jpg?v=${V}`, // her picture for the tool (ClarityMirrorPicture.jpg, 23 Dec)
-  alina: `/media/offer-story.jpg?v=${V}`,
-  studio: `/media/about-heute.jpg?v=${V}`,
+  alina: `/media/offer-story.jpg?v=${V}`, // welcome page and avatar
+  hero: `/media/home-story.jpg?v=${V}`, // client overview: her IMG_0525, her choice of 29 Dec
+  studio: `/media/offer-quote.jpg?v=${V}`, // her own overview: a different photo, as she asked on 29 Dec
 };
 const ME = "helena";
 const DEMO_PW = "clarity-demo";
@@ -293,6 +294,10 @@ export default function ClarityMirror({ version }: { version: Version }) {
   const active = clients.filter((c) => c.status === "active" || c.status === "paused");
   const waitingList = clients.filter(waiting).sort((a, b) => lastDate(latest(a)!).localeCompare(lastDate(latest(b)!)));
   const endingSoon = active.filter((c) => daysBetween(DEMO_TODAY, c.end) <= 30);
+  /* Every open reflection, longest waiting first */
+  const openEntries = active
+    .flatMap((c) => c.entries.filter(isOpen).map((e) => ({ c, e })))
+    .sort((x, y) => lastDate(x.e).localeCompare(lastDate(y.e)));
   const statusOf = (c: Client) =>
     c.status === "ended" ? t.stEnded : c.status === "paused" ? t.stPaused : c.status === "invited" ? t.stInvited : !c.entries.length ? t.stEmpty : waiting(c) ? t.stWaiting : t.stAnswered;
   const statusTone = (c: Client) => (c.status === "ended" ? "muted" : c.status === "paused" || c.status === "invited" ? "soft" : waiting(c) ? "dark" : "line");
@@ -713,7 +718,7 @@ export default function ClarityMirror({ version }: { version: Version }) {
               )}
             </div>
             <figure className="cmx-hero-photo">
-              <Image src={PHOTO.alina} alt="Alina Rogall" width={900} height={1100} unoptimized />
+              <Image src={PHOTO.hero} alt="Alina Rogall" width={900} height={1100} unoptimized />
             </figure>
           </section>
           <nav className="cmx-quick" aria-label={t.menu}>
@@ -1001,23 +1006,47 @@ export default function ClarityMirror({ version }: { version: Version }) {
             ))}
           </nav>
           <div className="cmx-cols">
-            <section className="cmx-card">
-              <header className="cmx-card-head">
-                <h2 className="cmx-h3">
-                  <Icon name="mirror" />
-                  {t.waitingTitle}
-                </h2>
-                <button type="button" className="cmx-link" onClick={() => goA("clients")}>
-                  {t.seeAll}
-                </button>
-              </header>
-              <div className="cmx-rows">
-                {waitingList.map((c) => (
-                  <ClientRow key={c.id} c={c} current={false} />
-                ))}
-                {waitingList.length === 0 && <p className="cmx-quiet">{t.heroAllDoneLead}</p>}
-              </div>
-            </section>
+            <div className="cmx-stack">
+              {/* Every reflection that waits for her, at a glance (taken over from version 2, her wish of 29 Dec) */}
+              <section className="cmx-panel is-lead">
+                <header className="cmx-panel-head">
+                  <h2 className="cmx-h2">
+                    {t.waitingTitle} <span className="cmx-count">{openEntries.length}</span>
+                  </h2>
+                  <button type="button" className="cmx-link" onClick={() => goA("clients")}>
+                    {t.seeAll}
+                  </button>
+                </header>
+                <div className="cmx-cards is-auto">
+                  {openEntries.map(({ c, e }, i) => {
+                    const lastC = [...e.msgs].reverse().find((m) => m.from === "c") ?? e.msgs[e.msgs.length - 1];
+                    return (
+                      <button key={e.id} type="button" className={`cmx-tile ${i === 0 ? "is-dark" : ""}`} onClick={() => goA("clients", c.id)}>
+                        <span className="cmx-tile-top">
+                          <span className="cmx-who">
+                            <Avatar c={c} size="sm" />
+                            <span>
+                              <strong>{c.name}</strong>
+                              <span className="cmx-quiet">{c.programme}</span>
+                            </span>
+                          </span>
+                          <span className="cmx-round">
+                            <Icon name="ne" size={14} />
+                          </span>
+                        </span>
+                        <span className="cmx-tile-text">{excerpt(tx(lastC.text), 96)}</span>
+                        <span className="cmx-tile-pills">
+                          <Pill tone={i === 0 ? "gold" : "dark"}>{t.stWaiting}</Pill>
+                          <Pill tone="soft">{fmt.mid(lastDate(e))}</Pill>
+                        </span>
+                      </button>
+                    );
+                  })}
+                  {openEntries.length === 0 && <p className="cmx-quiet">{t.heroAllDoneLead}</p>}
+                </div>
+              </section>
+              <Rhythm forAlina />
+            </div>
             <div className="cmx-stack">
               <section className="cmx-card">
                 <div className="cmx-stats">

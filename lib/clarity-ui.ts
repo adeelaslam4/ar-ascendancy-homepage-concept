@@ -106,7 +106,7 @@ const de = {
   yourReply: "Deine Antwort",
   waitingNote: "Alina hat deine Reflexion erhalten. Ihre Antwort folgt innerhalb von 48 Std.",
   composeNewTitle: "Was bewegt dich gerade?",
-  composeNewLead: "Schreib in Ruhe und so unfertig, wie es gerade ist.",
+  composeNewLead: "Let’s get your thoughts sorted.", // her wording of 29 Dec, in both languages
   composeNew: "Schreib es hier auf.",
   composeContinue: "Schreib weiter oder antworte Alina.",
   send: "Senden",
@@ -371,7 +371,7 @@ const en: Strings = {
   yourReply: "Your reply",
   waitingNote: "Alina has received your reflection. Her reply follows within 48 hours.",
   composeNewTitle: "What is moving you right now?",
-  composeNewLead: "Take your time and write it as unfinished as it is.",
+  composeNewLead: "Let’s get your thoughts sorted.",
   composeNew: "Write it down here.",
   composeContinue: "Keep writing or answer Alina.",
   send: "Send",

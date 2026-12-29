@@ -480,6 +480,15 @@ details.cmx-entry > .cmx-thread { padding: 0.2rem 1rem 1rem; }
   .cmx-field-row.is-three { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* ── 29 Dec: version 1 gets the waiting cards and the rhythm from version 2 ── */
+.cmx-cards.is-auto { grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); }
+.cmx-cards.is-auto > :nth-child(3) { display: flex; }
+.cmx-cards.is-auto .cmx-tile { min-height: 11rem; }
+.cmx-tile .cmx-who strong { font-size: 1.02rem; }
+.cmx-tile.is-dark .cmx-who strong { color: #f6efe9; }
+.cmx-tile.is-dark .cmx-who .cmx-quiet { color: rgba(246, 239, 233, 0.7); }
+.cmx-count { display: inline-grid; place-items: center; min-width: 1.7rem; height: 1.7rem; padding: 0 0.45rem; margin-left: 0.35rem; border-radius: 999px; background: var(--color-brown); color: #f6efe9; font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600; vertical-align: middle; }
+
 /* ── print: the PDF export ── */
 .cmx-print { display: none; }
 @media print {
