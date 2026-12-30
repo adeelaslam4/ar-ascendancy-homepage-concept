@@ -44,6 +44,8 @@
 .cmx-quiet { color: var(--color-brown-soft); font-size: 0.86rem; }
 .cmx-faint { opacity: 0.8; font-size: 0.8rem; }
 .cmx-lead { font-size: 1.02rem; line-height: 1.65; color: var(--color-brown-soft); margin: 0; }
+/* "Alina" and "Her Ascendancy" always share one size (her feedback, 30 Dec) */
+.cmx { --script-size: 2.2rem; }
 .cmx .script { font-family: var(--font-pinyon); font-weight: 400; line-height: 1; color: var(--color-burgundy); }
 .cmx-num { font-family: var(--font-display); font-weight: 420; font-variation-settings: "opsz" 60; font-size: 2.6rem; line-height: 1; color: var(--color-brown); margin: 0; }
 
@@ -101,7 +103,7 @@
 .cmx-lock { display: flex; align-items: center; gap: 0.5rem; margin: 0.4rem 0 0; font-size: 0.88rem; color: var(--color-brown-soft); }
 .cmx-lock svg { color: var(--color-gold-line); }
 .cmx-login-claim { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; margin: 1rem 0 0; padding-top: 1.3rem; border-top: 1px solid var(--line); font-size: 0.92rem; color: var(--color-brown-soft); }
-.cmx-login-claim .script { font-size: 2.1rem; padding-left: 1.4rem; }
+.cmx-login-claim .script { font-size: var(--script-size); padding-left: 1.4rem; }
 .cmx-consent { display: flex; gap: 0.8rem; align-items: flex-start; font-size: 0.9rem; line-height: 1.6; padding: 1rem 1.1rem; border: 1px solid var(--line-2); border-radius: var(--r-md); background: #fffdfa; cursor: pointer; }
 .cmx-consent input { width: 1.15rem; height: 1.15rem; margin-top: 0.22rem; flex: none; accent-color: #4a3434; }
 .cmx-err { color: var(--color-burgundy); font-size: 0.86rem; margin: 0; }
@@ -129,7 +131,7 @@
 .cmx-topbar-end { display: flex; align-items: center; gap: 0.5rem; }
 .cmx-content { flex: 1; min-width: 0; }
 .cmx-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; padding: 1.6rem 0.8rem 0.4rem; font-size: 0.78rem; color: var(--color-brown-soft); }
-.cmx-foot .script { font-size: 1.6rem; }
+.cmx-foot .script { font-size: var(--script-size); }
 
 .cmx-av { display: inline-grid; place-items: center; flex: none; border-radius: 999px; background: var(--color-cream-deep); color: var(--color-brown); font-family: var(--font-display); font-weight: 500; overflow: hidden; border: 1px solid rgba(201, 173, 140, 0.5); }
 .cmx-av.is-sm { width: 2.3rem; height: 2.3rem; font-size: 0.82rem; }
@@ -220,7 +222,7 @@
 .cmx-msg-meta span { font-family: var(--font-sans); font-weight: 400; letter-spacing: 0; color: var(--color-brown-soft); }
 .cmx-msg-text { margin: 0; font-size: 0.98rem; line-height: 1.7; white-space: pre-wrap; }
 .cmx-msg-text.is-serif { font-family: var(--font-display); font-weight: 450; font-variation-settings: "opsz" 14; font-size: 1.1rem; line-height: 1.6; }
-.cmx-sign { margin: 0.1rem 0 0; font-size: 2rem; }
+.cmx-sign { margin: 0.1rem 0 0; font-size: var(--script-size); }
 .cmx-entry { border-radius: var(--r-md); }
 .cmx-entry.is-open { display: grid; gap: 1rem; padding-top: 0.4rem; }
 .cmx-entry.is-open > header { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
@@ -465,7 +467,6 @@ details.cmx-entry > .cmx-thread { padding: 0.2rem 1rem 1rem; }
 .cmx-mail p { margin: 0; }
 .cmx-mail-subj { padding: 0.6rem 0.8rem; border-radius: 0.7rem; background: var(--paper-2); font-weight: 600; }
 .cmx-mail-subj span { font-weight: 400; color: var(--color-brown-soft); }
-.cmx-mail .cmx-sign { font-size: 1.8rem; }
 .cmx-fieldset { border: 1px solid var(--line); border-radius: var(--r-md); padding: 1rem 1rem 0.8rem; margin: 0; display: grid; gap: 0.8rem; }
 .cmx-fieldset legend { padding: 0 0.4rem; font-family: var(--font-caviar); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--color-brown-soft); }
 .cmx-field-row.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -473,7 +474,7 @@ details.cmx-entry > .cmx-thread { padding: 0.2rem 1rem 1rem; }
 .cmx-welcome-letter { display: grid; gap: 0.7rem; }
 .cmx-welcome-letter p { margin: 0; font-family: var(--font-display); font-weight: 450; font-variation-settings: "opsz" 14; font-size: 1.1rem; line-height: 1.6; }
 .cmx-welcome-letter p.is-claim { font-family: var(--font-sans); font-size: 0.95rem; color: var(--color-brown-soft); margin-top: 0.3rem; }
-.cmx-welcome-letter .cmx-sign { font-family: var(--font-pinyon); font-size: 2.3rem; margin-top: 0.2rem; }
+.cmx-welcome-letter .cmx-sign { font-family: var(--font-pinyon); font-size: var(--script-size); margin-top: 0.2rem; }
 .cmx-welcome-letter .cmx-quiet { font-family: var(--font-sans); font-size: 0.8rem; letter-spacing: 0.12em; }
 @media (max-width: 899.98px) {
   .cmx-banner { margin: 0.9rem 0 0; }

@@ -244,7 +244,7 @@ export const DEFAULTS = {
       "Dieser Raum ist für deine Reflexionen zwischen unseren Calls. Für Termine und Organisatorisches schreib mir bitte über WhatsApp Business.",
       "Ich lese jede Reflexion selbst und antworte dir persönlich, innerhalb von 48 Std. Ausgenommen ist der Sonntag.",
       "Für ein Thema, das Priorität hat, nutze deinen Priority Support Slot über WhatsApp Business.",
-      "Der Austausch ist schriftlich.",
+      "Der Austausch erfolgt schriftlich.",
       "Je nach Programm kannst du pro Woche eine bestimmte Anzahl neuer Reflexionen beginnen. Bestehende Reflexionen kannst du jederzeit fortsetzen.",
       "Dein Zugang gilt für die Dauer unserer Zusammenarbeit. Mir war es sehr wichtig, dass du bei Abschluss unserer Zusammenarbeit deine gesamte Reflexion und innere Arbeit in einer PDF mitnehmen kannst.",
     ],

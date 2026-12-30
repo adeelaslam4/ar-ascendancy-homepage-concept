@@ -34,7 +34,6 @@ const de = {
   consentLink: "Datenschutzerklärung lesen",
   consentGo: "Zustimmen und beginnen",
   consentNeed: "Bitte bestätige zuerst die Einwilligung.",
-  consentNote: "Der genaue Wortlaut wird mit Alinas Datenschutzberatung abgestimmt.",
 
   navHome: "Übersicht",
   navReflections: "Meine Reflexionen",
@@ -299,7 +298,6 @@ const en: Strings = {
   consentLink: "Read the privacy policy",
   consentGo: "Agree and begin",
   consentNeed: "Please confirm your consent first.",
-  consentNote: "The exact wording will be agreed with Alina's data protection advisor.",
 
   navHome: "Overview",
   navReflections: "My reflections",

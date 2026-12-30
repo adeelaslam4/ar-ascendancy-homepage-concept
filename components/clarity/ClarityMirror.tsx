@@ -1785,7 +1785,6 @@ export default function ClarityMirror({ version }: { version: Version }) {
                     </a>
                   </div>
                 </form>
-                <p className="cmx-quiet cmx-faint">{t.consentNote}</p>
               </>
             )}
 
